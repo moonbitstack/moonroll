@@ -1,0 +1,9 @@
+import {
+  "moonbitstack/moonroll/spec",
+  "moonbitstack/moonroll/ggpo",
+  "moonbitstack/moonroll/repl",
+}
+
+import {
+  "moonbitstack/moonroll/net",
+} for "test"

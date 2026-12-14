@@ -1,0 +1,39 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "moonbitstack/moonroll/spec"
+
+import {
+  "moonbitlang/core/debug",
+}
+
+// Values
+
+// Errors
+
+// Types and methods
+#derive(Eq, @debug.Debug)
+pub(all) struct InputPacket {
+  player : Int32
+  frame : Int32
+  input : Bytes
+}
+
+#derive(Eq, @debug.Debug)
+pub(all) struct Snapshot {
+  frame : Int32
+  data : Bytes
+  checksum : UInt64
+}
+
+// Type aliases
+
+// Traits
+pub(open) trait SimState {
+  fn save(Self) -> Bytes
+  fn load(Self, Bytes) -> Unit
+  fn step(Self, Array[Bytes]) -> Unit
+}
+
+pub(open) trait Transport {
+  fn send(Self, Int32, Bytes) -> Unit
+  fn recv(Self) -> Array[(Int32, Bytes)]
+}

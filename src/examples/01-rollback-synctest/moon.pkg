@@ -1,0 +1,6 @@
+import {
+  "moonbitstack/moonroll",
+  "moonbitstack/moonroll/spec",
+}
+
+pkgtype(kind: "executable")

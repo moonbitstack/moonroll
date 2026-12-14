@@ -1,0 +1,21 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "moonbitstack/moonroll/laws"
+
+// Values
+pub fn law_confirmed_le_current(Int32, Int32) -> Bool
+
+pub fn law_input_delay_nonneg(Int32) -> Bool
+
+pub fn law_ring_slot_nonneg(Int32, Int32) -> Bool
+
+pub fn law_rollback_window_bound(Int32, Int32, Int32) -> Bool
+
+pub fn law_snapshot_len_conserved(Int32, Int32) -> Bool
+
+// Errors
+
+// Types and methods
+
+// Type aliases
+
+// Traits

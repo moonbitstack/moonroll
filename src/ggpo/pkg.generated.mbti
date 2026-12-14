@@ -1,0 +1,39 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "moonbitstack/moonroll/ggpo"
+
+import {
+  "moonbitlang/core/debug",
+  "moonbitstack/moonroll/spec",
+}
+
+// Values
+pub fn state_checksum(BytesView) -> UInt64
+
+// Errors
+
+// Types and methods
+#derive(@debug.Debug)
+pub(all) struct RollbackSession {
+  num_players : Int32
+  max_rollback : Int32
+  input_delay : Int32
+  mut current_frame : Int32
+  mut rollback_count : Int32
+  snapshots : Map[Int32, @spec.Snapshot]
+  inputs : Map[Int32, Array[Bytes?]]
+  last_confirmed : Array[Bytes]
+}
+pub fn RollbackSession::advance_frame(Self, &@spec.SimState, Int32, Bytes) -> UInt64
+pub fn RollbackSession::new(num_players? : Int32, max_rollback? : Int32, input_delay? : Int32, input_size? : Int32) -> Self
+pub fn RollbackSession::on_remote_input(Self, &@spec.SimState, Int32, Int32, Bytes) -> Bool
+
+#derive(Eq, @debug.Debug)
+pub(all) struct SyncTestRunner {
+  check_distance : Int32
+}
+pub fn SyncTestRunner::new(check_distance? : Int32) -> Self
+pub fn SyncTestRunner::run_check(Self, &@spec.SimState, Array[Array[Bytes]]) -> Bool
+
+// Type aliases
+
+// Traits

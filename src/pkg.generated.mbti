@@ -1,0 +1,26 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "moonbitstack/moonroll"
+
+import {
+  "moonbitstack/moonroll/ggpo",
+  "moonbitstack/moonroll/spec",
+}
+
+// Values
+pub fn checksum(BytesView) -> UInt64
+
+pub fn delta_decode(Bytes, Bytes) -> Bytes
+
+pub fn delta_encode(Bytes, Bytes) -> Bytes
+
+pub fn new_session(num_players? : Int32, max_rollback? : Int32, input_delay? : Int32, input_size? : Int32) -> @ggpo.RollbackSession
+
+pub fn synctest(&@spec.SimState, Array[Array[Bytes]], check_distance? : Int32) -> Bool
+
+// Errors
+
+// Types and methods
+
+// Type aliases
+
+// Traits

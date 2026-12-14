@@ -1,0 +1,26 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "moonbitstack/moonroll/net"
+
+import {
+  "moonbitlang/core/debug",
+  "moonbitstack/moonroll/spec",
+}
+
+// Values
+pub fn decode_input_packet(BytesView) -> Result[@spec.InputPacket, String]
+
+pub fn encode_input_packet(@spec.InputPacket) -> Bytes
+
+// Errors
+
+// Types and methods
+#derive(Eq, @debug.Debug)
+pub(all) struct LoopbackTransport {
+  inbox : Array[(Int32, Bytes)]
+}
+pub fn LoopbackTransport::new() -> Self
+pub impl @spec.Transport for LoopbackTransport
+
+// Type aliases
+
+// Traits

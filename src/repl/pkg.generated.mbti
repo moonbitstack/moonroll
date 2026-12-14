@@ -1,0 +1,26 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "moonbitstack/moonroll/repl"
+
+import {
+  "moonbitlang/core/debug",
+}
+
+// Values
+pub fn delta_decode(Bytes, Bytes) -> Bytes
+
+pub fn delta_encode(Bytes, Bytes) -> Bytes
+
+// Errors
+
+// Types and methods
+#derive(Eq, @debug.Debug)
+pub(all) struct InterpBuffer {
+  samples : Array[(Double, Double)]
+}
+pub fn InterpBuffer::new() -> Self
+pub fn InterpBuffer::push(Self, Double, Double) -> Unit
+pub fn InterpBuffer::sample(Self, Double) -> Double
+
+// Type aliases
+
+// Traits
