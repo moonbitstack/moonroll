@@ -1,3 +1,6 @@
 import {
+  "moonbitlang/core/buffer",
   "moonbitstack/moonroll/spec",
+  "moonbitstack/moonsync",
+  "moonbitstack/moonsync/shm",
 }
