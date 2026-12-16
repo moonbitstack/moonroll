@@ -19,3 +19,7 @@ test "readme quick start" {
   assert_eq(@moonroll.delta_decode(prev, delta), curr)
 }
 ```
+
+## Conformance
+
+- Deterministic rollback ring-buffer, input prediction, and state-hash invariants proved in `src/laws` (`moon prove src/laws`) and checked via `scripts/verify_roll_ref.py`.
