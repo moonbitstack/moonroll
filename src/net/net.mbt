@@ -1,4 +1,6 @@
 ///|
+/// Encode an `InputPacket` on the wire: one byte player id, four bytes
+/// little-endian frame, then the raw input bytes.
 pub fn encode_input_packet(pkt : @spec.InputPacket) -> Bytes {
   let out : Array[Byte] = []
   out.push((pkt.player & 0xFF).to_byte())
@@ -13,6 +15,8 @@ pub fn encode_input_packet(pkt : @spec.InputPacket) -> Bytes {
 }
 
 ///|
+/// Decode an `InputPacket` from wire bytes. Returns an error when the buffer
+/// is shorter than the five-byte header.
 pub fn decode_input_packet(
   data : BytesView,
 ) -> Result[@spec.InputPacket, String] {
@@ -32,22 +36,26 @@ pub fn decode_input_packet(
 }
 
 ///|
+/// In-memory `Transport` that queues sent payloads and drains them on `recv`.
 #derive(Eq, Debug)
 pub(all) struct LoopbackTransport {
   inbox : Array[(Int32, Bytes)]
 }
 
 ///|
+/// Create an empty loopback transport.
 pub fn LoopbackTransport::new() -> LoopbackTransport {
   { inbox: [], }
 }
 
 ///|
+/// Queue a payload for the peer; `recv` returns and clears all queued pairs.
 pub impl @spec.Transport for LoopbackTransport with fn send(self, peer, payload) {
   self.inbox.push((peer, payload))
 }
 
 ///|
+/// Drain every queued `(peer, payload)` pair and clear the inbox.
 pub impl @spec.Transport for LoopbackTransport with fn recv(self) {
   let out = self.inbox.copy()
   self.inbox.clear()

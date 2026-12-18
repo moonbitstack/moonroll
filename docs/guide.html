@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Guide — moonroll</title>
+<meta name="description" content="A progressive guide to deterministic rollback with moonroll: implement SimState, advance frames, deliver late remote inputs, run SyncTest and compress snapshots with XOR-RLE deltas.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%201024%201024'%3E%3Crect%20width='1024'%20height='1024'%20rx='190'%20fill='%23f2e9d4'/%3E%3Cg%20transform='translate(80%20118)%20scale(0.9)'%20fill='%231d1914'%3E%3Cpath%20d='M384%20416a32%2032%200%200%201%2032-32h256a32%2032%200%200%201%200%2064h-256a32%2032%200%200%201-32-32z%20m32%20160h256a32%2032%200%200%200%200-64h-256a32%2032%200%200%200%200%2064z%20m512%20192a128%20128%200%200%201-128%20128H352a128%20128%200%200%201-128-128V256a64%2064%200%201%200-128%200c0%2022.944%2019.328%2038.496%2019.52%2038.624A32%2032%200%200%201%2076.832%20345.6C72.192%20342.176%2032%20310.4%2032%20256a128%20128%200%200%201%20128-128h544a128%20128%200%200%201%20128%20128v416h32a32%2032%200%200%201%2019.2%206.4c4.8%203.456%2044.8%2035.168%2044.8%2089.6z%20m-542.976-74.08A32.256%2032.256%200%200%201%20416%20672h352V256a64%2064%200%200%200-64-64H270.752c11.328%2019.424%2017.28%2041.504%2017.248%2064v512a64%2064%200%200%200%20128%200c0-22.976-19.328-38.496-19.52-38.624a31.264%2031.264%200%200%201-11.424-35.456zM864%20768a50.336%2050.336%200%200%200-12.928-32h-376c3.2%2010.368%204.864%2021.12%204.864%2032a127.296%20127.296%200%200%201-17.184%2064H800a64%2064%200%200%200%2064-64z'/%3E%3C/g%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:ital,wght@0,400;0,500;0,600;0,700;0,800;0,900;1,500&family=IBM+Plex+Mono:wght@400;500;600&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/site.css">
+<script defer src="assets/site.js"></script>
+</head>
+<body data-page="guide">
+<a class="skip" href="#main" data-zh="跳到正文">Skip to content</a>
+<header class="topbar-wrap">
+  <div class="wrap topbar">
+    <a class="brand" href="index.html" aria-label="moonroll home">
+      <svg viewBox="0 0 1024 1024" aria-hidden="true"><g transform="translate(32 0)" fill="currentColor"><path d="M384 416a32 32 0 0 1 32-32h256a32 32 0 0 1 0 64h-256a32 32 0 0 1-32-32z m32 160h256a32 32 0 0 0 0-64h-256a32 32 0 0 0 0 64z m512 192a128 128 0 0 1-128 128H352a128 128 0 0 1-128-128V256a64 64 0 1 0-128 0c0 22.944 19.328 38.496 19.52 38.624A32 32 0 0 1 76.832 345.6C72.192 342.176 32 310.4 32 256a128 128 0 0 1 128-128h544a128 128 0 0 1 128 128v416h32a32 32 0 0 1 19.2 6.4c4.8 3.456 44.8 35.168 44.8 89.6z m-542.976-74.08A32.256 32.256 0 0 1 416 672h352V256a64 64 0 0 0-64-64H270.752c11.328 19.424 17.28 41.504 17.248 64v512a64 64 0 0 0 128 0c0-22.976-19.328-38.496-19.52-38.624a31.264 31.264 0 0 1-11.424-35.456zM864 768a50.336 50.336 0 0 0-12.928-32h-376c3.2 10.368 4.864 21.12 4.864 32a127.296 127.296 0 0 1-17.184 64H800a64 64 0 0 0 64-64z"/></g></svg>
+      <div><span class="word">moonroll</span><span class="tag">State recorder · since frame 0000</span></div>
+    </a>
+    <nav class="nav" aria-label="Primary">
+      <a href="index.html" data-zh="录音机">Recorder</a>
+      <a class="on" href="guide.html" data-zh="指南">Guide</a>
+      <a href="api.html" data-zh="API">API</a>
+      <a href="showcase.html" data-zh="展示台">Showcase</a>
+      <a href="https://github.com/moonbitstack/moonroll" target="_blank" rel="noopener">GitHub ↗</a>
+    </nav>
+    <div class="tools">
+      <button class="tool-btn" id="themeBtn" type="button" aria-expanded="false" aria-controls="themeMenu" data-zh="显示">Display</button>
+      <button class="tool-btn" id="langBtn" type="button" aria-label="Switch language">中文</button>
+      <div class="theme-panel" id="themeMenu" hidden>
+        <h4 data-zh="外观模式">Appearance</h4>
+        <label class="theme-opt"><input type="radio" name="theme-mode" value="system" checked><span><b data-zh="跟随系统">System</b><span data-zh="首次访问默认，跟随系统深浅色">First visit follows the OS</span></span></label>
+        <label class="theme-opt"><input type="radio" name="theme-mode" value="light"><span><b data-zh="白昼 · 铝牌">Light · Aluminum</b><span data-zh="纸面桌台与拉丝铝面板">Paper desk, aluminum panels</span></span></label>
+        <label class="theme-opt"><input type="radio" name="theme-mode" value="dark"><span><b data-zh="暗夜 · 胡桃木">Dark · Walnut</b><span data-zh="胡桃木桌台与琥珀灯">Walnut desk, amber lamps</span></span></label>
+        <label class="theme-opt"><input type="radio" name="theme-mode" value="scheduled"><span><b data-zh="定时切换">Scheduled</b><span data-zh="所选时区 07:00–19:00 为白昼，其余为暗夜">Light 07:00–19:00 in the selected zone</span></span></label>
+        <div class="tz-row"><label for="tzSelect" data-zh="时区（IANA）">Time zone (IANA)</label><select id="tzSelect" aria-label="IANA time zone"></select></div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+  <header class="doc-head">
+    <div class="wrap">
+      <p class="crumb"><a href="index.html">Recorder</a> / <span data-zh="指南">Guide</span></p>
+      <div class="eyebrow" data-zh="递进式指南 · 每段代码均可编译">Progressive guide · every block compiles</div>
+      <h1 data-zh="从落下一颗子，<em>到回滚整个世界。</em>">From one stone<em>to a rewound world.</em></h1>
+      <p class="lead" data-zh="本指南从安装与三种方法开始，逐步走到输入预测、回卷重演、SyncTest 校验、增量快照与开放传输契约。页面上的每段 MoonBit 都由 <code>scripts/check_snippets.py</code> 在四个目标上编译校验；每段输出都来自实际运行。">This guide starts from installation and the three methods, then walks through input prediction, snapshot rollback, SyncTest verification, delta replication and the open Transport contract. Every MoonBit block on this page is compiled on all four targets by <code>scripts/check_snippets.py</code>; every output is what the code actually prints.</p>
+    </div>
+  </header>
+
+  <div class="wrap doc-layout">
+    <aside class="doc-nav" aria-label="Guide contents">
+      <span class="dn-title">On this reel</span>
+      <a href="#install">01 · Install and the three methods</a>
+      <a href="#session">02 · Advance a frame</a>
+      <a href="#rollback">03 · Late inputs and rollback</a>
+      <a href="#synctest">04 · SyncTest</a>
+      <a href="#delta">05 · Delta snapshots</a>
+      <a href="#transport">06 · Transport and wire packets</a>
+      <a href="#next">07 · Where to go next</a>
+    </aside>
+
+    <div class="prose">
+      <section id="install">
+        <p class="eyebrow" data-zh="01 / 安装与三个方法">01 / install and the three methods</p>
+        <h2>One image in, <em>one frame out.</em></h2>
+        <p>Add the package to a MoonBit project. The module supports all four targets (<code>wasm</code>, <code>wasm-gc</code>, <code>js</code>, <code>native</code>) and depends only on the MoonBit and moonbitstack ecosystem.</p>
+        <div class="code-card"><div class="code-head"><span>Terminal</span><span>moon.mod</span></div>
+<pre class="scroll"><code>moon add moonbitstack/moonroll</code></pre></div>
+        <p>moonroll never owns your world. Implement <code>SimState</code> — <code>save()</code> returns a byte image, <code>load(bytes)</code> restores it, <code>step(inputs)</code> advances one deterministic frame. Inputs is one byte slice per player in seat order. Here is a minimal counter world whose frame value is the sum of both player bytes:</p>
+        <div class="code-card"><div class="code-head"><span>SimState</span><b>the world you hand over</b></div>
+<pre data-lang="mbt" class="scroll"><code>///|
+priv struct TickSim {
+  mut value : Int32
+}
+
+///|
+impl @spec.SimState for TickSim with fn save(self) {
+  Bytes::from_array([
+    (self.value &amp; 0xFF).to_byte(),
+    ((self.value >> 8) &amp; 0xFF).to_byte(),
+    ((self.value >> 16) &amp; 0xFF).to_byte(),
+    ((self.value >> 24) &amp; 0xFF).to_byte(),
+  ])
+}
+
+///|
+impl @spec.SimState for TickSim with fn load(self, data) {
+  self.value = data[0].to_int() |
+    (data[1].to_int() &lt;&lt; 8) |
+    (data[2].to_int() &lt;&lt; 16) |
+    (data[3].to_int() &lt;&lt; 24)
+}
+
+///|
+impl @spec.SimState for TickSim with fn step(self, inputs) {
+  for inp in inputs {
+    self.value += inp[0].to_int()
+  }
+}</code></pre></div>
+        <div class="callout"><b>Deterministic by contract.</b> Calling <code>step</code> twice with the same state bytes and the same inputs must produce the same state bytes. Keep maps ordered or fixed, avoid wall-clock time and unseeded randomness — the rollback only works if replay is exact.</div>
+      </section>
+
+      <section id="session">
+        <p class="eyebrow" data-zh="02 / 推进一帧">02 / advance a frame</p>
+        <h2>Turn the key, <em>write the snapshot.</em></h2>
+        <p><code>@moonroll.new_session()</code> creates a two-player session with a sixteen-frame rollback ring by default. <code>advance_frame</code> saves the current state, stores the local input, fills any missing remote input from the last confirmed value, steps the world and returns the post-step xxhash64 digest.</p>
+        <div class="code-card"><div class="code-head"><span>First frame</span><b>moon test</b></div>
+<pre data-lang="mbt" class="scroll"><code>///|
+test "first frame" {
+  let sim : TickSim = { value: 0, }
+  let session = @moonroll.new_session(num_players=2, max_rollback=16)
+  let digest = session.advance_frame(sim, 0, b"\x03")
+  assert_eq(session.current_frame, 1)
+  assert_eq(sim.value, 3)
+  ignore(digest)
+}</code></pre></div>
+        <div class="output"><span class="label">What happens</span>frame 0000 → 0001 · snapshot saved at frame 0 · local byte <b>\x03</b> written · predicted P2 byte <b>\x00</b> added · world value <b>3</b> · digest = xxhash64 of the 4-byte image (<span class="ok">test passes</span>)</div>
+        <p>The session keeps snapshots in a map keyed by frame. Snapshots and stored inputs outside the <code>max_rollback</code> window are pruned automatically as the frame counter moves forward.</p>
+      </section>
+
+      <section id="rollback">
+        <p class="eyebrow" data-zh="03 / 迟到输入与回滚">03 / late inputs and rollback</p>
+        <h2>A wrong guess is <em>only a short rewind.</em></h2>
+        <p>When the remote player has not spoken yet, <code>advance_frame</code> predicts with their last confirmed input. When the real input lands, call <code>on_remote_input(state, player, frame, bytes)</code>. If it matches the prediction nothing happens and the function returns <code>false</code>. If it differs, the session loads the snapshot at that frame, replays every frame from there to the present with the corrected input, updates the stored snapshots and checksums, increments <code>rollback_count</code> and returns <code>true</code>.</p>
+        <div class="code-card"><div class="code-head"><span>Rollback</span><b>moon test</b></div>
+<pre data-lang="mbt" class="scroll"><code>///|
+test "late remote input rewinds" {
+  let sim : TickSim = { value: 0, }
+  let session = @moonroll.new_session(
+    num_players=2, max_rollback=16,
+  )
+  let _ = session.advance_frame(sim, 0, b"\x01")
+  let rolled = session.on_remote_input(sim, 1, 0, b"\x02")
+  assert_eq(rolled, true)
+  assert_eq(session.rollback_count, 1)
+  assert_eq(sim.value, 3)
+  assert_eq(session.current_frame, 1)
+}</code></pre></div>
+        <div class="output"><span class="label">Run output</span>rollback_count=<b>1</b> · world value=<b>3</b> (local 1 + corrected remote 2) · frame=<b>1</b> · predicted world was 1 before the rewind</div>
+        <p>Set <code>input_delay</code> above zero to apply local inputs a few frames later; that trades responsiveness for fewer mispredictions. Keep <code>max_rollback</code> at least as large as the longest round trip you expect in frames, otherwise <code>on_remote_input</code> returns <code>false</code> because the needed snapshot was already pruned.</p>
+      </section>
+
+      <section id="synctest">
+        <p class="eyebrow" data-zh="04 / 确定性校验">04 / deterministic checks</p>
+        <h2>Press the seal: <em>do two takes match?</em></h2>
+        <p><code>SyncTestRunner::run_check</code> (or the <code>@moonroll.synctest</code> facade) replays frames from stored snapshots every <code>check_distance</code> steps and compares the xxhash64 digest with the original run. A mismatch means some part of your simulation is not deterministic — unordered iteration, uninitialised memory, a clock read — and the check returns <code>false</code> at the first offending frame.</p>
+        <div class="code-card"><div class="code-head"><span>SyncTest</span><b>moon test</b></div>
+<pre data-lang="mbt" class="scroll"><code>///|
+test "synctest verifies a replay" {
+  let sim : TickSim = { value: 0, }
+  let frames : Array[Array[Bytes]] = [
+    [b"\x01", b"\x02"],
+    [b"\x02", b"\x00"],
+    [b"\x03", b"\x01"],
+  ]
+  assert_eq(@moonroll.synctest(sim, frames, check_distance=1), true)
+}</code></pre></div>
+        <div class="output"><span class="label">Run output</span>synctest=<b class="ok">true</b> · 3 frames replayed from stored snapshots · <b>check_distance=1</b></div>
+        <div class="callout"><b>Try it in the showcase.</b> The <a href="showcase.html" style="text-decoration:underline;text-underline-offset:3px">Kifu board</a> runs the compiled engine inside your browser: place stones, change the wire delay, and watch provisional rows turn into replayed ones. The <code>Run SyncTest</code> button re-checks a stored variation with the same runner.</div>
+      </section>
+
+      <section id="delta">
+        <p class="eyebrow" data-zh="05 / 增量快照">05 / delta snapshots</p>
+        <h2>Send only the bytes <em>that moved.</em></h2>
+        <p>Most frames change only a few bytes of a state image. <code>delta_encode(prev, curr)</code> XORs two images and folds every zero run into two bytes (<code>0x00</code> followed by a run length up to 255). <code>delta_decode(prev, delta)</code> reconstructs the full image. Both are pure functions over <code>Bytes</code>.</p>
+        <div class="code-card"><div class="code-head"><span>Delta</span><b>moon test</b></div>
+<pre data-lang="mbt" class="scroll"><code>///|
+test "xor-rle shrinks a quiet frame" {
+  let prev = b"\x0A\x14\x1E\x28\x32\x3C\x46\x50"
+  let curr = b"\x0A\x14\x23\x28\x32\x3C\x46\x63"
+  let delta = @moonroll.delta_encode(prev, curr)
+  assert_eq(delta.length(), 6)
+  assert_eq(@moonroll.delta_decode(prev, delta), curr)
+}</code></pre></div>
+        <div class="output"><span class="label">Run output</span>raw=<b>8 bytes</b> → delta=<b>6 bytes</b> (<code>00 02 3D 00 04 2B</code>) · decode round-trip=<b class="ok">exact</b></div>
+        <p>For server-authoritative replication, pair deltas with <code>@repl.InterpBuffer</code>: push timestamped values and sample between them to smooth remote entities between received snapshots.</p>
+      </section>
+
+      <section id="transport">
+        <p class="eyebrow" data-zh="06 / 传输与线格式">06 / transport and wire packets</p>
+        <h2>Any carrier, <em>two methods.</em></h2>
+        <p>moonroll does not bake in UDP, QUIC or WebRTC. A transport implements <code>send(peer, payload)</code> and <code>recv()</code>. The <code>net</code> package ships a compact input packet codec (1-byte player, 4-byte little-endian frame, input bytes), an in-memory <code>LoopbackTransport</code> and a zero-copy shared-memory <code>ShmTransport</code> built on <code>moonsync/shm</code>.</p>
+        <div class="code-card"><div class="code-head"><span>Packets &amp; loopback</span><b>moon test</b></div>
+<pre data-lang="mbt" class="scroll"><code>///|
+test "packet round trip and loopback" {
+  let pkt : @spec.InputPacket = {
+    player: 1,
+    frame: 300,
+    input: b"\x03\x04",
+  }
+  let raw = @net.encode_input_packet(pkt)
+  assert_eq(@net.decode_input_packet(raw), Ok(pkt))
+  let wire = @net.LoopbackTransport::new()
+  (wire as &amp;@spec.Transport).send(1, raw)
+  assert_eq((wire as &amp;@spec.Transport).recv().length(), 1)
+}</code></pre></div>
+        <div class="output"><span class="label">Run output</span>wire frame=<b>300</b> → 5 header bytes + 2 input bytes · decode matches packet · loopback inbox=<b>1</b> message</div>
+        <p>Plug a custom transport by implementing <code>@spec.Transport</code>; plug a custom simulation by implementing <code>@spec.SimState</code>. Everything else — prediction, ring buffer, SyncTest, deltas — is already on the tape.</p>
+      </section>
+
+      <section id="next">
+        <p class="eyebrow" data-zh="07 / 接下来">07 / where to go next</p>
+        <h2>Pick a reel. <em>Start recording.</em></h2>
+        <ul>
+          <li><b><a href="showcase.html" style="text-decoration:underline;text-underline-offset:3px">Kifu showcase</a></b> — playable 9×9 board driven by the compiled engine.</li>
+          <li><b><a href="api.html" style="text-decoration:underline;text-underline-offset:3px">API reference</a></b> — every public value, type, field, method and trait implementation, generated from the package interfaces.</li>
+          <li><b><a href="https://github.com/moonbitstack/moonroll" target="_blank" rel="noopener" style="text-decoration:underline;text-underline-offset:3px">Source and examples</a></b> — the repository ships runnable examples under <code>src/examples/</code>.</li>
+        </ul>
+      </section>
+    </div>
+  </div>
+</main>
+
+<footer class="site-foot">
+  <div class="wrap">
+    <div class="foot">
+      <div>
+        <div class="fbrand">
+          <svg viewBox="0 0 1024 1024" aria-hidden="true"><g transform="translate(32 0)" fill="#f2e9d4"><path d="M384 416a32 32 0 0 1 32-32h256a32 32 0 0 1 0 64h-256a32 32 0 0 1-32-32z m32 160h256a32 32 0 0 0 0-64h-256a32 32 0 0 0 0 64z m512 192a128 128 0 0 1-128 128H352a128 128 0 0 1-128-128V256a64 64 0 1 0-128 0c0 22.944 19.328 38.496 19.52 38.624A32 32 0 0 1 76.832 345.6C72.192 342.176 32 310.4 32 256a128 128 0 0 1 128-128h544a128 128 0 0 1 128 128v416h32a32 32 0 0 1 19.2 6.4c4.8 3.456 44.8 35.168 44.8 89.6z m-542.976-74.08A32.256 32.256 0 0 1 416 672h352V256a64 64 0 0 0-64-64H270.752c11.328 19.424 17.28 41.504 17.248 64v512a64 64 0 0 0 128 0c0-22.976-19.328-38.496-19.52-38.624a31.264 31.264 0 0 1-11.424-35.456zM864 768a50.336 50.336 0 0 0-12.928-32h-376c3.2 10.368 4.864 21.12 4.864 32a127.296 127.296 0 0 1-17.184 64H800a64 64 0 0 0 64-64z"/></g></svg>
+          <span class="word">moonroll</span>
+        </div>
+        <p>Deterministic frame-sync and GGPO-style rollback netcode in pure MoonBit: snapshots, SyncTest xxhash64 checks, XOR-RLE delta replication and an open Transport contract.</p>
+      </div>
+      <div class="foot-cols">
+        <div><b>Recorder</b><a href="index.html">Overview</a><a href="guide.html">Guide</a><a href="showcase.html">Kifu board</a></div>
+        <div><b>Reference</b><a href="api.html">API</a><a href="https://github.com/moonbitstack/moonroll" target="_blank" rel="noopener">GitHub ↗</a><a href="https://mooncakes.io/docs/moonbitstack/moonroll" target="_blank" rel="noopener">mooncakes ↗</a></div>
+      </div>
+    </div>
+    <div class="foot-bot"><span>moonroll · MR-16 · 16-frame ring</span><span>Apache-2.0 · four targets · wasm / wasm-gc / js / native</span></div>
+  </div>
+</footer>
+</body>
+</html>

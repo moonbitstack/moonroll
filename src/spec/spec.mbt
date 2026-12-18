@@ -1,4 +1,6 @@
 ///|
+/// A deterministic simulation state image stored for one frame, with its
+/// xxhash64 fingerprint for SyncTest checks.
 #derive(Eq, Debug)
 pub(all) struct Snapshot {
   frame : Int32
@@ -7,6 +9,7 @@ pub(all) struct Snapshot {
 }
 
 ///|
+/// One player's input for one frame as carried over a transport.
 #derive(Eq, Debug)
 pub(all) struct InputPacket {
   player : Int32
@@ -15,6 +18,9 @@ pub(all) struct InputPacket {
 }
 
 ///|
+/// The deterministic simulation contract a host implements for rollback:
+/// `save` returns a byte image, `load` restores it, and `step` advances one
+/// frame from one input slice per player.
 pub(open) trait SimState {
   fn save(Self) -> Bytes
   fn load(Self, Bytes) -> Unit
@@ -22,6 +28,8 @@ pub(open) trait SimState {
 }
 
 ///|
+/// The carrier contract: send a payload to a peer and drain received
+/// `(peer, payload)` messages.
 pub(open) trait Transport {
   fn send(Self, Int32, Bytes) -> Unit
   fn recv(Self) -> Array[(Int32, Bytes)]

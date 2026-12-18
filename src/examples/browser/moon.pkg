@@ -1,0 +1,16 @@
+// Browser glue for the moonroll documentation site: exports the library's live
+// rollback, determinism and diffusion results to JavaScript. Only this package
+// builds for the js target; the library itself keeps all four targets.
+import {
+  "moonbitstack/moonroll",
+  "moonbitstack/moonroll/ggpo",
+  "moonbitstack/moonroll/spec",
+}
+
+supported_targets = "js"
+
+options(
+  link: { "js": { "format": "esm" } },
+)
+
+pkgtype(kind: "foreign_library")

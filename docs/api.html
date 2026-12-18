@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>API reference — moonroll</title>
+<meta name="description" content="Every public value, type, field, method, trait and trait implementation in moonroll, generated from the package interfaces and documentation comments.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%201024%201024'%3E%3Crect%20width='1024'%20height='1024'%20rx='190'%20fill='%23f2e9d4'/%3E%3Cg%20transform='translate(80%20118)%20scale(0.9)'%20fill='%231d1914'%3E%3Cpath%20d='M384%20416a32%2032%200%200%201%2032-32h256a32%2032%200%200%201%200%2064h-256a32%2032%200%200%201-32-32z%20m32%20160h256a32%2032%200%200%200%200-64h-256a32%2032%200%200%200%200%2064z%20m512%20192a128%20128%200%200%201-128%20128H352a128%20128%200%200%201-128-128V256a64%2064%200%201%200-128%200c0%2022.944%2019.328%2038.496%2019.52%2038.624A32%2032%200%200%201%2076.832%20345.6C72.192%20342.176%2032%20310.4%2032%20256a128%20128%200%200%201%20128-128h544a128%20128%200%200%201%20128%20128v416h32a32%2032%200%200%201%2019.2%206.4c4.8%203.456%2044.8%2035.168%2044.8%2089.6z%20m-542.976-74.08A32.256%2032.256%200%200%201%20416%20672h352V256a64%2064%200%200%200-64-64H270.752c11.328%2019.424%2017.28%2041.504%2017.248%2064v512a64%2064%200%200%200%20128%200c0-22.976-19.328-38.496-19.52-38.624a31.264%2031.264%200%200%201-11.424-35.456zM864%20768a50.336%2050.336%200%200%200-12.928-32h-376c3.2%2010.368%204.864%2021.12%204.864%2032a127.296%20127.296%200%200%201-17.184%2064H800a64%2064%200%200%200%2064-64z'/%3E%3C/g%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:ital,wght@0,400;0,500;0,600;0,700;0,800;0,900;1,500&family=IBM+Plex+Mono:wght@400;500;600&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/site.css">
+<script defer src="assets/site.js"></script>
+</head>
+<body data-page="api">
+<a class="skip" href="#main" data-zh="跳到正文">Skip to content</a>
+<header class="topbar-wrap">
+  <div class="wrap topbar">
+    <a class="brand" href="index.html" aria-label="moonroll home">
+      <span data-logo><svg viewBox="0 0 1024 1024" aria-hidden="true"><g transform="translate(32 0)" fill="currentColor"><path d="M384 416a32 32 0 0 1 32-32h256a32 32 0 0 1 0 64h-256a32 32 0 0 1-32-32z m32 160h256a32 32 0 0 0 0-64h-256a32 32 0 0 0 0 64z m512 192a128 128 0 0 1-128 128H352a128 128 0 0 1-128-128V256a64 64 0 1 0-128 0c0 22.944 19.328 38.496 19.52 38.624A32 32 0 0 1 76.832 345.6C72.192 342.176 32 310.4 32 256a128 128 0 0 1 128-128h544a128 128 0 0 1 128 128v416h32a32 32 0 0 1 19.2 6.4c4.8 3.456 44.8 35.168 44.8 89.6z m-542.976-74.08A32.256 32.256 0 0 1 416 672h352V256a64 64 0 0 0-64-64H270.752c11.328 19.424 17.28 41.504 17.248 64v512a64 64 0 0 0 128 0c0-22.976-19.328-38.496-19.52-38.624a31.264 31.264 0 0 1-11.424-35.456zM864 768a50.336 50.336 0 0 0-12.928-32h-376c3.2 10.368 4.864 21.12 4.864 32a127.296 127.296 0 0 1-17.184 64H800a64 64 0 0 0 64-64z"/></g></svg></span>
+      <div><span class="word">moonroll</span><span class="tag">State recorder · since frame 0000</span></div>
+    </a>
+    <nav class="nav" aria-label="Primary">
+      <a href="index.html" data-zh="录音机">Recorder</a>
+      <a href="guide.html" data-zh="指南">Guide</a>
+      <a class="on" href="api.html" data-zh="API">API</a>
+      <a href="showcase.html" data-zh="展示台">Showcase</a>
+      <a href="https://github.com/moonbitstack/moonroll" target="_blank" rel="noopener">GitHub ↗</a>
+    </nav>
+    <div class="tools">
+      <button class="tool-btn" id="themeBtn" type="button" aria-expanded="false" aria-controls="themeMenu" data-zh="显示">Display</button>
+      <button class="tool-btn" id="langBtn" type="button" aria-label="Switch language">中文</button>
+      <div class="theme-panel" id="themeMenu" hidden>
+        <h4 data-zh="外观模式">Appearance</h4>
+        <label class="theme-opt"><input type="radio" name="theme-mode" value="system" checked><span><b data-zh="跟随系统">System</b><span data-zh="首次访问默认，跟随系统深浅色">First visit follows the OS</span></span></label>
+        <label class="theme-opt"><input type="radio" name="theme-mode" value="light"><span><b data-zh="白昼 · 铝牌">Light · Aluminum</b><span data-zh="纸面桌台与拉丝铝面板">Paper desk, aluminum panels</span></span></label>
+        <label class="theme-opt"><input type="radio" name="theme-mode" value="dark"><span><b data-zh="暗夜 · 胡桃木">Dark · Walnut</b><span data-zh="胡桃木桌台与琥珀灯">Walnut desk, amber lamps</span></span></label>
+        <label class="theme-opt"><input type="radio" name="theme-mode" value="scheduled"><span><b data-zh="定时切换">Scheduled</b><span data-zh="所选时区 07:00–19:00 为白昼，其余为暗夜">Light 07:00–19:00 in the selected zone</span></span></label>
+        <div class="tz-row"><label for="tzSelect" data-zh="时区（IANA）">Time zone (IANA)</label><select id="tzSelect" aria-label="IANA time zone"></select></div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+  <header class="doc-head">
+    <div class="wrap">
+      <p class="crumb"><a href="index.html">Recorder</a> / <span data-zh="API 参考">API reference</span></p>
+      <div class="eyebrow" data-zh="由接口文件生成">Generated from the interface files</div>
+      <h1 data-zh="全部公开表面。">The whole surface.</h1>
+      <p class="lead" data-zh="六个包的每一个公开值、类型、字段、方法与 trait 实现，按包分组并附上说明与默认参数。本页由 <code>scripts/gen_api.py</code> 从各包 <code>pkg.generated.mbti</code> 与源码中的 <code>///</code> 注释生成；CI 重跑后要求 git diff 为空。">Every public value, type, field, method and trait implementation across the six packages, grouped by package with defaults and semantics. Generated by <code>scripts/gen_api.py</code> from each package's <code>pkg.generated.mbti</code> and <code>///</code> comments; CI re-runs the script and requires an empty diff.</p>
+    </div>
+  </header>
+
+  <div class="wrap api-layout">
+    <aside class="api-toc scroll" aria-label="API contents">
+<a class="toc-pkg" href="#pkg-moonroll">moonroll</a>
+<a href="#moonroll-v-checksum">checksum</a>
+<a href="#moonroll-v-delta_decode">delta_decode</a>
+<a href="#moonroll-v-delta_encode">delta_encode</a>
+<a href="#moonroll-v-new_session">new_session</a>
+<a href="#moonroll-v-synctest">synctest</a>
+<a class="toc-pkg" href="#pkg-spec">moonroll/spec</a>
+<a href="#spec-t-InputPacket">InputPacket</a>
+<a href="#spec-t-SimState">SimState</a>
+<a href="#spec-t-Snapshot">Snapshot</a>
+<a href="#spec-t-Transport">Transport</a>
+<a class="toc-pkg" href="#pkg-ggpo">moonroll/ggpo</a>
+<a href="#ggpo-v-state_checksum">state_checksum</a>
+<a href="#ggpo-t-RollbackSession">RollbackSession</a>
+<a class="toc-sub" href="#ggpo-m-RollbackSession-advance_frame">RollbackSession.advance_frame</a>
+<a class="toc-sub" href="#ggpo-m-RollbackSession-new">RollbackSession.new</a>
+<a class="toc-sub" href="#ggpo-m-RollbackSession-on_remote_input">RollbackSession.on_remote_input</a>
+<a href="#ggpo-t-SyncTestRunner">SyncTestRunner</a>
+<a class="toc-sub" href="#ggpo-m-SyncTestRunner-new">SyncTestRunner.new</a>
+<a class="toc-sub" href="#ggpo-m-SyncTestRunner-run_check">SyncTestRunner.run_check</a>
+<a class="toc-pkg" href="#pkg-repl">moonroll/repl</a>
+<a href="#repl-v-delta_decode">delta_decode</a>
+<a href="#repl-v-delta_encode">delta_encode</a>
+<a href="#repl-t-InterpBuffer">InterpBuffer</a>
+<a class="toc-sub" href="#repl-m-InterpBuffer-new">InterpBuffer.new</a>
+<a class="toc-sub" href="#repl-m-InterpBuffer-push">InterpBuffer.push</a>
+<a class="toc-sub" href="#repl-m-InterpBuffer-sample">InterpBuffer.sample</a>
+<a class="toc-pkg" href="#pkg-net">moonroll/net</a>
+<a href="#net-v-decode_input_packet">decode_input_packet</a>
+<a href="#net-v-encode_input_packet">encode_input_packet</a>
+<a href="#net-t-LoopbackTransport">LoopbackTransport</a>
+<a class="toc-sub" href="#net-m-LoopbackTransport-new">LoopbackTransport.new</a>
+<a href="#net-t-ShmTransport">ShmTransport</a>
+<a class="toc-sub" href="#net-m-ShmTransport-new">ShmTransport.new</a>
+<a class="toc-pkg" href="#pkg-laws">moonroll/laws</a>
+<a href="#laws-v-law_confirmed_le_current">law_confirmed_le_current</a>
+<a href="#laws-v-law_input_delay_nonneg">law_input_delay_nonneg</a>
+<a href="#laws-v-law_ring_slot_nonneg">law_ring_slot_nonneg</a>
+<a href="#laws-v-law_rollback_window_bound">law_rollback_window_bound</a>
+<a href="#laws-v-law_snapshot_len_conserved">law_snapshot_len_conserved</a>
+    </aside>
+    <div class="api-content">
+<section class="api-pkg" id="pkg-moonroll">
+<h2>moonroll</h2>
+<p class="api-intro">Root facade: session creation, checksum, delta helpers and SyncTest.</p>
+<div class="api-group-title">Values</div>
+<div class="api-item" id="moonroll-v-checksum"><div class="api-sig"><span class="kw">pub fn</span> <span class="fn">checksum</span>(BytesView) <span class="kw">-&gt;</span> UInt64</div><p class="api-desc">Fingerprint a state image with xxhash64 (shortcut for <code>@ggpo.state_checksum</code>).</p><a class="api-back" href="#main">&uarr; top</a></div>
+<div class="api-item" id="moonroll-v-delta_decode"><div class="api-sig"><span class="kw">pub fn</span> <span class="fn">delta_decode</span>(Bytes, Bytes) <span class="kw">-&gt;</span> Bytes</div><p class="api-desc">Decode a snapshot delta produced by <code>delta_encode</code> (shortcut for <code>@repl.delta_decode</code>).</p><a class="api-back" href="#main">&uarr; top</a></div>
+<div class="api-item" id="moonroll-v-delta_encode"><div class="api-sig"><span class="kw">pub fn</span> <span class="fn">delta_encode</span>(Bytes, Bytes) <span class="kw">-&gt;</span> Bytes</div><p class="api-desc">Encode a snapshot delta with XOR + zero-run RLE (shortcut for <code>@repl.delta_encode</code>).</p><a class="api-back" href="#main">&uarr; top</a></div>
+<div class="api-item" id="moonroll-v-new_session"><div class="api-sig"><span class="kw">pub fn</span> <span class="fn">new_session</span>(num_players? : Int32, max_rollback? : Int32, input_delay? : Int32, input_size? : Int32) <span class="kw">-&gt;</span> @ggpo.RollbackSession</div><p class="api-desc">Create a rollback session through the root facade. Defaults match <code>@ggpo.RollbackSession::new</code>: two players, 16-frame rollback window, no input delay and one-byte inputs.</p><a class="api-back" href="#main">&uarr; top</a></div>
+<div class="api-item" id="moonroll-v-synctest"><div class="api-sig"><span class="kw">pub fn</span> <span class="fn">synctest</span>(&amp;@spec.SimState, Array[Array[Bytes]], check_distance? : Int32) <span class="kw">-&gt;</span> Bool</div><p class="api-desc">Run SyncTest determinism verification over frames using a fresh runner with the given <code>check_distance</code> (default four).</p><a class="api-back" href="#main">&uarr; top</a></div>
+</section>
+<section class="api-pkg" id="pkg-spec">
+<h2>moonroll/spec</h2>
+<p class="api-intro">Contracts shared by the engine and every transport adapter: snapshots, input packets, SimState and Transport.</p>
+<div class="api-group-title">Types and traits</div>
+<div class="api-item" id="spec-t-InputPacket"><div class="api-sig"><span class="kw">pub(all) struct</span> <span class="fn">InputPacket</span></div>
+<p class="api-desc">One player&#x27;s input for one frame as carried over a transport.</p>
+<div class="api-members">
+<div class="api-sig api-sig--member">frame : Int32</div>
+<div class="api-sig api-sig--member">input : Bytes</div>
+<div class="api-sig api-sig--member">player : Int32</div>
+</div>
+</div>
+<div class="api-item" id="spec-t-SimState"><div class="api-sig"><span class="kw">pub(open) trait</span> <span class="fn">SimState</span></div>
+<p class="api-desc">The deterministic simulation contract a host implements for rollback: <code>save</code> returns a byte image, <code>load</code> restores it, and <code>step</code> advances one frame from one input slice per player.</p>
+<div class="api-members">
+<div class="api-sig api-sig--member">fn load(Self, Bytes) -&gt; Unit</div>
+<div class="api-sig api-sig--member">fn save(Self) -&gt; Bytes</div>
+<div class="api-sig api-sig--member">fn step(Self, Array[Bytes]) -&gt; Unit</div>
+</div>
+</div>
+<div class="api-item" id="spec-t-Snapshot"><div class="api-sig"><span class="kw">pub(all) struct</span> <span class="fn">Snapshot</span></div>
+<p class="api-desc">A deterministic simulation state image stored for one frame, with its xxhash64 fingerprint for SyncTest checks.</p>
+<div class="api-members">
+<div class="api-sig api-sig--member">checksum : UInt64</div>
+<div class="api-sig api-sig--member">data : Bytes</div>
+<div class="api-sig api-sig--member">frame : Int32</div>
+</div>
+</div>
+<div class="api-item" id="spec-t-Transport"><div class="api-sig"><span class="kw">pub(open) trait</span> <span class="fn">Transport</span></div>
+<p class="api-desc">The carrier contract: send a payload to a peer and drain received <code>(peer, payload)</code> messages.</p>
+<div class="api-members">
+<div class="api-sig api-sig--member">fn recv(Self) -&gt; Array[(Int32, Bytes)]</div>
+<div class="api-sig api-sig--member">fn send(Self, Int32, Bytes) -&gt; Unit</div>
+</div>
+</div>
+</section>
+<section class="api-pkg" id="pkg-ggpo">
+<h2>moonroll/ggpo</h2>
+<p class="api-intro">Input prediction, the bounded snapshot ring, rollback replay and SyncTest xorchecks.</p>
+<div class="api-group-title">Values</div>
+<div class="api-item" id="ggpo-v-state_checksum"><div class="api-sig"><span class="kw">pub fn</span> <span class="fn">state_checksum</span>(BytesView) <span class="kw">-&gt;</span> UInt64</div><p class="api-desc">Fingerprint a state image with xxhash64 (<code>seed = 0</code>), the digest used by snapshots and SyncTest.</p><a class="api-back" href="#main">&uarr; top</a></div>
+<div class="api-group-title">Types and traits</div>
+<div class="api-item" id="ggpo-t-RollbackSession"><div class="api-sig"><span class="kw">pub(all) struct</span> <span class="fn">RollbackSession</span></div>
+<p class="api-desc">A two-or-more-player rollback session: input prediction, delayed local input, bounded snapshot ring and replay from a mispredicted frame.</p>
+<div class="api-members">
+<div class="api-sig api-sig--member">input_delay : Int32</div>
+<div class="api-sig api-sig--member">inputs : Map[Int32, Array[Bytes?]]</div>
+<div class="api-sig api-sig--member">last_confirmed : Array[Bytes]</div>
+<div class="api-sig api-sig--member">max_rollback : Int32</div>
+<div class="api-sig api-sig--member">mut current_frame : Int32</div>
+<div class="api-sig api-sig--member">mut rollback_count : Int32</div>
+<div class="api-sig api-sig--member">num_players : Int32</div>
+<div class="api-sig api-sig--member">snapshots : Map[Int32, @spec.Snapshot]</div>
+</div>
+<div class="api-item" id="ggpo-m-RollbackSession-advance_frame"><div class="api-sig"><span class="kw">pub fn</span> RollbackSession::<span class="fn">advance_frame</span>(Self, &amp;@spec.SimState, Int32, Bytes) <span class="kw">-&gt;</span> UInt64</div><p class="api-desc">Save a snapshot for the current frame, record the local input, predict missing inputs from each player&#x27;s last confirmed value, step the state, advance the frame, prune outside the rollback window and return the post-step xxhash64 digest.</p><a class="api-back" href="#main">&uarr; top</a></div>
+<div class="api-item" id="ggpo-m-RollbackSession-new"><div class="api-sig"><span class="kw">pub fn</span> RollbackSession::<span class="fn">new</span>(num_players? : Int32, max_rollback? : Int32, input_delay? : Int32, input_size? : Int32) <span class="kw">-&gt;</span> Self</div><p class="api-desc">Create a session. Defaults: two players, a 16-frame rollback window, no input delay and a one-byte input size.</p><a class="api-back" href="#main">&uarr; top</a></div>
+<div class="api-item" id="ggpo-m-RollbackSession-on_remote_input"><div class="api-sig"><span class="kw">pub fn</span> RollbackSession::<span class="fn">on_remote_input</span>(Self, &amp;@spec.SimState, Int32, Int32, Bytes) <span class="kw">-&gt;</span> Bool</div><p class="api-desc">Deliver a remote player&#x27;s input for <code>frame</code>. Returns <code>false</code> when the frame is still ahead (or the snapshot was pruned) or when the input matches the prediction; otherwise reloads that snapshot, replays up to the current frame, increments <code>rollback_count</code> and returns <code>true</code>.</p><a class="api-back" href="#main">&uarr; top</a></div>
+</div>
+<div class="api-item" id="ggpo-t-SyncTestRunner"><div class="api-sig"><span class="kw">pub(all) struct</span> <span class="fn">SyncTestRunner</span></div>
+<p class="api-desc">SyncTest configuration: how many frames back each replay comparison runs.</p>
+<div class="api-members">
+<div class="api-sig api-sig--member">check_distance : Int32</div>
+</div>
+<div class="api-item" id="ggpo-m-SyncTestRunner-new"><div class="api-sig"><span class="kw">pub fn</span> SyncTestRunner::<span class="fn">new</span>(check_distance? : Int32) <span class="kw">-&gt;</span> Self</div><p class="api-desc">Create a SyncTest runner; <code>check_distance</code> defaults to four frames.</p><a class="api-back" href="#main">&uarr; top</a></div>
+<div class="api-item" id="ggpo-m-SyncTestRunner-run_check"><div class="api-sig"><span class="kw">pub fn</span> SyncTestRunner::<span class="fn">run_check</span>(Self, &amp;@spec.SimState, Array[Array[Bytes]]) <span class="kw">-&gt;</span> Bool</div><p class="api-desc">Verifies deterministic save/load/step by re-simulating from earlier snapshots and asserting identical xxhash64 checksums. Returns <code>false</code> on the first frame whose replayed digest differs from the original run.</p><a class="api-back" href="#main">&uarr; top</a></div>
+</div>
+</section>
+<section class="api-pkg" id="pkg-repl">
+<h2>moonroll/repl</h2>
+<p class="api-intro">Server-authoritative replication helpers: XOR-RLE delta snapshots and interpolation.</p>
+<div class="api-group-title">Values</div>
+<div class="api-item" id="repl-v-delta_decode"><div class="api-sig"><span class="kw">pub fn</span> <span class="fn">delta_decode</span>(Bytes, Bytes) <span class="kw">-&gt;</span> Bytes</div><p class="api-desc">XOR + zero-run RLE delta decoder. Reconstructs the current image from the previous image and the delta produced by <code>delta_encode</code>.</p><a class="api-back" href="#main">&uarr; top</a></div>
+<div class="api-item" id="repl-v-delta_encode"><div class="api-sig"><span class="kw">pub fn</span> <span class="fn">delta_encode</span>(Bytes, Bytes) <span class="kw">-&gt;</span> Bytes</div><p class="api-desc">XOR + zero-run RLE delta encoder for fixed-size state snapshots. Equal zero runs collapse to two bytes (<code>0x00</code> followed by a run length up to 255).</p><a class="api-back" href="#main">&uarr; top</a></div>
+<div class="api-group-title">Types and traits</div>
+<div class="api-item" id="repl-t-InterpBuffer"><div class="api-sig"><span class="kw">pub(all) struct</span> <span class="fn">InterpBuffer</span></div>
+<p class="api-desc">A timestamped sample buffer for client-side linear interpolation between received replication snapshots.</p>
+<div class="api-members">
+<div class="api-sig api-sig--member">samples : Array[(Double, Double)]</div>
+</div>
+<div class="api-item" id="repl-m-InterpBuffer-new"><div class="api-sig"><span class="kw">pub fn</span> InterpBuffer::<span class="fn">new</span>() <span class="kw">-&gt;</span> Self</div><p class="api-desc">Create an empty interpolation buffer.</p><a class="api-back" href="#main">&uarr; top</a></div>
+<div class="api-item" id="repl-m-InterpBuffer-push"><div class="api-sig"><span class="kw">pub fn</span> InterpBuffer::<span class="fn">push</span>(Self, Double, Double) <span class="kw">-&gt;</span> Unit</div><p class="api-desc">Append a <code>(time, value)</code> sample to the buffer.</p><a class="api-back" href="#main">&uarr; top</a></div>
+<div class="api-item" id="repl-m-InterpBuffer-sample"><div class="api-sig"><span class="kw">pub fn</span> InterpBuffer::<span class="fn">sample</span>(Self, Double) <span class="kw">-&gt;</span> Double</div><p class="api-desc">Sample the buffer at <code>time</code>: clamps to the first/last sample and linearly interpolates between neighbouring samples in between.</p><a class="api-back" href="#main">&uarr; top</a></div>
+</div>
+</section>
+<section class="api-pkg" id="pkg-net">
+<h2>moonroll/net</h2>
+<p class="api-intro">Input packet wire codec, loopback transport and zero-copy shared-memory transport.</p>
+<div class="api-group-title">Values</div>
+<div class="api-item" id="net-v-decode_input_packet"><div class="api-sig"><span class="kw">pub fn</span> <span class="fn">decode_input_packet</span>(BytesView) <span class="kw">-&gt;</span> Result[@spec.InputPacket, String]</div><p class="api-desc">Decode an <code>InputPacket</code> from wire bytes. Returns an error when the buffer is shorter than the five-byte header.</p><a class="api-back" href="#main">&uarr; top</a></div>
+<div class="api-item" id="net-v-encode_input_packet"><div class="api-sig"><span class="kw">pub fn</span> <span class="fn">encode_input_packet</span>(@spec.InputPacket) <span class="kw">-&gt;</span> Bytes</div><p class="api-desc">Encode an <code>InputPacket</code> on the wire: one byte player id, four bytes little-endian frame, then the raw input bytes.</p><a class="api-back" href="#main">&uarr; top</a></div>
+<div class="api-group-title">Types and traits</div>
+<div class="api-item" id="net-t-LoopbackTransport"><div class="api-sig"><span class="kw">pub(all) struct</span> <span class="fn">LoopbackTransport</span></div>
+<p class="api-desc">In-memory <code>Transport</code> that queues sent payloads and drains them on <code>recv</code>.</p>
+<div class="api-members">
+<div class="api-sig api-sig--member">inbox : Array[(Int32, Bytes)]</div>
+</div>
+<div class="api-impl"><div class="api-impl-sig"><span class="kw">pub impl</span> @spec.Transport for LoopbackTransport</div><p class="api-desc">Drain every queued <code>(peer, payload)</code> pair and clear the inbox.</p></div>
+<div class="api-item" id="net-m-LoopbackTransport-new"><div class="api-sig"><span class="kw">pub fn</span> LoopbackTransport::<span class="fn">new</span>() <span class="kw">-&gt;</span> Self</div><p class="api-desc">Create an empty loopback transport.</p><a class="api-back" href="#main">&uarr; top</a></div>
+</div>
+<div class="api-item" id="net-t-ShmTransport"><div class="api-sig"><span class="kw">pub struct</span> <span class="fn">ShmTransport</span></div>
+<p class="api-desc">Zero-copy shared-memory rollback <code>Transport</code> backed by <code>moonsync/shm::ShmRing</code>.</p>
+<div class="api-members">
+<div class="api-sig api-sig--member">ring : @shm.ShmRing</div>
+</div>
+<div class="api-impl"><div class="api-impl-sig"><span class="kw">pub impl</span> @moonsync.Closable for ShmTransport</div><p class="api-desc">Close the underlying shared-memory ring; further sends are dropped.</p></div>
+<div class="api-impl"><div class="api-impl-sig"><span class="kw">pub impl</span> @spec.Transport for ShmTransport</div><p class="api-desc">Close the underlying shared-memory ring; further sends are dropped.</p></div>
+<div class="api-item" id="net-m-ShmTransport-new"><div class="api-sig"><span class="kw">pub fn</span> ShmTransport::<span class="fn">new</span>(capacity? : Int32, slot_bytes? : Int32) <span class="kw">-&gt;</span> Self raise @moonsync.SyncError</div><p class="api-desc">Create a <code>ShmTransport</code> with <code>capacity</code> queued frames of up to <code>slot_bytes</code> each.</p><a class="api-back" href="#main">&uarr; top</a></div>
+</div>
+</section>
+<section class="api-pkg" id="pkg-laws">
+<h2>moonroll/laws</h2>
+<p class="api-intro">Formally checked invariants for rollback windows, ring slots, delay bounds and snapshot lengths.</p>
+<div class="api-group-title">Values</div>
+<div class="api-item" id="laws-v-law_confirmed_le_current"><div class="api-sig"><span class="kw">pub fn</span> <span class="fn">law_confirmed_le_current</span>(Int32, Int32) <span class="kw">-&gt;</span> Bool</div><p class="api-desc">Proved invariant: a confirmed frame never exceeds the current frame and both stay in the reachable range (<code>-1 &lt;= confirmed &lt;= current</code>, <code>current &gt;= 0</code>).</p><a class="api-back" href="#main">&uarr; top</a></div>
+<div class="api-item" id="laws-v-law_input_delay_nonneg"><div class="api-sig"><span class="kw">pub fn</span> <span class="fn">law_input_delay_nonneg</span>(Int32) <span class="kw">-&gt;</span> Bool</div><p class="api-desc">Proved invariant: a valid input delay lies in the supported <code>0..8</code> range.</p><a class="api-back" href="#main">&uarr; top</a></div>
+<div class="api-item" id="laws-v-law_ring_slot_nonneg"><div class="api-sig"><span class="kw">pub fn</span> <span class="fn">law_ring_slot_nonneg</span>(Int32, Int32) <span class="kw">-&gt;</span> Bool</div><p class="api-desc">Proved invariant: the ring-buffer slot for a non-negative frame is always within <code>[0, cap)</code>.</p><a class="api-back" href="#main">&uarr; top</a></div>
+<div class="api-item" id="laws-v-law_rollback_window_bound"><div class="api-sig"><span class="kw">pub fn</span> <span class="fn">law_rollback_window_bound</span>(Int32, Int32, Int32) <span class="kw">-&gt;</span> Bool</div><p class="api-desc">Proved invariant: a rollback target stays inside the <code>max_rollback</code> window behind the current frame.</p><a class="api-back" href="#main">&uarr; top</a></div>
+<div class="api-item" id="laws-v-law_snapshot_len_conserved"><div class="api-sig"><span class="kw">pub fn</span> <span class="fn">law_snapshot_len_conserved</span>(Int32, Int32) <span class="kw">-&gt;</span> Bool</div><p class="api-desc">Proved invariant: equal-length snapshot images conserve their length across a save/load pair.</p><a class="api-back" href="#main">&uarr; top</a></div>
+</section>
+    </div>
+  </div>
+</main>
+
+<footer class="site-foot">
+  <div class="wrap">
+    <div class="foot">
+      <div>
+        <div class="fbrand"><svg viewBox="0 0 1024 1024" aria-hidden="true"><g transform="translate(32 0)" fill="#f2e9d4"><path d="M384 416a32 32 0 0 1 32-32h256a32 32 0 0 1 0 64h-256a32 32 0 0 1-32-32z m32 160h256a32 32 0 0 0 0-64h-256a32 32 0 0 0 0 64z m512 192a128 128 0 0 1-128 128H352a128 128 0 0 1-128-128V256a64 64 0 1 0-128 0c0 22.944 19.328 38.496 19.52 38.624A32 32 0 0 1 76.832 345.6C72.192 342.176 32 310.4 32 256a128 128 0 0 1 128-128h544a128 128 0 0 1 128 128v416h32a32 32 0 0 1 19.2 6.4c4.8 3.456 44.8 35.168 44.8 89.6z m-542.976-74.08A32.256 32.256 0 0 1 416 672h352V256a64 64 0 0 0-64-64H270.752c11.328 19.424 17.28 41.504 17.248 64v512a64 64 0 0 0 128 0c0-22.976-19.328-38.496-19.52-38.624a31.264 31.264 0 0 1-11.424-35.456zM864 768a50.336 50.336 0 0 0-12.928-32h-376c3.2 10.368 4.864 21.12 4.864 32a127.296 127.296 0 0 1-17.184 64H800a64 64 0 0 0 64-64z"/></g></svg><span class="word">moonroll</span></div>
+        <p>Deterministic frame-sync and GGPO-style rollback netcode in pure MoonBit: snapshots, SyncTest xxhash64 checks, XOR-RLE delta replication and an open Transport contract.</p>
+      </div>
+      <div class="foot-cols">
+        <div><b>Recorder</b><a href="index.html">Overview</a><a href="guide.html">Guide</a><a href="showcase.html">Kifu board</a></div>
+        <div><b>Reference</b><a href="api.html">API</a><a href="https://github.com/moonbitstack/moonroll" target="_blank" rel="noopener">GitHub ↗</a><a href="https://mooncakes.io/docs/moonbitstack/moonroll" target="_blank" rel="noopener">mooncakes ↗</a></div>
+      </div>
+    </div>
+    <div class="foot-bot"><span>moonroll · MR-16 · 16-frame ring</span><span>Generated from pkg.generated.mbti</span></div>
+  </div>
+</footer>
+</body>
+</html>

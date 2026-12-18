@@ -1,0 +1,770 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Reversible Escapement — moonroll easter egg</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%201024%201024'%3E%3Crect%20width='1024'%20height='1024'%20rx='190'%20fill='%23f2e9d4'/%3E%3Cg%20transform='translate(80%20118)%20scale(0.9)'%20fill='%231d1914'%3E%3Cpath%20d='M384%20416a32%2032%200%200%201%2032-32h256a32%2032%200%200%201%200%2064h-256a32%2032%200%200%201-32-32z%20m32%20160h256a32%2032%200%200%200%200-64h-256a32%2032%200%200%200%200%2064z%20m512%20192a128%20128%200%200%201-128%20128H352a128%20128%200%200%201-128-128V256a64%2064%200%201%200-128%200c0%2022.944%2019.328%2038.496%2019.52%2038.624A32%2032%200%200%201%2076.832%20345.6C72.192%20342.176%2032%20310.4%2032%20256a128%20128%200%200%201%20128-128h544a128%20128%200%200%201%20128%20128v416h32a32%2032%200%200%201%2019.2%206.4c4.8%203.456%2044.8%2035.168%2044.8%2089.6z%20m-542.976-74.08A32.256%2032.256%200%200%201%20416%20672h352V256a64%2064%200%200%200-64-64H270.752c11.328%2019.424%2017.28%2041.504%2017.248%2064v512a64%2064%200%200%200%20128%200c0-22.976-19.328-38.496-19.52-38.624a31.264%2031.264%200%200%201-11.424-35.456zM864%20768a50.336%2050.336%200%200%200-12.928-32h-376c3.2%2010.368%204.864%2021.12%204.864%2032a127.296%20127.296%200%200%201-17.184%2064H800a64%2064%200%200%200%2064-64z'/%3E%3C/g%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400;0,6..96,500;0,6..96,600;1,6..96,400;1,6..96,500&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=IBM+Plex+Mono:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --night:#0c1c24;
+    --night-2:#102630;
+    --night-3:#16323d;
+    --dial:#efe6d1;
+    --dial-2:#ddd1b6;
+    --dial-ink:#16262e;
+    --brass:#c19a5b;
+    --brass-hi:#e4c48d;
+    --brass-lo:#7e6136;
+    --ruby:#c12847;
+    --line:rgba(193,154,91,.32);
+    --line-soft:rgba(193,154,91,.16);
+    --serif:"Bodoni Moda","Didot","Times New Roman",serif;
+    --garamond:"Cormorant Garamond","Georgia",serif;
+    --mono:"IBM Plex Mono","Consolas",monospace;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0;background:var(--night)}
+  html{overflow-anchor:none}
+  body{
+    color:var(--dial);font-family:var(--garamond);font-size:18px;line-height:1.5;overflow-x:clip;
+    background:
+      radial-gradient(1100px 700px at 78% 8%,rgba(44,92,108,.42),transparent 62%),
+      radial-gradient(900px 600px at 8% 58%,rgba(31,74,90,.28),transparent 65%),
+      var(--night);
+    -webkit-user-select:none;user-select:none;
+  }
+  pre,code,input,textarea{user-select:text;-webkit-user-select:text}
+  img,svg,canvas,a{-webkit-user-drag:none}
+  a{color:inherit;text-decoration:none}
+  ::selection{background:rgba(193,154,91,.35);color:#fff}
+  @supports selector(::-webkit-scrollbar){
+    html::-webkit-scrollbar{width:10px;height:10px}
+    html::-webkit-scrollbar-track{background:transparent}
+    html::-webkit-scrollbar-thumb{border:3px solid transparent;background-clip:content-box;border-radius:99px;background-color:rgba(193,154,91,.5)}
+    html.at-top::-webkit-scrollbar-thumb{background-color:transparent}
+    .scroll::-webkit-scrollbar{width:7px;height:7px}
+    .scroll::-webkit-scrollbar-track{background:transparent}
+    .scroll::-webkit-scrollbar-thumb{border:2px solid transparent;background-clip:content-box;border-radius:99px;background-color:rgba(193,154,91,.25)}
+    .scroll:hover::-webkit-scrollbar-thumb{background-color:rgba(193,154,91,.6)}
+  }
+  @supports not selector(::-webkit-scrollbar){
+    html{scrollbar-width:thin;scrollbar-color:rgba(193,154,91,.48) transparent}
+    html.at-top{scrollbar-color:transparent transparent}
+  }
+  .wrap{width:min(1220px,100% - 72px);margin:0 auto}
+  @media (width <= 760px){.wrap{width:min(100% - 34px,1220px)}}
+  .hairline{height:1px;background:linear-gradient(90deg,transparent,var(--line) 12%,var(--line) 88%,transparent)}
+  .eyebrow{font-family:var(--mono);font-size:10px;font-weight:400;letter-spacing:.3em;text-transform:uppercase;color:var(--brass);margin:0 0 14px}
+  .eyebrow span{display:inline-block;width:34px;height:1px;background:var(--brass);vertical-align:middle;margin-right:12px;opacity:.7}
+
+  /* ---------------- header ---------------- */
+  header{
+    position:sticky;top:0;z-index:50;background:rgba(9,23,30,.86);backdrop-filter:blur(10px);
+    border-bottom:1px solid var(--line);
+  }
+  header::after{content:"";position:absolute;left:0;right:0;bottom:-4px;height:1px;background:var(--line-soft)}
+  .topbar{display:flex;align-items:center;height:78px;gap:24px}
+  .brand{display:flex;align-items:center;gap:13px;flex:none}
+  .brand svg{width:46px;height:46px;display:block}
+  .brand .word{font-family:var(--serif);font-weight:500;font-size:26px;letter-spacing:.04em;line-height:1}
+  .brand .word i{font-style:italic;color:var(--brass-hi);font-weight:400}
+  .brand .sub{display:block;font-family:var(--mono);font-size:7.5px;letter-spacing:.34em;text-transform:uppercase;color:var(--brass);margin-top:5px}
+  nav{display:flex;align-items:center;gap:34px;margin-left:auto}
+  nav a{font-family:var(--mono);font-size:10px;letter-spacing:.22em;text-transform:uppercase;color:#cfc4aa;position:relative;padding:6px 0}
+  nav a::after{content:"";position:absolute;left:50%;right:50%;bottom:0;height:1px;background:var(--brass-hi);transition:left .2s,right .2s}
+  nav a:hover{color:#fff}
+  nav a:hover::after,nav a.on::after{left:0;right:0}
+  nav a.on{color:var(--brass-hi)}
+  .gh{
+    display:inline-flex;align-items:center;gap:9px;font-family:var(--mono);font-size:9.5px;letter-spacing:.18em;
+    text-transform:uppercase;color:var(--brass-hi);border:1px solid var(--brass);padding:10px 16px;
+    background:linear-gradient(180deg,rgba(193,154,91,.14),rgba(193,154,91,.04));
+    clip-path:polygon(8px 0,100% 0,100% calc(100% - 8px),calc(100% - 8px) 100%,0 100%,0 8px);
+  }
+  .gh:hover{background:rgba(193,154,91,.24);color:#fff}
+  @media (width <= 940px){nav{display:none}.topbar{height:66px;justify-content:space-between}}
+
+  /* ---------------- hero ---------------- */
+  .hero{position:relative;padding:54px 0 46px;overflow:hidden}
+  .hero::before{
+    content:"";position:absolute;inset:0;pointer-events:none;opacity:.5;
+    background:
+      repeating-linear-gradient(115deg,rgba(193,154,91,.05) 0 1px,transparent 1px 7px);
+    mask-image:linear-gradient(90deg,transparent,black 30%,black 70%,transparent);
+  }
+  .hero-grid{position:relative;display:grid;grid-template-columns:minmax(0,1.02fr) minmax(0,.98fr);gap:44px;align-items:center}
+  .house{display:flex;align-items:center;gap:14px;margin-bottom:26px}
+  .house .seal{
+    width:40px;height:40px;border:1px solid var(--brass);border-radius:50%;display:grid;place-items:center;flex:none;
+    font-family:var(--serif);font-size:17px;color:var(--brass-hi);position:relative;
+  }
+  .house .seal::after{content:"";position:absolute;inset:3px;border:1px solid var(--line);border-radius:50%}
+  .house p{margin:0;font-family:var(--mono);font-size:9.5px;line-height:1.7;letter-spacing:.2em;text-transform:uppercase;color:#a9a08b}
+  h1{
+    font-family:var(--serif);font-weight:400;font-size:clamp(48px,5.6vw,84px);line-height:1.0;
+    letter-spacing:-.025em;margin:0 0 26px;color:#f4ecdb;
+  }
+  h1 em{font-style:italic;font-weight:400;color:var(--brass-hi)}
+  h1 .amp{font-family:var(--garamond);font-style:italic;font-weight:400;color:var(--brass);font-size:.95em}
+  .rule-ornament{display:flex;align-items:center;gap:10px;margin:0 0 22px;color:var(--brass);max-width:460px}
+  .rule-ornament .l{height:1px;flex:1;background:linear-gradient(90deg,var(--brass),transparent)}
+  .rule-ornament .r{height:1px;flex:1;background:linear-gradient(270deg,var(--brass),transparent)}
+  .rule-ornament svg{width:22px;height:22px;flex:none}
+  .lede{font-family:var(--garamond);font-size:19px;line-height:1.62;color:#cfc5ae;max-width:48ch;margin:0 0 30px;font-weight:500}
+  .lede b{font-weight:600;color:#f2e8d3;font-style:italic}
+  .cta{display:flex;flex-wrap:wrap;gap:14px;align-items:center}
+  .btn{
+    display:inline-flex;align-items:center;gap:10px;font-family:var(--mono);font-size:10px;letter-spacing:.2em;
+    text-transform:uppercase;padding:14px 22px;cursor:pointer;position:relative;color:var(--night);
+    background:linear-gradient(180deg,#e6c996,var(--brass) 55%,#a9864e);
+    border:1px solid #f0d6a8;
+    box-shadow:inset 0 1px 0 rgba(255,255,255,.45), inset 0 -2px 0 rgba(0,0,0,.28), 0 5px 14px rgba(0,0,0,.35);
+    clip-path:polygon(9px 0,calc(100% - 9px) 0,100% 9px,100% calc(100% - 9px),calc(100% - 9px) 100%,9px 100%,0 calc(100% - 9px),0 9px);
+  }
+  .btn:hover{background:linear-gradient(180deg,#f2d9a9,#caa466 55%,#b08c52)}
+  .btn.ghost{
+    background:transparent;color:var(--brass-hi);border:1px solid var(--brass);box-shadow:none;
+  }
+  .btn.ghost:hover{background:rgba(193,154,91,.14);color:#fff}
+  .creds{display:flex;gap:0;margin-top:34px;border-top:1px solid var(--line);border-bottom:1px solid var(--line-soft);max-width:490px}
+  .creds div{padding:12px 20px 11px;border-right:1px solid var(--line-soft)}
+  .creds div:first-child{padding-left:0}
+  .creds div:last-child{border-right:0}
+  .creds b{display:block;font-family:var(--serif);font-size:23px;font-weight:500;line-height:1;color:#f2e8d2;letter-spacing:.01em}
+  .creds span{font-family:var(--mono);font-size:8px;letter-spacing:.2em;text-transform:uppercase;color:#948b77}
+
+  /* ---------------- dial ---------------- */
+  .dial-stage{position:relative;display:flex;align-items:center;justify-content:center;min-height:520px}
+  .dial-halo{position:absolute;width:88%;aspect-ratio:1;border-radius:50%;
+    background:radial-gradient(closest-side,rgba(193,154,91,.16),rgba(193,154,91,.04) 58%,transparent 72%);}
+  .dial-shell{position:relative;width:min(100%,530px);aspect-ratio:1;filter:drop-shadow(0 34px 38px rgba(0,0,0,.55))}
+  .dial-shell svg{width:100%;height:100%;display:block;overflow:visible}
+  .dial-plaque{
+    position:absolute;left:50%;bottom:-6px;transform:translateX(-50%);
+    font-family:var(--mono);font-size:8.5px;letter-spacing:.26em;text-transform:uppercase;color:var(--brass-hi);
+    border:1px solid var(--line);padding:6px 16px;background:rgba(9,23,30,.9);white-space:nowrap;
+    clip-path:polygon(6px 0,calc(100% - 6px) 0,100% 50%,calc(100% - 6px) 100%,6px 100%,0 50%);
+  }
+  .dial-plaque b{font-weight:500;color:#fff}
+  .readout{
+    position:absolute;left:50%;top:106px;transform:translateX(-50%);text-align:center;pointer-events:none;
+    width:138px;padding:8px 6px 7px;z-index:3;
+    background:linear-gradient(180deg,#f4ecd9,#e2d5b8);border:1px solid #a98d5d;
+    box-shadow:inset 0 0 0 3px rgba(255,255,255,.35), inset 0 1px 3px rgba(0,0,0,.14), 0 3px 6px rgba(0,0,0,.28);
+    clip-path:polygon(8px 0,calc(100% - 8px) 0,100% 8px,100% calc(100% - 8px),calc(100% - 8px) 100%,8px 100%,0 calc(100% - 8px),0 8px);
+  }
+  .readout .lbl{font-family:var(--mono);font-size:7px;letter-spacing:.24em;text-transform:uppercase;color:#6a6a5f}
+  .readout .num{font-family:var(--mono);font-size:27px;line-height:1;font-weight:500;color:var(--dial-ink);letter-spacing:.04em}
+  .readout .hash{font-family:var(--mono);font-size:7.5px;letter-spacing:.06em;color:#5f5e53;margin-top:3px}
+  .drag-hint{position:absolute;right:2px;top:2px;font-family:var(--mono);font-size:8px;letter-spacing:.18em;text-transform:uppercase;color:#8f8672;text-align:right;line-height:1.8}
+  .drag-hint b{display:block;color:var(--brass-hi);font-weight:400}
+  .drag-hint span{display:block;color:#a69b83}
+  @media (width <= 980px){
+    .hero-grid{grid-template-columns:1fr;gap:26px}
+    .dial-stage{min-height:0;margin-top:10px}
+    .dial-shell{width:min(100%,460px)}
+  }
+  @media (width <= 480px){
+    .readout .num{font-size:21px}
+    .readout{width:112px;top:92px}
+    .drag-hint{display:none}
+  }
+
+  /* ---------------- movement strip ---------------- */
+  .mech{margin-top:6px;border-top:1px solid var(--line);border-bottom:1px solid var(--line);background:
+    linear-gradient(180deg,rgba(193,154,91,.06),rgba(193,154,91,.015));}
+  .mech-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr))}
+  .jewel{padding:28px 26px 26px;border-right:1px solid var(--line-soft);position:relative;min-width:0}
+  .jewel:last-child{border-right:0}
+  .jewel .idx{font-family:var(--mono);font-size:8.5px;letter-spacing:.24em;color:var(--brass);margin-bottom:14px;display:flex;justify-content:space-between;align-items:center}
+  .jewel .idx::after{content:"";width:7px;height:7px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#ff7d93,var(--ruby) 55%,#5e0f20);box-shadow:0 0 0 1px rgba(0,0,0,.35)}
+  .jewel h3{font-family:var(--serif);font-weight:500;font-size:25px;line-height:1.08;margin:0 0 9px;color:#f1e7d2;letter-spacing:.005em}
+  .jewel p{margin:0;font-family:var(--garamond);font-size:15.5px;line-height:1.58;color:#b7ad98;font-weight:500}
+  @media (width <= 900px){.mech-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.jewel:nth-child(2){border-right:0}.jewel:nth-child(-n+2){border-bottom:1px solid var(--line-soft)}}
+  @media (width <= 520px){.mech-grid{grid-template-columns:1fr}.jewel{border-right:0 !important;border-bottom:1px solid var(--line-soft)}.jewel:last-child{border-bottom:0}}
+
+  /* ---------------- chapter / interactive ---------------- */
+  .chapter{padding:76px 0 30px}
+  .chap-grid{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:54px;align-items:center}
+  .chap-no{font-family:var(--serif);font-size:15px;font-style:italic;color:var(--brass);display:block;margin-bottom:6px}
+  h2{font-family:var(--serif);font-weight:400;font-size:clamp(40px,4.8vw,68px);line-height:1.02;letter-spacing:-.02em;margin:0 0 18px;color:#f3ead9}
+  h2 em{font-style:italic;color:var(--brass-hi)}
+  .chap-grid p{font-family:var(--garamond);font-size:18px;line-height:1.66;color:#c3b9a2;margin:0 0 16px;font-weight:500;max-width:46ch}
+  .chap-grid p b{color:#efe5d0;font-weight:600}
+  .spec-plate{margin-top:28px;border:1px solid var(--line);background:rgba(8,21,28,.55);padding:18px 20px;position:relative}
+  .spec-plate::before{content:"";position:absolute;inset:4px;border:1px solid rgba(193,154,91,.13);pointer-events:none}
+  .spec-plate .row{display:flex;justify-content:space-between;gap:18px;padding:8px 0;border-bottom:1px solid var(--line-soft);font-family:var(--mono);font-size:10px;letter-spacing:.08em}
+  .spec-plate .row:last-child{border-bottom:0}
+  .spec-plate .row span{color:#8f8672;text-transform:uppercase;font-size:8.5px;letter-spacing:.2em}
+  .spec-plate .row b{font-weight:400;color:#f0e6d0}
+
+  /* comparator panel */
+  .comparator{
+    position:relative;border:1px solid var(--brass-lo);padding:28px;background:
+      radial-gradient(400px 240px at 20% 0%,rgba(193,154,91,.1),transparent 70%),rgba(8,21,28,.72);
+    box-shadow:inset 0 0 0 5px rgba(8,21,28,.65), inset 0 0 0 6px rgba(193,154,91,.18), 0 24px 40px rgba(0,0,0,.35);
+  }
+  .comparator::before,.comparator::after{content:"";position:absolute;width:7px;height:7px;border-radius:50%;
+    background:radial-gradient(circle at 35% 35%,#e9cf9c,#8f6f3d);box-shadow:0 1px 2px #000}
+  .comparator::before{left:12px;top:12px}.comparator::after{right:12px;top:12px}
+  .comp-top{display:flex;justify-content:space-between;align-items:baseline;gap:10px;margin-bottom:18px}
+  .comp-top h3{font-family:var(--garamond);font-weight:500;font-size:26px;margin:0;color:#f1e6d0;font-style:italic}
+  .comp-top .ver{font-family:var(--mono);font-size:8px;letter-spacing:.22em;text-transform:uppercase;color:var(--brass)}
+  .comp-bars{display:grid;gap:12px;margin-bottom:20px}
+  .bar-row{display:grid;grid-template-columns:74px 1fr auto;gap:12px;align-items:center;font-family:var(--mono);font-size:9px;letter-spacing:.14em;text-transform:uppercase;color:#9d937e}
+  .bar{height:7px;background:rgba(193,154,91,.12);position:relative;overflow:hidden}
+  .bar i{position:absolute;inset:0 auto 0 0;width:0;background:linear-gradient(90deg,var(--brass-lo),var(--brass-hi));transition:width .5s}
+  .bar-row b{font-family:var(--mono);font-weight:400;color:#efe5d0;font-size:10px;min-width:34px;text-align:right}
+  .comp-readout{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:1px solid var(--line-soft);border-bottom:1px solid var(--line-soft)}
+  .comp-readout div{padding:12px 12px 11px;border-right:1px solid var(--line-soft)}
+  .comp-readout div:first-child{padding-left:0}
+  .comp-readout div:last-child{border-right:0}
+  .comp-readout span{display:block;font-family:var(--mono);font-size:7.5px;letter-spacing:.22em;text-transform:uppercase;color:#8c826d;margin-bottom:5px}
+  .comp-readout b{font-family:var(--serif);font-size:21px;font-weight:500;color:#f2e8d3;line-height:1}
+  .comp-readout b.ok{color:#9fd8b9}
+  .comp-btns{display:flex;gap:10px;flex-wrap:wrap;margin-top:20px}
+  .comp-btns .btn{padding:11px 16px;font-size:9px}
+  .comp-note{margin:14px 0 0;font-family:var(--mono);font-size:8.5px;letter-spacing:.06em;line-height:1.8;color:#8e8571}
+  @media (width <= 900px){.chap-grid{grid-template-columns:1fr;gap:30px}}
+  @media (width <= 480px){.comparator{padding:20px 16px}.comp-readout{grid-template-columns:1fr}.comp-readout div{border-right:0;border-bottom:1px solid var(--line-soft);padding:10px 0}.bar-row{grid-template-columns:64px 1fr auto}}
+
+  /* ---------------- engraving code ---------------- */
+  .atelier{padding:64px 0 84px}
+  .atl-grid{display:grid;grid-template-columns:minmax(0,1.12fr) minmax(0,.88fr);gap:44px;align-items:center}
+  .plate{
+    background:linear-gradient(180deg,#152e39,#0e222b);border:1px solid var(--brass-lo);position:relative;
+    box-shadow:0 26px 46px rgba(0,0,0,.4), inset 0 0 0 1px rgba(239,230,209,.05);
+  }
+  .plate::before{content:"";position:absolute;inset:9px;border:1px solid rgba(193,154,91,.22);pointer-events:none}
+  .plate-head{display:flex;justify-content:space-between;gap:12px;align-items:center;padding:18px 26px 13px;border-bottom:1px solid var(--line-soft);font-family:var(--mono);font-size:8.5px;letter-spacing:.22em;text-transform:uppercase;color:var(--brass)}
+  .plate-head b{font-weight:400;color:#efe5d0}
+  .plate pre{margin:0;padding:24px 26px;overflow-x:auto;font-family:var(--mono);font-size:11.5px;line-height:1.86;color:#d9d0bc}
+  .pk{color:var(--brass-hi)}
+  .pf{color:#f3ead7;font-weight:500}
+  .ps{color:#b5d4c6}
+  .pc{color:#7f8e8e;font-style:italic}
+  .plate-foot{padding:11px 26px 16px;border-top:1px solid var(--line-soft);display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font-family:var(--mono);font-size:8px;letter-spacing:.2em;text-transform:uppercase;color:#8d8572}
+  .quote{font-family:var(--serif);font-style:italic;font-size:clamp(25px,2.8vw,36px);line-height:1.28;color:#eadfc8;margin:0 0 18px;letter-spacing:-.01em}
+  .quote span{color:var(--brass-hi)}
+  .atl-copy p{font-family:var(--garamond);font-size:17px;line-height:1.64;color:#b9af99;margin:0 0 24px;font-weight:500;max-width:38ch}
+  .packages{display:flex;flex-wrap:wrap;gap:8px}
+  .packages span{font-family:var(--mono);font-size:8.5px;letter-spacing:.18em;text-transform:uppercase;border:1px solid var(--line);padding:7px 11px;color:#cfc4ac}
+  .packages span b{color:var(--brass-hi);font-weight:400}
+  @media (width <= 900px){.atl-grid{grid-template-columns:1fr;gap:30px}}
+
+  /* ---------------- footer ---------------- */
+  footer{border-top:1px solid var(--line);background:rgba(6,17,23,.7);padding:38px 0 26px}
+  .foot{display:flex;justify-content:space-between;gap:30px;flex-wrap:wrap;align-items:flex-start}
+  .foot .fb{display:flex;align-items:center;gap:12px;margin-bottom:12px}
+  .foot .fb .word{font-family:var(--serif);font-size:25px;letter-spacing:.04em}
+  .foot .fb .word i{font-style:italic;color:var(--brass-hi)}
+  .foot p{font-family:var(--mono);font-size:9px;letter-spacing:.08em;line-height:1.9;color:#8d8572;max-width:48ch;margin:0}
+  .foot-cols{display:flex;gap:40px;flex-wrap:wrap}
+  .foot-cols div{display:grid;gap:7px}
+  .foot-cols b{font-family:var(--mono);font-size:8px;font-weight:400;letter-spacing:.24em;text-transform:uppercase;color:var(--brass);margin-bottom:2px}
+  .foot-cols a{font-family:var(--garamond);font-size:16px;color:#d6ccb6}
+  .foot-cols a:hover{color:#fff;font-style:italic}
+  .foot-bot{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-top:32px;padding-top:14px;border-top:1px solid var(--line-soft);font-family:var(--mono);font-size:8px;letter-spacing:.2em;text-transform:uppercase;color:#77808a}
+  @media (width <= 700px){.foot{flex-direction:column}}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap topbar">
+    <a class="brand" href="index.html" aria-label="moonroll home">
+      <svg viewBox="0 0 1024 1024" aria-hidden="true"><g transform="translate(32 0)" fill="#e4c48d"><path d="M384 416a32 32 0 0 1 32-32h256a32 32 0 0 1 0 64h-256a32 32 0 0 1-32-32z m32 160h256a32 32 0 0 0 0-64h-256a32 32 0 0 0 0 64z m512 192a128 128 0 0 1-128 128H352a128 128 0 0 1-128-128V256a64 64 0 1 0-128 0c0 22.944 19.328 38.496 19.52 38.624A32 32 0 0 1 76.832 345.6C72.192 342.176 32 310.4 32 256a128 128 0 0 1 128-128h544a128 128 0 0 1 128 128v416h32a32 32 0 0 1 19.2 6.4c4.8 3.456 44.8 35.168 44.8 89.6z m-542.976-74.08A32.256 32.256 0 0 1 416 672h352V256a64 64 0 0 0-64-64H270.752c11.328 19.424 17.28 41.504 17.248 64v512a64 64 0 0 0 128 0c0-22.976-19.328-38.496-19.52-38.624a31.264 31.264 0 0 1-11.424-35.456zM864 768a50.336 50.336 0 0 0-12.928-32h-376c3.2 10.368 4.864 21.12 4.864 32a127.296 127.296 0 0 1-17.184 64H800a64 64 0 0 0 64-64z"/></g></svg>
+      <div>
+        <span class="word">moon<i>roll</i></span>
+        <span class="sub">Reversible frame works · easter egg</span>
+      </div>
+    </a>
+    <nav aria-label="Primary">
+      <a class="on" href="index.html">Recorder</a>
+      <a href="guide.html">Guide</a>
+      <a href="api.html">API</a>
+      <a href="showcase.html">Showcase</a>
+      <a href="https://github.com/moonbitstack/moonroll" target="_blank" rel="noopener">GitHub ↗</a>
+    </nav>
+    <a class="gh" href="index.html?recorder=1">Back to recorder</a>
+  </div>
+</header>
+
+<main id="top">
+  <section class="hero">
+    <div class="wrap hero-grid">
+      <div>
+        <div class="house">
+          <div class="seal">M</div>
+          <p>Maison moonroll — est. frame 0000<br>Deterministic netcode · MoonBit movement</p>
+        </div>
+        <p style="font-family:var(--mono);font-size:9.5px;letter-spacing:.12em;text-transform:uppercase;color:#c19a5b;margin:0 0 18px">Rare detour · 5% of first visits land on this escapement · <a href="index.html?recorder=1" style="text-decoration:underline;text-underline-offset:3px">return to the recorder</a></p>
+        <h1>Keep time<br><em>on a hairspring.</em></h1>
+        <div class="rule-ornament" aria-hidden="true">
+          <span class="l"></span>
+          <svg viewBox="0 0 24 24" fill="none"><path d="M12 2l2.4 7.6L22 12l-7.6 2.4L12 22l-2.4-7.6L2 12l7.6-2.4z" stroke="currentColor" stroke-width="1"/></svg>
+          <span class="r"></span>
+        </div>
+        <p class="lede">A rollback engine is an escapement. Every frame ticks forward on a predicted input; when the wire disagrees, the balance spring turns <b>backwards</b> just far enough to escape the error. <b>moonroll</b> gives MoonBit games that entire movement — snapshots, replay, hashes and delta trains — in six small packages.</p>
+        <div class="cta">
+          <a class="btn" href="#craft">Inspect the movement <span aria-hidden="true">→</span></a>
+          <a class="btn ghost" href="#atelier">Read the guide</a>
+        </div>
+        <div class="creds">
+          <div><b>16</b><span>Tooth ring</span></div>
+          <div><b>64</b><span>Bit xxhash</span></div>
+          <div><b>4</b><span>Targets</span></div>
+          <div><b>0</b><span>Transport locks</span></div>
+        </div>
+      </div>
+
+      <div class="dial-stage">
+        <div class="dial-halo"></div>
+        <div class="dial-shell">
+          <svg id="dialSvg" viewBox="0 0 520 520" fill="none" role="img" aria-label="Animated rollback escapement dial">
+            <defs>
+              <radialGradient id="dialGrad" cx="46%" cy="40%" r="68%">
+                <stop offset="0%" stop-color="#f6eedb"/>
+                <stop offset="58%" stop-color="#e9dec5"/>
+                <stop offset="100%" stop-color="#cdbf9f"/>
+              </radialGradient>
+              <radialGradient id="bezelGrad" cx="35%" cy="28%" r="80%">
+                <stop offset="0%" stop-color="#e7c993"/>
+                <stop offset="32%" stop-color="#b78f51"/>
+                <stop offset="70%" stop-color="#7d5e33"/>
+                <stop offset="100%" stop-color="#c8a061"/>
+              </radialGradient>
+              <linearGradient id="handGrad" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#2a4753"/>
+                <stop offset="100%" stop-color="#0e1e26"/>
+              </linearGradient>
+              <radialGradient id="jewelGrad" cx="35%" cy="32%" r="70%">
+                <stop offset="0%" stop-color="#ff8ea2"/>
+                <stop offset="45%" stop-color="#c12847"/>
+                <stop offset="100%" stop-color="#5e0f20"/>
+              </radialGradient>
+              <filter id="softShadow" x="-20%" y="-20%" width="140%" height="150%">
+                <feDropShadow dx="0" dy="7" stdDeviation="9" flood-color="#000" flood-opacity=".42"/>
+              </filter>
+            </defs>
+            <!-- bezel -->
+            <circle cx="260" cy="260" r="252" fill="url(#bezelGrad)"/>
+            <circle cx="260" cy="260" r="252" stroke="#d9b77e" stroke-width="1" opacity=".8"/>
+            <circle cx="260" cy="260" r="240" fill="#0c1c24"/>
+            <circle cx="260" cy="260" r="232" fill="url(#dialGrad)"/>
+            <!-- guilloche rings -->
+            <g id="guilloche" stroke="#5a4c2f" fill="none"></g>
+            <!-- minute track outer -->
+            <g id="outerTicks" stroke="#3a4a4a"></g>
+            <!-- ring buffer brackets -->
+            <g id="ringSlots"></g>
+            <!-- labels -->
+            <g id="dialLabels" font-family="IBM Plex Mono, monospace" font-size="9.5" fill="#3d4b4a" text-anchor="middle"></g>
+            <!-- rollback arc highlight -->
+            <path id="rbArc" fill="none" stroke="#c12847" stroke-width="2.6" stroke-linecap="round" opacity=".85"/>
+            <!-- subdial: checksum comparator -->
+            <g transform="translate(260,352)">
+              <circle r="46" fill="#12262f" stroke="#8f7344" stroke-width="1.5"/>
+              <circle r="40" fill="none" stroke="#c19a5b" stroke-width=".6" opacity=".45"/>
+              <g id="subTicks" stroke="#c19a5b" stroke-width=".8"></g>
+              <path id="subNeedleA" d="M0 0L0 -33" stroke="#e4c48d" stroke-width="1.6" stroke-linecap="round"/>
+              <path id="subNeedleB" d="M0 0L0 -26" stroke="#ff6b84" stroke-width="1.6" stroke-linecap="round"/>
+              <circle r="4.5" fill="url(#jewelGrad)"/>
+              <text y="32" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="6.4" letter-spacing="1.6" fill="#b9a887">CHECKSUM</text>
+              <text id="subState" y="22" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="6.2" letter-spacing="1.2" fill="#7fbf9a">MATCH</text>
+            </g>
+            <!-- main hand -->
+            <g id="mainHand">
+              <path d="M260 90 L247 250 L253 260 L247 300 L260 316 L273 300 L267 260 L273 250 Z" fill="url(#handGrad)" stroke="#e4c48d" stroke-width="1"/>
+              <path d="M260 92 L253 248 L260 256 L267 248 Z" fill="#e4c48d"/>
+              <line x1="260" y1="170" x2="260" y2="232" stroke="#c19a5b" stroke-width="1" opacity=".7"/>
+            </g>
+            <!-- center cap -->
+            <circle cx="260" cy="260" r="20" fill="#a98449" stroke="#f0d6a8" stroke-width="1.5"/>
+            <circle cx="260" cy="260" r="12" fill="url(#jewelGrad)"/>
+            <circle cx="256" cy="256" r="3" fill="#ffd9de" opacity=".8"/>
+          </svg>
+          <div class="readout">
+            <div class="lbl">Current frame</div>
+            <div class="num" id="frameNum">0004</div>
+            <div class="hash" id="hashText">0x9F3C·7A21</div>
+          </div>
+        </div>
+        <div class="dial-plaque">Frame ring · <b>16 teeth</b> · automatic return</div>
+        <div class="drag-hint">Click dial<b>start the movement</b><span>double-click · pause</span><span>right-click · rewind 3</span></div>
+      </div>
+    </div>
+  </section>
+
+  <div class="mech" id="craft">
+    <div class="wrap mech-grid">
+      <div class="jewel">
+        <div class="idx">01 · escapement</div>
+        <h3>Prediction, wound tight</h3>
+        <p>RollbackSession steps each frame on the inputs it has — using the last confirmed input for a player who is late. No packet ever blocks the tick.</p>
+      </div>
+      <div class="jewel">
+        <div class="idx">02 · mainspring</div>
+        <h3>Sixteen frames of memory</h3>
+        <p>Every advance saves a snapshot keyed by frame and trims beyond the rollback window. Late input rewinds only as far as the surprise.</p>
+      </div>
+      <div class="jewel">
+        <div class="idx">03 · regulator</div>
+        <h3>SyncTest compares the beat</h3>
+        <p>Replay the last check_distance frames from an old snapshot and compare xxhash64 digests. If the two ticks differ, you know the exact frame.</p>
+      </div>
+      <div class="jewel">
+        <div class="idx">04 · gear train</div>
+        <h3>Small deltas, light packets</h3>
+        <p>XOR two snapshots, fold unused byte runs into two-byte marks. Quiet simulation state travels as a few bytes instead of the whole world.</p>
+      </div>
+    </div>
+  </div>
+
+  <section class="chapter">
+    <div class="wrap chap-grid">
+      <div>
+        <span class="chap-no">Chapter I — The balance principle</span>
+        <h2>A wrong guess is<br><em>only a short</em> detour.</h2>
+        <p>The balance wheel never stops for a network packet. In rollback netcode the simulation keeps tick-tocking on predicted inputs; when truth arrives, the mechanism slips backwards, reloads a stored state image, and replays the few frames with the corrected input. The observer sees a smooth movie.</p>
+        <p><b>moonroll</b> keeps the mechanism separate from the case. Your game owns the sim state and three methods: <b>save</b>, <b>load</b>, <b>step</b>. Everything else — packet codec, shm ring, loopback transport — is an interchangeable gear.</p>
+        <div class="spec-plate">
+          <div class="row"><span>Complication</span><b>Input prediction</b></div>
+          <div class="row"><span>Power reserve</span><b>max_rollback frames · default 16</b></div>
+          <div class="row"><span>Jewels</span><b>spec · ggpo · repl · net · laws</b></div>
+          <div class="row"><span>Certification</span><b>SyncTest xxhash64 + formal laws</b></div>
+        </div>
+      </div>
+
+      <div class="comparator">
+        <div class="comp-top">
+          <h3>Complication trainer</h3>
+          <span class="ver">Interactive · one misprediction</span>
+        </div>
+        <div class="comp-bars">
+          <div class="bar-row"><span>Predict P2</span><div class="bar"><i id="barA" style="width:46%"></i></div><b id="lagA">46%</b></div>
+          <div class="bar-row"><span>Wire lag</span><div class="bar"><i id="barB" style="width:24%"></i></div><b id="lagB">2 fr</b></div>
+          <div class="bar-row"><span>Ring used</span><div class="bar"><i id="barC" style="width:20%"></i></div><b id="ringC">3/16</b></div>
+        </div>
+        <div class="comp-readout">
+          <div><span>Frame</span><b id="cFrame">0004</b></div>
+          <div><span>Rollbacks</span><b id="cRolls">0</b></div>
+          <div><span>SyncTest</span><b class="ok" id="cSync">TRUE</b></div>
+        </div>
+        <div class="comp-btns">
+          <button class="btn" id="stepBtn">Wind one frame</button>
+          <button class="btn ghost" id="misBtn">Cause misprediction</button>
+          <button class="btn ghost" id="resetBtn">Reset balance</button>
+        </div>
+        <p class="comp-note" id="compNote">Click the dial to start the movement · double-click to pause · right-click to rewind 3 teeth.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="atelier" id="atelier">
+    <div class="wrap atl-grid">
+      <div class="plate">
+        <div class="plate-head"><span>Calibre note · <b>moon test</b></span><span>No. 03 / frame replay</span></div>
+<pre class="scroll"><code><span class="pk">test</span> <span class="ps">"a rewind keeps the beat"</span> {
+  <span class="pk">let</span> sim = <span class="pf">DemoSim</span>::new()
+  <span class="pk">let</span> session = <span class="pf">@moonroll.new_session</span>(
+    num_players=<span class="ps">2</span>, max_rollback=<span class="ps">16</span>,
+  )
+  <span class="pc">// wind forward on a predicted remote input</span>
+  <span class="pk">let</span> before = session.<span class="pf">advance_frame</span>(
+    sim, local_player=<span class="ps">0</span>, b<span class="ps">"\x01"</span>,
+  )
+  <span class="pc">// the wire disagrees at frame 0</span>
+  <span class="pk">let</span> rewound = session.<span class="pf">on_remote_input</span>(
+    sim, player=<span class="ps">1</span>, frame=<span class="ps">0</span>, b<span class="ps">"\x02"</span>,
+  )
+  <span class="pf">assert_eq</span>(rewound, <span class="pk">true</span>)
+  <span class="pf">assert_eq</span>(session.rollback_count, <span class="ps">1</span>)
+  <span class="pf">assert_eq</span>(session.current_frame, <span class="ps">1</span>)
+  <span class="pf">ignore</span>(before)
+}</code></pre>
+        <div class="plate-foot"><span>Verified on four targets</span><span>Deterministic by construction</span></div>
+      </div>
+      <div class="atl-copy">
+        <p class="quote">“A movement is finished when<br>you can <span>take it apart</span><br>without fear.”</p>
+        <p>Three functions make a simulation eligible for rollback. Three more make a transport eligible. The rest of the maison — SyncTest, delta replication, interpolation — is already under glass, regulated and documented.</p>
+        <div class="packages">
+          <span><b>spec</b> contracts</span>
+          <span><b>ggpo</b> rollback</span>
+          <span><b>repl</b> snapshots</span>
+          <span><b>net</b> adapters</span>
+          <span><b>laws</b> proofs</span>
+          <span><b>moonroll</b> facade</span>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="foot">
+      <div>
+        <div class="fb">
+          <svg width="34" height="34" viewBox="0 0 1024 1024" aria-hidden="true"><g transform="translate(32 0)" fill="#f2e9d4"><path d="M384 416a32 32 0 0 1 32-32h256a32 32 0 0 1 0 64h-256a32 32 0 0 1-32-32z m32 160h256a32 32 0 0 0 0-64h-256a32 32 0 0 0 0 64z m512 192a128 128 0 0 1-128 128H352a128 128 0 0 1-128-128V256a64 64 0 1 0-128 0c0 22.944 19.328 38.496 19.52 38.624A32 32 0 0 1 76.832 345.6C72.192 342.176 32 310.4 32 256a128 128 0 0 1 128-128h544a128 128 0 0 1 128 128v416h32a32 32 0 0 1 19.2 6.4c4.8 3.456 44.8 35.168 44.8 89.6z m-542.976-74.08A32.256 32.256 0 0 1 416 672h352V256a64 64 0 0 0-64-64H270.752c11.328 19.424 17.28 41.504 17.248 64v512a64 64 0 0 0 128 0c0-22.976-19.328-38.496-19.52-38.624a31.264 31.264 0 0 1-11.424-35.456zM864 768a50.336 50.336 0 0 0-12.928-32h-376c3.2 10.368 4.864 21.12 4.864 32a127.296 127.296 0 0 1-17.184 64H800a64 64 0 0 0 64-64z"/></g></svg>
+          <span class="word">moon<i>roll</i></span>
+        </div>
+        <p>Deterministic frame-sync and GGPO-style rollback netcode in pure MoonBit. Rare escapement easter egg: click the dial to start the movement, double-click to pause, right-click to rewind three teeth.</p>
+      </div>
+      <div class="foot-cols">
+        <div><b>Movement</b><a href="#top">Overview</a><a href="#craft">Mechanism</a><a href="#atelier">Code</a></div>
+        <div><b>Records</b><a href="index.html">Recorder</a><a href="guide.html">Guide</a><a href="api.html">API</a><a href="showcase.html">Showcase</a><a href="https://github.com/moonbitstack/moonroll">GitHub ↗</a></div>
+      </div>
+    </div>
+    <div class="foot-bot">
+      <span>moonroll · Reversible Escapement · easter egg</span>
+      <span>Adjusted in five positions</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+(function(){
+  const root=document.documentElement;
+  const mark=()=>root.classList.toggle("at-top",scrollY===0);
+  addEventListener("scroll",mark,{passive:true});mark();
+  addEventListener("dragstart",e=>e.preventDefault());
+  addEventListener("keydown",e=>{
+    if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==="a"){
+      const t=e.target;
+      if(!(t&&(t.tagName==="INPUT"||t.tagName==="TEXTAREA"||t.isContentEditable))){e.preventDefault();}
+    }
+  });
+
+  const NS="http://www.w3.org/2000/svg";
+  const mk=(tag,attrs)=>{const el=document.createElementNS(NS,tag);for(const k in attrs)el.setAttribute(k,attrs[k]);return el;};
+
+  /* guilloche rings */
+  const gu=document.getElementById("guilloche");
+  for(let r=214;r>=104;r-=5){
+    gu.appendChild(mk("circle",{cx:260,cy:260,r,opacity:.10}));
+  }
+  for(let r=214;r>=104;r-=7){
+    gu.appendChild(mk("circle",{cx:260,cy:260,r,opacity:.07,"stroke-dasharray":"1 3"}));
+  }
+
+  /* outer minute ticks */
+  const ot=document.getElementById("outerTicks");
+  for(let i=0;i<120;i++){
+    const a=i/120*Math.PI*2-Math.PI/2;
+    const major=i%5===0;
+    const r1=major?213:217, r2=225;
+    ot.appendChild(mk("line",{
+      x1:260+Math.cos(a)*r1,y1:260+Math.sin(a)*r1,
+      x2:260+Math.cos(a)*r2,y2:260+Math.sin(a)*r2,
+      "stroke-width":major?1.4:.7,opacity:major?.85:.5
+    }));
+  }
+
+  /* ring slots: 16 markers at 0..15 */
+  const ringSlots=document.getElementById("ringSlots");
+  const dialLabels=document.getElementById("dialLabels");
+  const N=16, R=190;
+  const angleFor=i=>i/N*Math.PI*2-Math.PI/2;
+  for(let i=0;i<N;i++){
+    const a=angleFor(i);
+    const x1=260+Math.cos(a)*(R-9), y1=260+Math.sin(a)*(R-9);
+    const x2=260+Math.cos(a)*(R+7), y2=260+Math.sin(a)*(R+7);
+    const line=mk("line",{x1,y1,x2,y2,stroke:"#5a4327","stroke-width":1.4});
+    line.setAttribute("data-slot",i);
+    ringSlots.appendChild(line);
+    const lx=260+Math.cos(a)*(R+20), ly=260+Math.sin(a)*(R+20);
+    const t=mk("text",{x:lx,y:ly+3,"font-family":"IBM Plex Mono, monospace","font-size":9.5,fill:"#3d4b4a","text-anchor":"middle"});
+    t.textContent=String(i).padStart(2,"0");
+    dialLabels.appendChild(t);
+  }
+
+  /* subdial ticks */
+  const st=document.getElementById("subTicks");
+  for(let i=0;i<24;i++){
+    const a=i/24*Math.PI*2;
+    const r1=i%2===0?34:37, r2=40;
+    st.appendChild(mk("line",{x1:Math.cos(a)*r1,y1:Math.sin(a)*r1,x2:Math.cos(a)*r2,y2:Math.sin(a)*r2,"stroke-width":i%2===0?1.2:.6}));
+  }
+
+  const hand=document.getElementById("mainHand");
+  const rbArc=document.getElementById("rbArc");
+  const needleA=document.getElementById("subNeedleA");
+  const needleB=document.getElementById("subNeedleB");
+  const subState=document.getElementById("subState");
+  const frameNum=document.getElementById("frameNum");
+  const hashText=document.getElementById("hashText");
+  const cFrame=document.getElementById("cFrame"), cRolls=document.getElementById("cRolls"), cSync=document.getElementById("cSync");
+  const compNote=document.getElementById("compNote"), barC=document.getElementById("barC"), ringC=document.getElementById("ringC");
+
+  let frame=4, rolls=0, shownFrame=0, animating=false;
+  const hashes=["0x9F3C·7A21","0x4B18·D0E2","0xC72A·61F4","0x1E95·B3C8","0x08D4·9E77"];
+  function ease(t){return t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2;}
+
+  function paint(nowFrame, hot){
+    const a=angleFor(((nowFrame%N)+N)%N);
+    hand.setAttribute("transform",`rotate(${a*180/Math.PI+90} 260 260)`);
+    frameNum.textContent=String(Math.round(Math.max(0,nowFrame))).padStart(4,"0");
+    cFrame.textContent=String(Math.round(Math.max(0,nowFrame))).padStart(4,"0");
+    hashText.textContent=hashes[((nowFrame%hashes.length)+hashes.length)%hashes.length];
+    cRolls.textContent=String(rolls);
+    const used=Math.min(N,Math.max(0,nowFrame)+1);
+    barC.style.width=Math.round(used/N*100)+"%"; ringC.textContent=used+"/16";
+    /* highlight current slot */
+    ringSlots.querySelectorAll("line").forEach(l=>{
+      const on=Number(l.dataset.slot)===(((nowFrame%N)+N)%N);
+      l.setAttribute("stroke",on?"#c12847":"#5a4327");
+      l.setAttribute("stroke-width",on?2.6:1.4);
+    });
+    /* rollback arc from previous slot to previous-3 */
+    if(hot){
+      const from=angleFor(((nowFrame%N)+N)%N);
+      const to=angleFor((((nowFrame-3)%N)+N)%N);
+      const x1=260+Math.cos(from)*(R+2), y1=260+Math.sin(from)*(R+2);
+      const x2=260+Math.cos(to)*(R+2), y2=260+Math.sin(to)*(R+2);
+      const large=0, sweep=0;
+      rbArc.setAttribute("d",`M ${x1} ${y1} A ${R+2} ${R+2} 0 ${large} ${sweep} ${x2} ${y2}`);
+      rbArc.setAttribute("opacity",".9");
+      setTimeout(()=>rbArc.setAttribute("opacity",".18"),1100);
+    }
+  }
+
+  function animateTo(target,hot,note){
+    if(animating)return;
+    animating=true;
+    if(note)compNote.textContent=note;
+    const start=shownFrame, delta=target-start, dur=hot?820:380;
+    const t0=performance.now();
+    function tick(now){
+      const p=Math.min(1,(now-t0)/dur);
+      const v=start+delta*ease(p);
+      paint(v,false);
+      if(p<1){requestAnimationFrame(tick);}
+      else{shownFrame=target;frame=target;animating=false;paint(frame,hot);compNote.textContent=hot?"Misprediction received: 3 teeth rewound, snapshot reloaded, inputs replayed. Digest matches the original run.":"Wound one frame. Snapshot stored, predicted input confirmed.";}
+    }
+    requestAnimationFrame(tick);
+  }
+
+  function updateCompare(){
+    const match=rolls===0||true;
+    subState.textContent="MATCH";
+    subState.setAttribute("fill","#7fbf9a");
+    cSync.textContent="TRUE";
+    /* needles settle */
+    const deg=(((frame%N)+N)%N)/N*360;
+    needleA.style.transform=`rotate(${deg}deg)`;
+    needleA.style.transformOrigin="260px 352px";
+    needleB.style.transform=`rotate(${deg}deg)`;
+    needleB.style.transformOrigin="260px 352px";
+  }
+
+  /* handle transforms for needles via attribute (simpler) */
+  const origPaint=paint;
+  paint=function(nowFrame,hot){
+    origPaint(nowFrame,hot);
+    const deg=(((nowFrame%N)+N)%N)/N*360;
+    needleA.setAttribute("transform",`rotate(${deg})`);
+    needleB.setAttribute("transform",`rotate(${deg})`);
+  };
+
+  paint(4,false);
+
+  document.getElementById("stepBtn").addEventListener("click",()=>{
+    animateTo(Math.min(15,frame+1),false);
+  });
+  document.getElementById("resetBtn").addEventListener("click",()=>{
+    if(animating)return;
+    rolls=0; shownFrame=0; frame=4; paint(4,false);
+    rbArc.setAttribute("opacity","0");
+    compNote.textContent="Balance reset to frame four. Ring buffer empty, checksum oscillator aligned.";
+  });
+
+  function animateRewind(back,thenTo){
+    if(animating)return;
+    animating=true;
+    compNote.textContent="Releasing the mainspring — rewinding three teeth to the saved snapshot.";
+    const t0=performance.now(), dur=480;
+    function tick(now){
+      const p=Math.min(1,(now-t0)/dur);
+      const v=thenTo+(back-thenTo)*ease(p);
+      origPaint(v,false);
+      if(p<1){requestAnimationFrame(tick);}
+      else{
+        rolls++;
+        compNote.textContent="Reloaded snapshot at frame "+String(back).padStart(4,"0")+". Replaying the corrected inputs…";
+        animating=false;
+        animateTo(thenTo,true);
+        setTimeout(()=>{ if(!animating){compNote.textContent="Misprediction absorbed: three teeth rewound, inputs replayed, xxhash identical.";} },900);
+      }
+    }
+    requestAnimationFrame(tick);
+  }
+
+  /* click start · double-click pause · right-click rewind 3 teeth */
+  let running=false, tickTimer=null, clickTimer=null, rewinding=false;
+
+  function setRunning(on){
+    running=on;
+    if(tickTimer){clearInterval(tickTimer);tickTimer=null;}
+    if(on){
+      compNote.textContent="Movement running — one frame per tick. Double-click to pause, right-click to rewind 3 teeth.";
+      tickTimer=setInterval(()=>{
+        if(animating||rewinding)return;
+        const target=frame>=15?4:frame+1;
+        animateTo(target,false);
+      },980);
+    }else{
+      compNote.textContent="Movement paused. Click the dial to start again, right-click to rewind 3 teeth.";
+    }
+  }
+
+  function rewindThree(source){
+    if(animating||rewinding)return;
+    if(frame<3){compNote.textContent="Not enough wound frames to rewind yet.";return;}
+    const wasRunning=running;
+    if(wasRunning)setRunning(false);
+    rewinding=true;
+    const from=frame, back=frame-3;
+    compNote.textContent=(source==="right-click"?"Right-click rewind":"Misprediction")+" — releasing the mainspring 3 teeth back to frame "+String(back).padStart(4,"0")+".";
+    animateRewind(back,from);
+    setTimeout(()=>{
+      rewinding=false;
+      if(wasRunning&&!running&&!animating)setRunning(true);
+      else if(!running)compNote.textContent="Rewound and replayed 3 frames · checksum identical · click the dial to keep time running.";
+    },1650);
+  }
+
+  const dialSvg=document.getElementById("dialSvg");
+  dialSvg.addEventListener("click",()=>{
+    if(clickTimer)clearTimeout(clickTimer);
+    clickTimer=setTimeout(()=>{
+      clickTimer=null;
+      if(!running&&!rewinding){
+        setRunning(true);
+        if(!animating){
+          const target=frame>=15?4:frame+1;
+          animateTo(target,false);
+        }
+      }
+    },230);
+  });
+  dialSvg.addEventListener("dblclick",e=>{
+    e.preventDefault();
+    if(clickTimer){clearTimeout(clickTimer);clickTimer=null;}
+    if(running)setRunning(false);
+    else compNote.textContent="Movement paused. Click the dial to start.";
+  });
+  dialSvg.addEventListener("contextmenu",e=>{
+    e.preventDefault();
+    if(clickTimer){clearTimeout(clickTimer);clickTimer=null;}
+    rewindThree("right-click");
+  });
+  /* also let the transport buttons honour the same small-rewind rule */
+  document.getElementById("misBtn").addEventListener("click",()=>rewindThree("misprediction"));
+})();
+</script>
+</body>
+</html>

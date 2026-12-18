@@ -1,4 +1,6 @@
 ///|
+/// Proved invariant: a confirmed frame never exceeds the current frame and
+/// both stay in the reachable range (`-1 <= confirmed <= current`, `current >= 0`).
 pub fn law_confirmed_le_current(
   confirmed : Int32,
   current : Int32,
@@ -10,6 +12,8 @@ pub fn law_confirmed_le_current(
 }
 
 ///|
+/// Proved invariant: a rollback target stays inside the `max_rollback`
+/// window behind the current frame.
 pub fn law_rollback_window_bound(
   current : Int32,
   target : Int32,
@@ -25,6 +29,8 @@ pub fn law_rollback_window_bound(
 }
 
 ///|
+/// Proved invariant: the ring-buffer slot for a non-negative frame is always
+/// within `[0, cap)`.
 pub fn law_ring_slot_nonneg(
   frame : Int32,
   cap : Int32,
@@ -37,6 +43,7 @@ pub fn law_ring_slot_nonneg(
 }
 
 ///|
+/// Proved invariant: a valid input delay lies in the supported `0..8` range.
 pub fn law_input_delay_nonneg(
   delay : Int32,
 ) -> Bool where {
@@ -47,6 +54,8 @@ pub fn law_input_delay_nonneg(
 }
 
 ///|
+/// Proved invariant: equal-length snapshot images conserve their length across
+/// a save/load pair.
 pub fn law_snapshot_len_conserved(
   prev_len : Int32,
   curr_len : Int32,

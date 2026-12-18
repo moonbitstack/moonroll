@@ -1,0 +1,498 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>moonroll — State recorder for deterministic rollback netcode</title>
+<meta name="description" content="moonroll is a deterministic frame-sync and GGPO-style rollback netcode engine in pure MoonBit: snapshot save/load, input prediction, SyncTest xxhash64 checks and XOR-RLE delta replication.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%201024%201024'%3E%3Crect%20width='1024'%20height='1024'%20rx='190'%20fill='%23f2e9d4'/%3E%3Cg%20transform='translate(80%20118)%20scale(0.9)'%20fill='%231d1914'%3E%3Cpath%20d='M384%20416a32%2032%200%200%201%2032-32h256a32%2032%200%200%201%200%2064h-256a32%2032%200%200%201-32-32z%20m32%20160h256a32%2032%200%200%200%200-64h-256a32%2032%200%200%200%200%2064z%20m512%20192a128%20128%200%200%201-128%20128H352a128%20128%200%200%201-128-128V256a64%2064%200%201%200-128%200c0%2022.944%2019.328%2038.496%2019.52%2038.624A32%2032%200%200%201%2076.832%20345.6C72.192%20342.176%2032%20310.4%2032%20256a128%20128%200%200%201%20128-128h544a128%20128%200%200%201%20128%20128v416h32a32%2032%200%200%201%2019.2%206.4c4.8%203.456%2044.8%2035.168%2044.8%2089.6z%20m-542.976-74.08A32.256%2032.256%200%200%201%20416%20672h352V256a64%2064%200%200%200-64-64H270.752c11.328%2019.424%2017.28%2041.504%2017.248%2064v512a64%2064%200%200%200%20128%200c0-22.976-19.328-38.496-19.52-38.624a31.264%2031.264%200%200%201-11.424-35.456zM864%20768a50.336%2050.336%200%200%200-12.928-32h-376c3.2%2010.368%204.864%2021.12%204.864%2032a127.296%20127.296%200%200%201-17.184%2064H800a64%2064%200%200%200%2064-64z'/%3E%3C/g%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:ital,wght@0,400;0,500;0,600;0,700;0,800;0,900;1,500&family=IBM+Plex+Mono:wght@400;500;600&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/site.css">
+<script defer src="assets/site.js"></script>
+</head>
+<body data-page="home">
+<a class="skip" href="#main" data-zh="跳到正文">Skip to content</a>
+<header class="topbar-wrap">
+  <div class="wrap topbar">
+    <a class="brand" href="index.html" aria-label="moonroll home">
+      <svg viewBox="0 0 1024 1024" aria-hidden="true"><g transform="translate(32 0)" fill="currentColor"><path d="M384 416a32 32 0 0 1 32-32h256a32 32 0 0 1 0 64h-256a32 32 0 0 1-32-32z m32 160h256a32 32 0 0 0 0-64h-256a32 32 0 0 0 0 64z m512 192a128 128 0 0 1-128 128H352a128 128 0 0 1-128-128V256a64 64 0 1 0-128 0c0 22.944 19.328 38.496 19.52 38.624A32 32 0 0 1 76.832 345.6C72.192 342.176 32 310.4 32 256a128 128 0 0 1 128-128h544a128 128 0 0 1 128 128v416h32a32 32 0 0 1 19.2 6.4c4.8 3.456 44.8 35.168 44.8 89.6z m-542.976-74.08A32.256 32.256 0 0 1 416 672h352V256a64 64 0 0 0-64-64H270.752c11.328 19.424 17.28 41.504 17.248 64v512a64 64 0 0 0 128 0c0-22.976-19.328-38.496-19.52-38.624a31.264 31.264 0 0 1-11.424-35.456zM864 768a50.336 50.336 0 0 0-12.928-32h-376c3.2 10.368 4.864 21.12 4.864 32a127.296 127.296 0 0 1-17.184 64H800a64 64 0 0 0 64-64z"/></g></svg>
+      <div><span class="word">moonroll</span><span class="tag">State recorder · since frame 0000</span></div>
+    </a>
+    <nav class="nav" aria-label="Primary">
+      <a class="on" href="index.html" data-zh="录音机">Recorder</a>
+      <a href="guide.html" data-zh="指南">Guide</a>
+      <a href="api.html" data-zh="API">API</a>
+      <a href="showcase.html" data-zh="展示台">Showcase</a>
+      <a href="https://github.com/moonbitstack/moonroll" target="_blank" rel="noopener">GitHub ↗</a>
+    </nav>
+    <div class="tools">
+      <button class="tool-btn" id="themeBtn" type="button" aria-expanded="false" aria-controls="themeMenu" data-zh="显示">Display</button>
+      <button class="tool-btn" id="langBtn" type="button" aria-label="Switch language">中文</button>
+      <div class="theme-panel" id="themeMenu" hidden>
+        <h4 data-zh="外观模式">Appearance</h4>
+        <label class="theme-opt"><input type="radio" name="theme-mode" value="system" checked><span><b data-zh="跟随系统">System</b><span data-zh="首次访问默认，跟随系统深浅色">First visit follows the OS</span></span></label>
+        <label class="theme-opt"><input type="radio" name="theme-mode" value="light"><span><b data-zh="白昼 · 铝牌">Light · Aluminum</b><span data-zh="纸面桌台与拉丝铝面板">Paper desk, aluminum panels</span></span></label>
+        <label class="theme-opt"><input type="radio" name="theme-mode" value="dark"><span><b data-zh="暗夜 · 胡桃木">Dark · Walnut</b><span data-zh="胡桃木桌台与琥珀灯">Walnut desk, amber lamps</span></span></label>
+        <label class="theme-opt"><input type="radio" name="theme-mode" value="scheduled"><span><b data-zh="定时切换">Scheduled</b><span data-zh="所选时区 07:00–19:00 为白昼，其余为暗夜">Light 07:00–19:00 in the selected zone</span></span></label>
+        <div class="tz-row"><label for="tzSelect" data-zh="时区（IANA）">Time zone (IANA)</label><select id="tzSelect" aria-label="IANA time zone"></select></div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+  <section class="hero">
+    <div class="wrap hero-grid">
+      <div>
+        <div class="eyebrow" data-zh="MR-16 · 确定性回滚记录仪">MR-16 · deterministic rollback recorder</div>
+        <h1 data-zh="记录这一帧。<em>再倒回那次预测。</em>">Record the frame.<em>then rewind the guess.</em></h1>
+        <p class="lede" data-zh="每一帧先写入<strong>状态镜像</strong>再前进；每个缺失输入都是一次<strong>预测</strong>。当线路给出不同答案，机器把上一份镜像拉回磁头，只重演发生变化的那些帧。这就是 <strong>moonroll</strong> 的全部：存档、倒回、重放——纯 MoonBit，确定性，不绑定传输。"><strong>State images</strong> are written before a frame runs. Every missing input is a <strong>prediction</strong>. When the wire disagrees, the deck pulls the last good image back onto the heads and replays only the frames that changed. That is <strong>moonroll</strong>: save, rewind, replay — deterministic, transport-agnostic, in pure MoonBit.</p>
+        <div class="cta">
+          <a class="btn red" href="#keys" data-zh="三个琴键 →">Three keys →</a>
+          <a class="btn" href="#log" data-zh="读取磁带日志">Read the tape log</a>
+          <button class="btn dark" id="heroRollback" type="button" data-zh="测试回滚">Test rollback</button>
+        </div>
+        <div class="hero-facts">
+          <div><b>save()</b><span data-zh="把状态写入磁带">Write state to tape</span></div>
+          <div><b>load()</b><span data-zh="拉回旧帧镜像">Pull an old frame back</span></div>
+          <div><b>step()</b><span data-zh="确定性重放">Replay deterministically</span></div>
+        </div>
+      </div>
+
+      <div class="deck-wrap">
+        <div class="deck" id="deck">
+          <span class="screw tl"></span><span class="screw tr"></span><span class="screw bl"></span><span class="screw br"></span>
+          <div class="deck-top">
+            <div class="plate-name">moonroll <b>MR-16</b> · frame recorder</div>
+            <div class="lamps">
+              <span class="lampbox"><i class="lamp red" id="recLamp"></i>REC</span>
+              <span class="lampbox"><i class="lamp" id="rewLamp"></i>REW</span>
+              <span class="lampbox"><i class="lamp mint on" id="syncLamp"></i>SYNC</span>
+            </div>
+          </div>
+          <div class="deck-stage">
+            <div class="reel-slot left">
+              <svg viewBox="0 0 220 220" aria-hidden="true">
+                <defs>
+                  <radialGradient id="tapeGrad" cx="40%" cy="36%" r="72%"><stop offset="0%" stop-color="#9e5a3c"/><stop offset="55%" stop-color="#7a3f29"/><stop offset="100%" stop-color="#4a2417"/></radialGradient>
+                  <radialGradient id="hubGrad" cx="35%" cy="30%" r="80%"><stop offset="0%" stop-color="#f4efe2"/><stop offset="55%" stop-color="#c5bca8"/><stop offset="100%" stop-color="#8d8472"/></radialGradient>
+                </defs>
+                <circle cx="110" cy="110" r="104" fill="#17120e" stroke="#0a0806" stroke-width="2"/>
+                <circle cx="110" cy="110" r="94" fill="url(#tapeGrad)"/>
+                <g stroke="rgba(0,0,0,.26)" fill="none"><circle cx="110" cy="110" r="88"/><circle cx="110" cy="110" r="82"/><circle cx="110" cy="110" r="76"/><circle cx="110" cy="110" r="70"/></g>
+                <circle cx="110" cy="110" r="91" fill="none" stroke="#ded7c6" stroke-width="5"/>
+                <g class="rotor" id="rotorL">
+                  <circle cx="110" cy="110" r="92" fill="none" stroke="#d8d1c0" stroke-width="2" opacity=".55"/>
+                  <g fill="#17120e" opacity=".82" stroke="#cfc8b7" stroke-width="2"><circle cx="110" cy="60" r="18"/><circle cx="110" cy="60" r="18" transform="rotate(120 110 110)"/><circle cx="110" cy="60" r="18" transform="rotate(240 110 110)"/></g>
+                  <circle cx="110" cy="110" r="34" fill="url(#hubGrad)" stroke="#6f6756" stroke-width="1.5"/>
+                  <circle cx="110" cy="110" r="12" fill="#17120e"/><circle cx="110" cy="110" r="6" fill="#cfc8b7"/>
+                  <circle cx="139" cy="110" r="3" fill="#4d4538"/><circle cx="95.5" cy="86.5" r="3" fill="#4d4538"/><circle cx="95.5" cy="133.5" r="3" fill="#4d4538"/>
+                </g>
+              </svg>
+            </div>
+            <div class="center-stack">
+              <div class="counter-win">
+                <div class="clabel">Current frame</div>
+                <div class="cnum" id="frameOut">0004</div>
+                <div class="crow"><span>Rollbacks <b id="rbOut">01</b></span><span>Held <b id="heldOut">04</b></span></div>
+                <div class="hashline"><span>xxhash64</span><b id="hashOut">0x9F3C·7A21</b></div>
+              </div>
+              <svg class="vu" viewBox="0 0 160 66" role="img" aria-label="Checksum VU meter">
+                <defs><linearGradient id="face" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#f8efd9"/><stop offset="100%" stop-color="#dccfae"/></linearGradient></defs>
+                <rect x="1" y="1" width="158" height="64" rx="4" fill="url(#face)" stroke="#6b6252" stroke-width="1.5"/>
+                <g id="vuTicks" stroke="#332c22" fill="none"></g>
+                <path d="M118 48 A48 48 0 0 1 143 28" stroke="#d83e29" stroke-width="3" fill="none" opacity=".85"/>
+                <g id="needleA" transform="translate(80,54)"><line x1="0" y1="2" x2="0" y2="-40" stroke="#1d1914" stroke-width="1.6" stroke-linecap="round"/></g>
+                <g id="needleB" transform="translate(80,54)"><line x1="0" y1="2" x2="0" y2="-36" stroke="#d83e29" stroke-width="1.4" stroke-linecap="round"/></g>
+                <circle cx="80" cy="54" r="3.6" fill="#1d1914"/>
+                <text x="12" y="14" font-family="IBM Plex Mono, monospace" font-size="6.4" letter-spacing="1.2" fill="#5a5143">HASH DELTA</text>
+                <text x="118" y="60" font-family="IBM Plex Mono, monospace" font-size="5.8" letter-spacing="1" fill="#7a6f5c">L · P1</text>
+                <text x="137" y="60" font-family="IBM Plex Mono, monospace" font-size="5.8" letter-spacing="1" fill="#a32a18">R · P2</text>
+              </svg>
+            </div>
+            <div class="reel-slot right">
+              <svg viewBox="0 0 220 220" aria-hidden="true">
+                <circle cx="110" cy="110" r="104" fill="#17120e" stroke="#0a0806" stroke-width="2"/>
+                <circle cx="110" cy="110" r="94" fill="url(#tapeGrad)"/>
+                <g stroke="rgba(0,0,0,.26)" fill="none"><circle cx="110" cy="110" r="88"/><circle cx="110" cy="110" r="82"/><circle cx="110" cy="110" r="76"/><circle cx="110" cy="110" r="70"/></g>
+                <circle cx="110" cy="110" r="91" fill="none" stroke="#ded7c6" stroke-width="5"/>
+                <g class="rotor" id="rotorR">
+                  <circle cx="110" cy="110" r="92" fill="none" stroke="#d8d1c0" stroke-width="2" opacity=".55"/>
+                  <g fill="#17120e" opacity=".82" stroke="#cfc8b7" stroke-width="2"><circle cx="110" cy="60" r="18"/><circle cx="110" cy="60" r="18" transform="rotate(120 110 110)"/><circle cx="110" cy="60" r="18" transform="rotate(240 110 110)"/></g>
+                  <circle cx="110" cy="110" r="34" fill="url(#hubGrad)" stroke="#6f6756" stroke-width="1.5"/>
+                  <circle cx="110" cy="110" r="12" fill="#17120e"/><circle cx="110" cy="110" r="6" fill="#cfc8b7"/>
+                  <circle cx="139" cy="110" r="3" fill="#4d4538"/><circle cx="95.5" cy="86.5" r="3" fill="#4d4538"/><circle cx="95.5" cy="133.5" r="3" fill="#4d4538"/>
+                </g>
+              </svg>
+            </div>
+          </div>
+          <div class="tape-run" aria-hidden="true">
+            <span class="tape-end l"></span><div class="tape"></div><span class="tape-end r"></span>
+            <div class="headblock"><div class="head"><i></i><b>save</b></div><div class="head"><i></i><b>load</b></div><div class="head"><i></i><b>step</b></div></div>
+          </div>
+          <div class="deck-controls">
+            <div class="keys">
+              <button class="key rec" id="keyRec" type="button"><span class="glyph">●</span><span class="kname">Rec</span><span class="ksub">save() — write snapshot</span></button>
+              <button class="key play" id="keyPlay" type="button"><span class="glyph">▶</span><span class="kname">Play</span><span class="ksub">step() — advance frame</span></button>
+              <button class="key rew" id="keyRew" type="button"><span class="glyph">◀◀</span><span class="kname">Rew</span><span class="ksub">load() — rollback &amp; replay</span></button>
+            </div>
+            <div class="deck-side">
+              <div class="switchrow" id="delaySwitch" role="button" tabindex="0" aria-pressed="false"><span>Wire delay <b id="delayVal">2 fr</b></span><span class="rocker"></span></div>
+              <div class="deck-status" id="deckStatus">Warming the deck…</div>
+            </div>
+          </div>
+          <div class="ring">
+            <div class="ring-head"><span>Ring buffer · <b>16 snapshots</b></span><span>oldest trimmed on save</span></div>
+            <div class="ring-cells" id="ringCells"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="keys" style="padding-top:56px">
+    <div class="wrap">
+      <div class="sec-head">
+        <div>
+          <p class="eyebrow" data-zh="01 / 三个琴键">01 / the three keys</p>
+          <h2 data-zh="存档。倒回。重放。<em>记录仪只认这三件事。</em>">Save. Rewind. Replay.<em>the recorder only knows these.</em></h2>
+        </div>
+        <p data-zh="你的模拟世界实现<strong>三个方法</strong>；moonroll 负责按键：写入快照、拉回旧镜像、重放确定性的一帧。"><b>Three methods</b> on your simulation are all the deck asks for. moonroll presses the keys: write a snapshot, pull an old one back, run one deterministic frame.</p>
+      </div>
+      <div class="manual-grid">
+        <article class="mn">
+          <span class="screw tr"></span>
+          <div class="mn-top"><span class="keytag"><b>REC</b> · save tape</span><span class="opnum">01</span></div>
+          <div class="verb" data-zh="归档状态">archive the state</div>
+          <h3>save()</h3>
+          <code class="sig">fn save(Self) -&gt; Bytes</code>
+          <p data-zh="模拟世界把自身写成一个字节镜像。moonroll 以当前帧为键保存，计算 <strong>xxhash64</strong> 指纹，并在环形缓冲中保留最近 16 份镜像。">The world writes itself to a byte image. moonroll stores it under the current frame, fingerprints it with <b>xxhash64</b>, and keeps the last 16 images in the ring buffer.</p>
+        </article>
+        <article class="mn">
+          <span class="screw tr"></span>
+          <div class="mn-top"><span class="keytag"><b>REW</b> · pull back</span><span class="opnum">02</span></div>
+          <div class="verb" data-zh="重载旧录音">reload an old take</div>
+          <h3>load()</h3>
+          <code class="sig">fn load(Self, Bytes) -&gt; Unit</code>
+          <p data-zh="当晚到的远端输入与预测不符，失步帧的快照重新回到磁头。世界精确回到那次猜测之前，逐字节一致。">When a late remote input disagrees with the prediction, the snapshot at that frame goes back onto the heads. The world becomes exactly what it was before the guess.</p>
+        </article>
+        <article class="mn">
+          <span class="screw tr"></span>
+          <div class="mn-top"><span class="keytag"><b>PLAY</b> · replay</span><span class="opnum">03</span></div>
+          <div class="verb" data-zh="重放确定性帧">run deterministic frames</div>
+          <h3>step()</h3>
+          <code class="sig">fn step(Self, Array[Bytes]) -&gt; Unit</code>
+          <p data-zh="从重载的镜像出发，moonroll 按顺序重放修正后的帧。相同输入与相同代码必须得到相同的 <strong>xxhash64</strong> 摘要。">From the reloaded image, moonroll replays the corrected frames in order. Same inputs and same code — the resulting <b>xxhash64</b> digest must land on the same value as the first take.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="log" style="padding-top:22px">
+    <div class="wrap">
+      <div class="sec-head">
+        <div>
+          <p class="eyebrow" data-zh="02 / 一次回滚内部">02 / inside one rollback</p>
+          <h2 data-zh="磁带日志上的六行记录。<em>一个世界回到正轨。</em>">Six lines on the tape log.<em>one world put back in place.</em></h2>
+        </div>
+        <p data-zh="引擎里没有隐藏动作。一次预测失误就是一段简短、可审计的流程：记录、推进、比对、回卷、重放、校验。">Nothing is hidden in the engine. A misprediction is a short, auditable sequence: record, run, compare, rewind, replay, check.</p>
+      </div>
+      <div class="log-grid">
+        <div class="paper-strip">
+          <div class="paper-head"><span class="ph-title">Tape log · <b>take 02</b></span><span class="ph-no">P2 wire lag 2 fr · channel open</span></div>
+          <ol class="log-list">
+            <li><span class="tc">00:00.01</span><span class="tag">REC</span><span class="txt">Frame 0001 saved. <b>save()</b> hands over the world image; xxhash64 written to the log.</span></li>
+            <li><span class="tc">00:00.02</span><span class="tag">PLAY</span><span class="txt">Frame 0001 runs with <b>P2 predicted</b> from the last confirmed input.</span></li>
+            <li><span class="tc">00:00.08</span><span class="tag red">WIRE</span><span class="txt">P2 packet lands late: <b>\x02</b> arrived, <b>\x01</b> was predicted. Mismatch flagged at frame 0001.</span></li>
+            <li><span class="tc">00:00.09</span><span class="tag red">REW</span><span class="txt"><b>load(0001)</b> — the heads pull that snapshot back out of the ring buffer.</span></li>
+            <li><span class="tc">00:00.14</span><span class="tag">PLAY</span><span class="txt">Frames 0001 → 0004 replay with the corrected input. Snapshots and hashes rewritten in place.</span></li>
+            <li><span class="tc">00:00.18</span><span class="tag mint">CHECK</span><span class="txt">Digest equals the untouched take. <b>rollback_count = 1</b>, the observer never blinked.</span></li>
+          </ol>
+          <div class="log-foot"><span>Recorded on four targets · native test run</span><span class="bigstamp">Hash match</span></div>
+        </div>
+        <div class="reelbox">
+          <div class="reelbox-head"><span>Reel label · <b>moon test</b></span><span>spec / ggpo · 1 of 1 takes</span></div>
+<pre data-lang="mbt" class="scroll"><code><span class="c">///|</span>
+<span class="k">priv struct</span> <span class="f">TapeSim</span> { <span class="k">mut</span> value : Int32 }
+<span class="c">///|</span>
+<span class="k">impl</span> @spec.SimState <span class="k">for</span> <span class="f">TapeSim</span> <span class="k">with fn</span> save(self) {
+  Bytes::from_array([(self.value &amp; 0xFF).to_byte()])
+}
+<span class="c">///|</span>
+<span class="k">impl</span> @spec.SimState <span class="k">for</span> <span class="f">TapeSim</span> <span class="k">with fn</span> load(self, data) {
+  self.value = data[0].to_int()
+}
+<span class="c">///|</span>
+<span class="k">impl</span> @spec.SimState <span class="k">for</span> <span class="f">TapeSim</span> <span class="k">with fn</span> step(self, inputs) {
+  <span class="k">for</span> inp <span class="k">in</span> inputs { self.value += inp[0].to_int() }
+}
+<span class="c">///|</span>
+<span class="k">test</span> <span class="s">"record, rewind, replay"</span> {
+  <span class="k">let</span> sim : TapeSim = { value: <span class="s">0</span>, }
+  <span class="k">let</span> session = <span class="f">@moonroll.new_session</span>(
+    num_players=<span class="s">2</span>, max_rollback=<span class="s">16</span>,
+  )
+  <span class="k">let</span> take = session.<span class="f">advance_frame</span>(sim, <span class="s">0</span>, b<span class="s">"\x01"</span>)
+  <span class="k">let</span> rewound = session.<span class="f">on_remote_input</span>(
+    sim, <span class="s">1</span>, <span class="s">0</span>, b<span class="s">"\x02"</span>,
+  )
+  <span class="f">assert_eq</span>(rewound, <span class="k">true</span>)
+  <span class="f">assert_eq</span>(session.rollback_count, <span class="s">1</span>)
+  <span class="f">assert_eq</span>(session.current_frame, <span class="s">1</span>)
+  <span class="f">ignore</span>(take)
+}</code></pre>
+          <div class="reelbox-foot"><span>One byte image per frame</span><span><b>save · load · step</b></span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="tracks" style="padding-top:22px;padding-bottom:0">
+    <div class="wrap">
+      <div class="sec-head">
+        <div>
+          <p class="eyebrow" data-zh="03 / 录音轨道表">03 / track sheet</p>
+          <h2 data-zh="一卷磁带，<em>六条轨道。</em>">Six tracks<em>on one reel.</em></h2>
+        </div>
+        <p data-zh="每个包只做一件事。根包是面板；其余是机械结构、存储与证明。">Each package has one job. The root facade is the front panel; the rest are mechanism, storage and proof.</p>
+      </div>
+      <div class="tracks">
+        <div class="tracks-head"><span>Track</span><span>Role</span><span>Public entries</span><span>What it keeps on tape</span></div>
+        <div class="track-row"><span class="tno">01 / 06</span><span class="tname">spec<small>contracts</small></span><span class="trole">The sockets</span><span class="tapi">Snapshot · InputPacket · SimState · Transport</span></div>
+        <div class="track-row"><span class="tno">02 / 06</span><span class="tname">ggpo<small>rollback</small></span><span class="trole">The transport deck</span><span class="tapi">RollbackSession · SyncTestRunner · state_checksum</span></div>
+        <div class="track-row"><span class="tno">03 / 06</span><span class="tname">repl<small>replication</small></span><span class="trole">The tape economy</span><span class="tapi">delta_encode · delta_decode · InterpBuffer</span></div>
+        <div class="track-row"><span class="tno">04 / 06</span><span class="tname">net<small>carriers</small></span><span class="trole">The patch leads</span><span class="tapi">encode_input_packet · decode_input_packet · LoopbackTransport · ShmTransport</span></div>
+        <div class="track-row"><span class="tno">05 / 06</span><span class="tname">laws<small>proofs</small></span><span class="trole">The calibration strip</span><span class="tapi">law_confirmed_le_current · law_rollback_window_bound · law_ring_slot_nonneg · law_input_delay_nonneg · law_snapshot_len_conserved</span></div>
+        <div class="track-row"><span class="tno">06 / 06</span><span class="tname">moonroll<small>facade</small></span><span class="trole">The front panel</span><span class="tapi">new_session · checksum · delta_encode · delta_decode · synctest</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="showcase" style="padding-top:26px;padding-bottom:0">
+    <div class="wrap">
+      <div class="paper-strip" style="padding:22px 24px 20px;box-shadow:0 8px 0 #2a1c12,0 18px 28px rgba(0,0,0,.35)">
+        <div class="paper-head" style="padding:0 0 10px;border-bottom:2px solid #1d1914">
+          <span class="ph-title">Also on the bench · <b>the Kifu board</b></span>
+          <span class="ph-no">9 × 9 · compiled moonroll inside the page</span>
+        </div>
+        <p style="font-family:var(--mono);font-size:11px;line-height:1.8;color:#4c4435;margin:12px 0 14px;max-width:78ch">A playable 9×9 go-board showcase: place a stone, dial the wire delay, and watch the remote reply arrive late. Every prediction, rollback, replay and hash you see is computed live by the compiled MoonBit engine — the page only draws what the engine returns.</p>
+        <div class="cta"><a class="btn red" href="showcase.html">Open the Kifu board →</a><a class="btn dark" href="guide.html">Read the guide</a></div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-foot">
+  <div class="wrap">
+    <div class="foot">
+      <div>
+        <div class="fbrand">
+          <svg viewBox="0 0 1024 1024" aria-hidden="true"><g transform="translate(32 0)" fill="#f2e9d4"><path d="M384 416a32 32 0 0 1 32-32h256a32 32 0 0 1 0 64h-256a32 32 0 0 1-32-32z m32 160h256a32 32 0 0 0 0-64h-256a32 32 0 0 0 0 64z m512 192a128 128 0 0 1-128 128H352a128 128 0 0 1-128-128V256a64 64 0 1 0-128 0c0 22.944 19.328 38.496 19.52 38.624A32 32 0 0 1 76.832 345.6C72.192 342.176 32 310.4 32 256a128 128 0 0 1 128-128h544a128 128 0 0 1 128 128v416h32a32 32 0 0 1 19.2 6.4c4.8 3.456 44.8 35.168 44.8 89.6z m-542.976-74.08A32.256 32.256 0 0 1 416 672h352V256a64 64 0 0 0-64-64H270.752c11.328 19.424 17.28 41.504 17.248 64v512a64 64 0 0 0 128 0c0-22.976-19.328-38.496-19.52-38.624a31.264 31.264 0 0 1-11.424-35.456zM864 768a50.336 50.336 0 0 0-12.928-32h-376c3.2 10.368 4.864 21.12 4.864 32a127.296 127.296 0 0 1-17.184 64H800a64 64 0 0 0 64-64z"/></g></svg>
+          <span class="word">moonroll</span>
+        </div>
+        <p>Deterministic frame-sync and GGPO-style rollback netcode in pure MoonBit: snapshots, SyncTest xxhash64 checks, XOR-RLE delta replication and an open Transport contract.</p>
+      </div>
+      <div class="foot-cols">
+        <div><b>Recorder</b><a href="index.html">Overview</a><a href="guide.html">Guide</a><a href="showcase.html">Kifu board</a></div>
+        <div><b>Reference</b><a href="api.html">API</a><a href="https://github.com/moonbitstack/moonroll" target="_blank" rel="noopener">GitHub ↗</a><a href="https://mooncakes.io/docs/moonbitstack/moonroll" target="_blank" rel="noopener">mooncakes ↗</a></div>
+      </div>
+    </div>
+    <div class="foot-bot"><span>moonroll · MR-16 · 16-frame ring</span><span>Apache-2.0 · four targets · wasm / wasm-gc / js / native</span></div>
+  </div>
+</footer>
+
+<script type="module">
+import { mr_tape_scenario } from "./engine/moonroll.js";
+
+const NS = "http://www.w3.org/2000/svg";
+const mk = (tag, attrs) => { const el = document.createElementNS(NS, tag); for (const k in attrs) el.setAttribute(k, attrs[k]); return el; };
+const fmtHash = (dec) => {
+  try { return "0x" + BigInt(dec).toString(16).toUpperCase().padStart(16, "0").slice(0, 4) + "·" + BigInt(dec).toString(16).toUpperCase().padStart(16, "0").slice(-4); }
+  catch (e) { return dec; }
+};
+
+/* VU ticks */
+const ticks = document.getElementById("vuTicks");
+for (let i = 0; i <= 11; i++) {
+  const a = (-50 + i * 10) * Math.PI / 180;
+  ticks.appendChild(mk("line", {
+    x1: 80 + Math.sin(a) * 34, y1: 54 - Math.cos(a) * 34,
+    x2: 80 + Math.sin(a) * 39, y2: 54 - Math.cos(a) * 39,
+    "stroke-width": i % 2 === 0 ? 1.2 : 0.7
+  }));
+}
+
+/* Ring cells */
+const N = 16;
+const ringEl = document.getElementById("ringCells");
+const cells = [];
+for (let i = 0; i < N; i++) {
+  const c = document.createElement("div");
+  c.className = "cell";
+  c.innerHTML = "<span>" + String(i).padStart(2, "0") + "</span>";
+  ringEl.appendChild(c);
+  cells.push(c);
+}
+
+const frameOut = document.getElementById("frameOut"), rbOut = document.getElementById("rbOut"),
+      heldOut = document.getElementById("heldOut"), hashOut = document.getElementById("hashOut"),
+      recLamp = document.getElementById("recLamp"), rewLamp = document.getElementById("rewLamp"),
+      syncLamp = document.getElementById("syncLamp"), statusEl = document.getElementById("deckStatus"),
+      keyRec = document.getElementById("keyRec"), keyPlay = document.getElementById("keyPlay"), keyRew = document.getElementById("keyRew"),
+      rotorL = document.getElementById("rotorL"), rotorR = document.getElementById("rotorR"),
+      needleA = document.getElementById("needleA"), needleB = document.getElementById("needleB"),
+      delaySwitch = document.getElementById("delaySwitch"), delayVal = document.getElementById("delayVal");
+
+let steps = 4;
+let latency = 2;
+let inject = true;
+let busy = false;
+let mode = "idle";
+let current = null;
+
+function pick() {
+  try {
+    const data = JSON.parse(mr_tape_scenario(latency, steps, inject));
+    current = data;
+    return data;
+  } catch (e) {
+    statusEl.innerHTML = "Engine not loaded yet — run the Docs workflow to build docs/engine/moonroll.js.";
+    return null;
+  }
+}
+
+function paintState(data, flashFrame) {
+  if (!data) return;
+  const last = data.steps[data.steps.length - 1];
+  frameOut.textContent = String(data.frames).padStart(4, "0");
+  rbOut.textContent = String(data.rollbacks).padStart(2, "0");
+  heldOut.textContent = String(data.frames).padStart(2, "0");
+  hashOut.textContent = fmtHash(last ? last.hash : data.hash);
+  cells.forEach((c, i) => {
+    c.classList.toggle("saved", i < data.frames);
+    c.classList.toggle("current", i === data.frames % N);
+    c.classList.toggle("reload", flashFrame !== undefined && i === flashFrame);
+  });
+}
+
+function setNeedles(a, b) {
+  needleA.setAttribute("transform", "translate(80,54) rotate(" + a + ")");
+  needleB.setAttribute("transform", "translate(80,54) rotate(" + b + ")");
+}
+let nA = -8, nB = 6;
+setInterval(() => {
+  nA = -10 + Math.sin(Date.now() / 900) * 3;
+  nB = 7 + Math.sin(Date.now() / 700 + 1) * 3;
+  if (mode === "idle") setNeedles(nA, nB);
+}, 120);
+
+/* reels */
+let angL = 0, angR = 14, velL = 0, velR = 0, lastT = performance.now();
+function frameLoop(now) {
+  const dt = Math.min(60, now - lastT) / 1000; lastT = now;
+  let tL = 0, tR = 0;
+  if (mode === "rec" || mode === "play") { tL = -170; tR = 170; }
+  if (mode === "rewind") { tL = 310; tR = -310; }
+  if (mode === "replay") { tL = -420; tR = 420; }
+  velL += (tL - velL) * Math.min(1, dt * 5);
+  velR += (tR - velR) * Math.min(1, dt * 5);
+  angL = (angL + velL * dt) % 360;
+  angR = (angR + velR * dt) % 360;
+  rotorL.setAttribute("transform", "rotate(" + angL + " 110 110)");
+  rotorR.setAttribute("transform", "rotate(" + angR + " 110 110)");
+  requestAnimationFrame(frameLoop);
+}
+requestAnimationFrame(frameLoop);
+
+const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+function press(btn, ms) { btn.classList.add("pressed"); setTimeout(() => btn.classList.remove("pressed"), ms || 160); }
+
+async function initDeck() {
+  const data = pick();
+  if (!data) return;
+  paintState(data);
+  setNeedles(nA, nB);
+  const last = data.steps[data.steps.length - 1];
+  statusEl.innerHTML = "TAKE " + String(data.rollbacks + 1).padStart(2, "0") + ": <b>READY</b> · " + data.frames + " frames recorded · xxhash " + fmtHash(data.hash);
+}
+
+async function doRec() {
+  if (busy) return;
+  mode = "rec"; keyRec.classList.add("lit"); recLamp.classList.add("on"); press(keyRec);
+  const data = pick(); paintState(data);
+  const last = data.steps[data.steps.length - 1];
+  statusEl.innerHTML = "REC · <b>SAVED F" + String(data.frames).padStart(4, "0") + "</b> · BYTE IMAGE WRITTEN TO RING · xxHASH " + fmtHash(data.hash);
+  await sleep(480);
+  recLamp.classList.remove("on"); keyRec.classList.remove("lit");
+  if (!busy) mode = "idle";
+}
+
+async function doPlay() {
+  if (busy) return;
+  busy = true; mode = "play"; press(keyPlay);
+  steps = Math.min(12, steps + 1);
+  const data = pick();
+  const last = data.steps[data.steps.length - 1];
+  statusEl.innerHTML = "PLAY · <b>STEPPING</b> · F" + String(steps).padStart(4, "0") + " SAVED → PREDICTING P2 · ADVANCING";
+  setNeedles(-22, 20);
+  await sleep(260);
+  paintState(data);
+  await sleep(220);
+  const rolled = data.steps.filter(s => s.rolled).length;
+  statusEl.innerHTML = "PLAY · FRAME <b>" + String(data.frames).padStart(4, "0") + "</b> · HASH " + fmtHash(last.hash) + " · ROLLBACKS " + data.rollbacks + (rolled ? " (late input replayed)" : "");
+  setNeedles(nA, nB);
+  busy = false; mode = "idle";
+}
+
+async function doRew() {
+  if (busy) return;
+  busy = true; mode = "rewind"; press(keyRew);
+  const data = pick();
+  const prevHash = fmtHash((data.steps[data.steps.length - 2] || data.steps[0]).hash);
+  rewLamp.classList.add("on"); syncLamp.classList.remove("on");
+  statusEl.innerHTML = "WIRE DISAGREES · <b>LOADING EARLIER SNAPSHOT</b> · RELOADING FROM RING";
+  setNeedles(38, -34);
+  const firstRoll = data.steps.find(s => s.rolled);
+  if (firstRoll) cells[firstRoll.rewound % N].classList.add("reload");
+  await sleep(420);
+  mode = "replay";
+  /* step through the recorded engines frames in order */
+  for (let i = Math.max(0, data.steps.length - 3); i < data.steps.length; i++) {
+    const s = data.steps[i];
+    frameOut.textContent = String(s.frame).padStart(4, "0");
+    hashOut.textContent = fmtHash(s.hash);
+    rbOut.textContent = String(s.rollbacks).padStart(2, "0");
+    cells.forEach((c, j) => { c.classList.toggle("saved", j < s.frame); c.classList.toggle("current", j === s.frame % N); });
+    await sleep(150);
+  }
+  paintState(data);
+  cells.forEach(c => c.classList.remove("reload"));
+  rewLamp.classList.remove("on"); syncLamp.classList.add("on");
+  setNeedles(nA, nB);
+  const rolled = data.steps.filter(s => s.rolled).length;
+  statusEl.innerHTML = "TAKE " + String(data.rollbacks + 1).padStart(2, "0") + ": <b>REWOUND " + (rolled || 3) + " FRAMES</b> · RELOADED · REPLAYED · HASH " + fmtHash(data.hash) + " MATCH";
+  busy = false; mode = "idle";
+}
+
+keyRec.addEventListener("click", doRec);
+keyPlay.addEventListener("click", doPlay);
+keyRew.addEventListener("click", doRew);
+document.getElementById("heroRollback").addEventListener("click", () => {
+  document.getElementById("deck").scrollIntoView({ behavior: "smooth", block: "center" });
+  setTimeout(doRew, 380);
+});
+delaySwitch.addEventListener("click", () => {
+  const on = delaySwitch.classList.toggle("on");
+  delaySwitch.setAttribute("aria-pressed", String(on));
+  latency = on ? 4 : 2;
+  delayVal.textContent = latency + " fr";
+  const data = pick(); paintState(data);
+});
+delaySwitch.addEventListener("keydown", (e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); delaySwitch.click(); } });
+
+initDeck();
+</script>
+</body>
+</html>

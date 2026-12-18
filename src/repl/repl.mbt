@@ -1,5 +1,6 @@
 ///|
-/// XOR + zero-run RLE delta encoder for fixed-size state snapshots.
+/// XOR + zero-run RLE delta encoder for fixed-size state snapshots. Equal
+/// zero runs collapse to two bytes (`0x00` followed by a run length up to 255).
 pub fn delta_encode(prev : Bytes, curr : Bytes) -> Bytes {
   let n = if prev.length() < curr.length() {
     prev.length()
@@ -29,7 +30,8 @@ pub fn delta_encode(prev : Bytes, curr : Bytes) -> Bytes {
 }
 
 ///|
-/// XOR + zero-run RLE delta decoder.
+/// XOR + zero-run RLE delta decoder. Reconstructs the current image from the
+/// previous image and the delta produced by `delta_encode`.
 pub fn delta_decode(prev : Bytes, delta : Bytes) -> Bytes {
   let xor : Array[Byte] = []
   let mut i = 0
@@ -58,17 +60,21 @@ pub fn delta_decode(prev : Bytes, delta : Bytes) -> Bytes {
 }
 
 ///|
+/// A timestamped sample buffer for client-side linear interpolation between
+/// received replication snapshots.
 #derive(Eq, Debug)
 pub(all) struct InterpBuffer {
   samples : Array[(Double, Double)]
 }
 
 ///|
+/// Create an empty interpolation buffer.
 pub fn InterpBuffer::new() -> InterpBuffer {
   { samples: [], }
 }
 
 ///|
+/// Append a `(time, value)` sample to the buffer.
 pub fn InterpBuffer::push(
   self : InterpBuffer,
   time : Double,
@@ -78,6 +84,8 @@ pub fn InterpBuffer::push(
 }
 
 ///|
+/// Sample the buffer at `time`: clamps to the first/last sample and linearly
+/// interpolates between neighbouring samples in between.
 pub fn InterpBuffer::sample(self : InterpBuffer, time : Double) -> Double {
   if self.samples.is_empty() {
     return 0.0

@@ -14,6 +14,8 @@ pub fn ShmTransport::new(
 }
 
 ///|
+/// Serialize `(peer, payload)` into the shared ring slot; messages that do
+/// not fit are dropped rather than blocking the simulation.
 pub impl @spec.Transport for ShmTransport with fn send(self, peer, payload) {
   let buf = @buffer.Buffer(capacity=4 + payload.length())
   buf.write_int_le(peer)
@@ -22,6 +24,7 @@ pub impl @spec.Transport for ShmTransport with fn send(self, peer, payload) {
 }
 
 ///|
+/// Drain queued messages from the shared ring as `(peer, payload)` pairs.
 pub impl @spec.Transport for ShmTransport with fn recv(self) {
   let out : Array[(Int32, Bytes)] = []
   while true {
@@ -41,6 +44,7 @@ pub impl @spec.Transport for ShmTransport with fn recv(self) {
 }
 
 ///|
+/// Close the underlying shared-memory ring; further sends are dropped.
 pub impl @moonsync.Closable for ShmTransport with fn close_sync(self) {
   self.ring.close()
 }

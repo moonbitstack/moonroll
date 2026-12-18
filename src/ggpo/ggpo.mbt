@@ -1,9 +1,13 @@
 ///|
+/// Fingerprint a state image with xxhash64 (`seed = 0`), the digest used by
+/// snapshots and SyncTest.
 pub fn state_checksum(data : BytesView) -> UInt64 {
   @xxhash.xxhash(data, kind=@xxhash.Kind::Xxh64, seed=0UL)
 }
 
 ///|
+/// A two-or-more-player rollback session: input prediction, delayed local
+/// input, bounded snapshot ring and replay from a mispredicted frame.
 #derive(Debug)
 pub(all) struct RollbackSession {
   num_players : Int32
@@ -17,6 +21,8 @@ pub(all) struct RollbackSession {
 }
 
 ///|
+/// Create a session. Defaults: two players, a 16-frame rollback window, no
+/// input delay and a one-byte input size.
 pub fn RollbackSession::new(
   num_players~ : Int32 = 2,
   max_rollback~ : Int32 = 16,
@@ -69,6 +75,10 @@ fn get_input_for_frame(
 }
 
 ///|
+/// Save a snapshot for the current frame, record the local input, predict
+/// missing inputs from each player's last confirmed value, step the state,
+/// advance the frame, prune outside the rollback window and return the
+/// post-step xxhash64 digest.
 pub fn RollbackSession::advance_frame(
   self : RollbackSession,
   state : &@spec.SimState,
@@ -101,6 +111,10 @@ pub fn RollbackSession::advance_frame(
 }
 
 ///|
+/// Deliver a remote player's input for `frame`. Returns `false` when the
+/// frame is still ahead (or the snapshot was pruned) or when the input
+/// matches the prediction; otherwise reloads that snapshot, replays up to
+/// the current frame, increments `rollback_count` and returns `true`.
 pub fn RollbackSession::on_remote_input(
   self : RollbackSession,
   state : &@spec.SimState,
@@ -144,19 +158,22 @@ pub fn RollbackSession::on_remote_input(
 }
 
 ///|
+/// SyncTest configuration: how many frames back each replay comparison runs.
 #derive(Eq, Debug)
 pub(all) struct SyncTestRunner {
   check_distance : Int32
 }
 
 ///|
+/// Create a SyncTest runner; `check_distance` defaults to four frames.
 pub fn SyncTestRunner::new(check_distance~ : Int32 = 4) -> SyncTestRunner {
   { check_distance, }
 }
 
 ///|
 /// Verifies deterministic save/load/step by re-simulating from earlier snapshots
-/// and asserting identical xxhash64 checksums.
+/// and asserting identical xxhash64 checksums. Returns `false` on the first
+/// frame whose replayed digest differs from the original run.
 pub fn SyncTestRunner::run_check(
   self : SyncTestRunner,
   state : &@spec.SimState,

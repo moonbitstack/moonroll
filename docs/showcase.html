@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kifu board showcase — moonroll</title>
+<meta name="description" content="A playable 9x9 board driven by compiled moonroll: place a stone, add wire latency, watch the remote reply arrive late and trigger a real rollback and replay.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%201024%201024'%3E%3Crect%20width='1024'%20height='1024'%20rx='190'%20fill='%23f2e9d4'/%3E%3Cg%20transform='translate(80%20118)%20scale(0.9)'%20fill='%231d1914'%3E%3Cpath%20d='M384%20416a32%2032%200%200%201%2032-32h256a32%2032%200%200%201%200%2064h-256a32%2032%200%200%201-32-32z%20m32%20160h256a32%2032%200%200%200%200-64h-256a32%2032%200%200%200%200%2064z%20m512%20192a128%20128%200%200%201-128%20128H352a128%20128%200%200%201-128-128V256a64%2064%200%201%200-128%200c0%2022.944%2019.328%2038.496%2019.52%2038.624A32%2032%200%200%201%2076.832%20345.6C72.192%20342.176%2032%20310.4%2032%20256a128%20128%200%200%201%20128-128h544a128%20128%200%200%201%20128%20128v416h32a32%2032%200%200%201%2019.2%206.4c4.8%203.456%2044.8%2035.168%2044.8%2089.6z%20m-542.976-74.08A32.256%2032.256%200%200%201%20416%20672h352V256a64%2064%200%200%200-64-64H270.752c11.328%2019.424%2017.28%2041.504%2017.248%2064v512a64%2064%200%200%200%20128%200c0-22.976-19.328-38.496-19.52-38.624a31.264%2031.264%200%200%201-11.424-35.456zM864%20768a50.336%2050.336%200%200%200-12.928-32h-376c3.2%2010.368%204.864%2021.12%204.864%2032a127.296%20127.296%200%200%201-17.184%2064H800a64%2064%200%200%200%2064-64z'/%3E%3C/g%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:ital,wght@0,400;0,500;0,600;0,700;0,800;0,900;1,500&family=DM+Mono:wght@400;500&family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,400;1,9..144,500&family=IBM+Plex+Mono:wght@400;500;600&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/site.css">
+<link rel="stylesheet" href="assets/kifu.css">
+<script defer src="assets/site.js"></script>
+</head>
+<body class="showcase" data-page="showcase">
+<a class="skip" href="#main" data-zh="跳到正文">Skip to content</a>
+<header class="topbar-wrap">
+  <div class="wrap topbar">
+    <a class="brand" href="index.html" aria-label="moonroll home">
+      <svg viewBox="0 0 1024 1024" aria-hidden="true"><g transform="translate(32 0)" fill="currentColor"><path d="M384 416a32 32 0 0 1 32-32h256a32 32 0 0 1 0 64h-256a32 32 0 0 1-32-32z m32 160h256a32 32 0 0 0 0-64h-256a32 32 0 0 0 0 64z m512 192a128 128 0 0 1-128 128H352a128 128 0 0 1-128-128V256a64 64 0 1 0-128 0c0 22.944 19.328 38.496 19.52 38.624A32 32 0 0 1 76.832 345.6C72.192 342.176 32 310.4 32 256a128 128 0 0 1 128-128h544a128 128 0 0 1 128 128v416h32a32 32 0 0 1 19.2 6.4c4.8 3.456 44.8 35.168 44.8 89.6z m-542.976-74.08A32.256 32.256 0 0 1 416 672h352V256a64 64 0 0 0-64-64H270.752c11.328 19.424 17.28 41.504 17.248 64v512a64 64 0 0 0 128 0c0-22.976-19.328-38.496-19.52-38.624a31.264 31.264 0 0 1-11.424-35.456zM864 768a50.336 50.336 0 0 0-12.928-32h-376c3.2 10.368 4.864 21.12 4.864 32a127.296 127.296 0 0 1-17.184 64H800a64 64 0 0 0 64-64z"/></g></svg>
+      <div><span class="word">moonroll</span><span class="tag">State recorder · since frame 0000</span></div>
+    </a>
+    <nav class="nav" aria-label="Primary">
+      <a href="index.html" data-zh="录音机">Recorder</a>
+      <a href="guide.html" data-zh="指南">Guide</a>
+      <a href="api.html" data-zh="API">API</a>
+      <a class="on" href="showcase.html" data-zh="展示台">Showcase</a>
+      <a href="https://github.com/moonbitstack/moonroll" target="_blank" rel="noopener">GitHub ↗</a>
+    </nav>
+    <div class="tools">
+      <button class="tool-btn" id="themeBtn" type="button" aria-expanded="false" aria-controls="themeMenu" data-zh="显示">Display</button>
+      <button class="tool-btn" id="langBtn" type="button" aria-label="Switch language">中文</button>
+      <div class="theme-panel" id="themeMenu" hidden>
+        <h4 data-zh="外观模式">Appearance</h4>
+        <label class="theme-opt"><input type="radio" name="theme-mode" value="system" checked><span><b data-zh="跟随系统">System</b><span data-zh="首次访问默认，跟随系统深浅色">First visit follows the OS</span></span></label>
+        <label class="theme-opt"><input type="radio" name="theme-mode" value="light"><span><b data-zh="白昼 · 铝牌">Light · Aluminum</b><span data-zh="纸面桌台与拉丝铝面板">Paper desk, aluminum panels</span></span></label>
+        <label class="theme-opt"><input type="radio" name="theme-mode" value="dark"><span><b data-zh="暗夜 · 胡桃木">Dark · Walnut</b><span data-zh="胡桃木桌台与琥珀灯">Walnut desk, amber lamps</span></span></label>
+        <label class="theme-opt"><input type="radio" name="theme-mode" value="scheduled"><span><b data-zh="定时切换">Scheduled</b><span data-zh="所选时区 07:00–19:00 为白昼，其余为暗夜">Light 07:00–19:00 in the selected zone</span></span></label>
+        <div class="tz-row"><label for="tzSelect" data-zh="时区（IANA）">Time zone (IANA)</label><select id="tzSelect" aria-label="IANA time zone"></select></div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main id="main" class="showcase-main">
+  <section class="khero">
+    <div class="wrap khero-grid">
+      <div>
+        <div class="k-eyebrow" data-zh="展示台 · 棋谱盘 · 浏览器实编 moonroll">Showcase · Kifu board · compiled moonroll in the page</div>
+        <h1 data-zh="每一颗子都会记下。<em>然后那次预测才能被拿回。</em>">Every stone is written.<em>then the guess can be taken back.</em></h1>
+        <p class="k-lede" data-zh="一张 9×9 的棋谱盘，驱动它的全部是浏览器里现编的 MoonBit 引擎。点击空交叉点落黑子，拖动<strong>线路延迟</strong>；白方的回复由引擎脚本生成，晚到时若与预测不符，引擎会加载快照、回滚并重放——棋盘只负责绘制引擎返回的状态。"><b>No hand-written JS rules</b> drive this board: every prediction, snapshot reload, replay and xxhash64 digest comes from the compiled <b>moonroll</b> engine in <code>engine/moonroll.js</code>. Click an empty point to play a black stone, pick a wire delay, and let the white reply arrive late.</p>
+        <div class="k-controls">
+          <label class="k-slider" for="latRange"><span>Wire latency</span><input id="latRange" type="range" min="0" max="4" step="1" value="2" aria-label="Wire latency in frames"><b id="latVal">2 frames</b></label>
+          <div class="page-actions">
+            <button class="btn dark" id="resetBtn" type="button" data-zh="重置棋盘">Reset board</button>
+            <button class="btn red" id="syncBtn" type="button" data-zh="运行 SyncTest">Run SyncTest</button>
+          </div>
+          <div class="k-status" id="kStatus">Loading the compiled engine…</div>
+        </div>
+        <div class="k-facts">
+          <div><b>Local</b><span>You place black</span></div>
+          <div><b>Remote</b><span>White scripted in engine</span></div>
+          <div><b>Delay</b><span>0–4 frames of rollback</span></div>
+        </div>
+      </div>
+
+      <div class="desk">
+        <div class="board-col">
+          <div class="board-frame">
+            <div class="board-meta"><span>Game 0004 · 9 × 9</span><span class="mode" id="modeTag">LIVE · MOONROLL ENGINE</span></div>
+            <svg class="board-svg" id="boardSvg" viewBox="0 0 450 450" role="img" aria-label="Playable kifu record board">
+              <defs>
+                <radialGradient id="stoneB" cx="35%" cy="30%" r="75%"><stop offset="0%" stop-color="#7d8890"/><stop offset="38%" stop-color="#2e373e"/><stop offset="100%" stop-color="#0d1114"/></radialGradient>
+                <radialGradient id="stoneW" cx="35%" cy="30%" r="78%"><stop offset="0%" stop-color="#fffdf6"/><stop offset="58%" stop-color="#ede4d0"/><stop offset="100%" stop-color="#b9ac91"/></radialGradient>
+                <filter id="stoneShadow" x="-30%" y="-30%" width="170%" height="170%"><feDropShadow dx="1" dy="2.4" stdDeviation="1.6" flood-color="#221407" flood-opacity=".5"/></filter>
+              </defs>
+            </svg>
+            <div class="board-status" id="boardStatus">Click an empty intersection to place a black stone.</div>
+            <div class="k-metrics">
+              <div><span>Frame</span><b id="kFrame">0000</b></div>
+              <div><span>Rollbacks</span><b id="kRoll">00</b></div>
+              <div><span>xxhash64</span><b id="kHash">0x…</b></div>
+              <div><span>Pending</span><b id="kPending">0</b></div>
+            </div>
+          </div>
+        </div>
+        <aside class="kifu-slip">
+          <span class="slip-tape"></span>
+          <div class="slip-head"><span>Kifu sheet</span><b id="takeTag">LIVE</b></div>
+          <div class="slip-meta">BLACK: LOCAL P1 · WHITE: REMOTE P2<br>engine log · newest inputs on record</div>
+          <ol class="moves" id="moveList"></ol>
+          <div class="slip-foot">
+            <div class="hashbox">engine digest<b id="slipHash">0x…</b></div>
+            <div class="seal provisional" id="seal">Live<small>engine driven</small></div>
+          </div>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <section id="columns" style="padding-top:24px">
+    <div class="wrap">
+      <div class="sec-head">
+        <div>
+          <p class="eyebrow" data-zh="01 / 棋谱的三列">01 / the three columns</p>
+          <h2 data-zh="棋谱只有三列。<em>没有别的隐藏步骤。</em>">The record has three columns.<em>Nothing else is hidden.</em></h2>
+        </div>
+        <p style="color:var(--k-soft)" data-zh="棋盘下方的引擎只调用你的模拟世界的<strong>三个方法</strong>：记录、拉回、重放。棋谱纸只是把引擎返回的日志画出来。"><b>Three methods</b> on your world are the whole contract. The kifu sheet only draws the log the compiled engine returns.</p>
+      </div>
+      <div class="ledger">
+        <article class="col">
+          <div class="col-top"><span class="sealno">01</span><span>Record</span><span class="tag">save()</span></div>
+          <h3>Write the board down.</h3>
+          <code>fn save(Self) -&gt; Bytes</code>
+          <p>The simulation hands over one <b>byte image</b> of its state. moonroll stores it under the current frame, stamps it with an <b>xxhash64</b> digest, and keeps the latest 16 images in the ring buffer.</p>
+        </article>
+        <article class="col">
+          <div class="col-top"><span class="sealno">02</span><span>Retract</span><span class="tag">load(bytes)</span></div>
+          <h3>Lift the wrong stone.</h3>
+          <code>fn load(Self, Bytes) -&gt; Unit</code>
+          <p>When a late input contradicts the guess, the snapshot at that frame comes back off the record. The world is exactly what it was before the prediction — <b>not approximately</b>, byte for byte.</p>
+        </article>
+        <article class="col">
+          <div class="col-top"><span class="sealno">03</span><span>Replay</span><span class="tag">step()</span></div>
+          <h3>Play the variation out.</h3>
+          <code>fn step(Self, Array[Bytes]) -&gt; Unit</code>
+          <p>From that old image, the corrected frames run forward again in order. Same deterministic code and same inputs end on the same digest: the <b>SyncTest</b> seal is pressed.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="variation" style="padding-top:22px">
+    <div class="wrap">
+      <div class="sec-head">
+        <div>
+          <p class="eyebrow" data-zh="02 / 一次重放的变化图">02 / one variation, replayed</p>
+          <h2 data-zh="棋谱上的六行记录。<em>一个盘面再次为真。</em>">Six entries on the sheet.<em>one board made true again.</em></h2>
+        </div>
+        <p style="color:var(--k-soft)" data-zh="从一次错误预测到一份可信的棋谱，引擎只做这六件事；每一步都能在上方展示台里亲眼看到。">Look at what actually happens between a wrong guess and a verified take. Every line below is something you can trigger in the live board above.</p>
+      </div>
+      <div class="var-grid">
+        <div class="var-sheet">
+          <div class="var-head"><span>Variation sheet · <b>take 02</b></span><span>White wire lag 2 frames</span></div>
+          <ol class="var-steps">
+            <li><span class="step-tag">01 RECORD</span><span><b>save()</b> writes the board image to the ring when a frame advances. No state is guessed yet, and none is lost.</span></li>
+            <li><span class="step-tag">02 PREDICT</span><span>The next frame runs with P2's last confirmed input repeated — the white reply is still in flight.</span></li>
+            <li><span class="step-tag">03 WIRE</span><span>The late P2 input lands and differs from the prediction. The kifu sheet marks affected rows pending or replayed.</span></li>
+            <li><span class="step-tag">04 RETRACT</span><span><b>load(frame)</b> pulls the saved image back onto the board. Predicted stones disappear.</span></li>
+            <li><span class="step-tag">05 REPLAY</span><span>Frames from that snapshot run again with the corrected input. Their snapshots and digests are rewritten in place.</span></li>
+            <li><span class="step-tag mint">06 VERIFY</span><span>SyncTest re-simulates from stored snapshots and compares xxhash64 digests. <b>rollback_count</b> tracks every rewind.</span></li>
+          </ol>
+          <div class="var-foot"><span>Compiled to docs/engine/moonroll.js in CI</span><span class="redstamp">Seal matched</span></div>
+        </div>
+        <div class="code-sheet">
+          <div class="code-head"><span>Kifu slip · <b>moon test</b></span><span>spec / ggpo · 1 take</span></div>
+<pre data-lang="mbt" class="scroll"><code><span class="c">///|</span>
+<span class="k">priv struct</span> <span class="f">KifuSim</span> { stones : Array[Byte] }
+<span class="c">///|</span>
+<span class="k">impl</span> @spec.SimState <span class="k">for</span> <span class="f">KifuSim</span> <span class="k">with fn</span> save(self) {
+  Bytes::from_array(self.stones.copy())
+}
+<span class="c">///|</span>
+<span class="k">impl</span> @spec.SimState <span class="k">for</span> <span class="f">KifuSim</span> <span class="k">with fn</span> load(self, data) {
+  <span class="k">for</span> i = <span class="s">0</span>; i &lt; self.stones.length(); i = i + <span class="s">1</span> {
+    self.stones[i] = <span class="k">if</span> i &lt; data.length() { data[i] } <span class="k">else</span> { b<span class="s">'\x00'</span> }
+  }
+}
+<span class="c">///|</span>
+<span class="k">impl</span> @spec.SimState <span class="k">for</span> <span class="f">KifuSim</span> <span class="k">with fn</span> step(self, inputs) {
+  <span class="k">let</span> n = <span class="k">if</span> inputs.length() &lt; <span class="s">2</span> { inputs.length() } <span class="k">else</span> { <span class="s">2</span> }
+  <span class="k">for</span> p = <span class="s">0</span>; p &lt; n; p = p + <span class="s">1</span> {
+    <span class="k">let</span> v = inputs[p][<span class="s">0</span>].to_int()
+    <span class="k">if</span> v &gt;= <span class="s">1</span> &amp;&amp; v &lt;= <span class="s">81</span> {
+      <span class="k">let</span> idx = v - <span class="s">1</span>
+      <span class="k">if</span> self.stones[idx] == b<span class="s">'\x00'</span> {
+        self.stones[idx] = <span class="k">if</span> p == <span class="s">0</span> { b<span class="s">'\x01'</span> } <span class="k">else</span> { b<span class="s">'\x02'</span> }
+      }
+    }
+  }
+}
+<span class="c">///|</span>
+<span class="k">test</span> <span class="s">"kifu stone replay matches the truth"</span> {
+  <span class="k">let</span> sim : KifuSim = { stones: Array::make(<span class="s">81</span>, b<span class="s">'\x00'</span>), }
+  <span class="k">let</span> session = <span class="f">@moonroll.new_session</span>(
+    num_players=<span class="s">2</span>, max_rollback=<span class="s">16</span>,
+  )
+  <span class="k">let</span> take = session.<span class="f">advance_frame</span>(sim, <span class="s">0</span>, b<span class="s">"\x29"</span>)
+  <span class="k">let</span> rewound = session.<span class="f">on_remote_input</span>(
+    sim, <span class="s">1</span>, <span class="s">0</span>, b<span class="s">"\x4B"</span>,
+  )
+  <span class="f">assert_eq</span>(rewound, <span class="k">true</span>)
+  <span class="f">assert_eq</span>(session.rollback_count, <span class="s">1</span>)
+  <span class="f">assert_eq</span>(sim.stones[<span class="s">40</span>], b<span class="s">'\x01'</span>)
+  <span class="f">assert_eq</span>(sim.stones[<span class="s">74</span>], b<span class="s">'\x02'</span>)
+  <span class="f">ignore</span>(take)
+}</code></pre>
+          <div class="code-foot"><span>One byte image per frame</span><span><b>save · load · step</b></span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="register-band" style="padding:58px 0 46px">
+    <div class="wrap">
+      <div class="sec-head">
+        <div>
+          <p class="eyebrow">03 / the record box</p>
+          <h2>Six records,<em>one game.</em></h2>
+        </div>
+        <p>Contracts, engine, economy, carriers and proofs — each package owns one column of the record.</p>
+      </div>
+      <div class="tracks">
+        <div class="tracks-head"><span>Track</span><span>Role</span><span>Public entries</span><span>What it keeps on tape</span></div>
+        <div class="track-row"><span class="tno">01 / 06</span><span class="tname">spec<small>contracts</small></span><span class="trole">The ruled board</span><span class="tapi">Snapshot · InputPacket · SimState · Transport</span></div>
+        <div class="track-row"><span class="tno">02 / 06</span><span class="tname">ggpo<small>rollback</small></span><span class="trole">The player's hand</span><span class="tapi">RollbackSession · SyncTestRunner · state_checksum</span></div>
+        <div class="track-row"><span class="tno">03 / 06</span><span class="tname">repl<small>replication</small></span><span class="trole">The sparse ink</span><span class="tapi">delta_encode · delta_decode · InterpBuffer</span></div>
+        <div class="track-row"><span class="tno">04 / 06</span><span class="tname">net<small>carriers</small></span><span class="trole">The messenger</span><span class="tapi">encode_input_packet · decode_input_packet · LoopbackTransport · ShmTransport</span></div>
+        <div class="track-row"><span class="tno">05 / 06</span><span class="tname">laws<small>proofs</small></span><span class="trole">The red seal</span><span class="tapi">law_confirmed_le_current · law_rollback_window_bound · law_ring_slot_nonneg · law_input_delay_nonneg · law_snapshot_len_conserved</span></div>
+        <div class="track-row"><span class="tno">06 / 06</span><span class="tname">moonroll<small>facade</small></span><span class="trole">The cover page</span><span class="tapi">new_session · checksum · delta_encode · delta_decode · synctest</span></div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-foot">
+  <div class="wrap">
+    <div class="foot">
+      <div>
+        <div class="fbrand">
+          <svg viewBox="0 0 1024 1024" aria-hidden="true"><g transform="translate(32 0)" fill="#f2e9d4"><path d="M384 416a32 32 0 0 1 32-32h256a32 32 0 0 1 0 64h-256a32 32 0 0 1-32-32z m32 160h256a32 32 0 0 0 0-64h-256a32 32 0 0 0 0 64z m512 192a128 128 0 0 1-128 128H352a128 128 0 0 1-128-128V256a64 64 0 1 0-128 0c0 22.944 19.328 38.496 19.52 38.624A32 32 0 0 1 76.832 345.6C72.192 342.176 32 310.4 32 256a128 128 0 0 1 128-128h544a128 128 0 0 1 128 128v416h32a32 32 0 0 1 19.2 6.4c4.8 3.456 44.8 35.168 44.8 89.6z m-542.976-74.08A32.256 32.256 0 0 1 416 672h352V256a64 64 0 0 0-64-64H270.752c11.328 19.424 17.28 41.504 17.248 64v512a64 64 0 0 0 128 0c0-22.976-19.328-38.496-19.52-38.624a31.264 31.264 0 0 1-11.424-35.456zM864 768a50.336 50.336 0 0 0-12.928-32h-376c3.2 10.368 4.864 21.12 4.864 32a127.296 127.296 0 0 1-17.184 64H800a64 64 0 0 0 64-64z"/></g></svg>
+          <span class="word">moonroll</span>
+        </div>
+        <p>Deterministic frame-sync and GGPO-style rollback netcode in pure MoonBit: snapshots, SyncTest xxhash64 checks, XOR-RLE delta replication and an open Transport contract.</p>
+      </div>
+      <div class="foot-cols">
+        <div><b>Recorder</b><a href="index.html">Overview</a><a href="guide.html">Guide</a><a href="showcase.html">Kifu board</a></div>
+        <div><b>Reference</b><a href="api.html">API</a><a href="https://github.com/moonbitstack/moonroll" target="_blank" rel="noopener">GitHub ↗</a><a href="https://mooncakes.io/docs/moonbitstack/moonroll" target="_blank" rel="noopener">mooncakes ↗</a></div>
+      </div>
+    </div>
+    <div class="foot-bot"><span>moonroll · MR-16 · 16-frame ring</span><span>Apache-2.0 · four targets · wasm / wasm-gc / js / native</span></div>
+  </div>
+</footer>
+
+<script type="module" src="assets/showcase.js"></script>
+</body>
+</html>
