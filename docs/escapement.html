@@ -87,6 +87,7 @@
   }
   .gh:hover{background:rgba(193,154,91,.24);color:#fff}
   @media (width <= 940px){nav{display:none}.topbar{height:66px;justify-content:space-between}}
+  @media (width <= 600px){.topbar{gap:10px}.brand{gap:9px}.brand svg{width:38px;height:38px}.brand .word{font-size:22px}.brand .sub{display:none}.gh{padding:8px 11px;font-size:8px;letter-spacing:.1em;white-space:nowrap}}
 
   /* ---------------- hero ---------------- */
   .hero{position:relative;padding:54px 0 46px;overflow:hidden}
@@ -142,7 +143,7 @@
   .dial-halo{position:absolute;width:88%;aspect-ratio:1;border-radius:50%;
     background:radial-gradient(closest-side,rgba(193,154,91,.16),rgba(193,154,91,.04) 58%,transparent 72%);}
   .dial-shell{position:relative;width:min(100%,530px);aspect-ratio:1;filter:drop-shadow(0 34px 38px rgba(0,0,0,.55))}
-  .dial-shell svg{width:100%;height:100%;display:block;overflow:visible}
+  .dial-shell svg{width:100%;height:100%;display:block;overflow:visible;cursor:pointer;touch-action:manipulation;-webkit-user-select:none;user-select:none}
   .dial-plaque{
     position:absolute;left:50%;bottom:-6px;transform:translateX(-50%);
     font-family:var(--mono);font-size:8.5px;letter-spacing:.26em;text-transform:uppercase;color:var(--brass-hi);
@@ -270,6 +271,7 @@
   .foot-cols a:hover{color:#fff;font-style:italic}
   .foot-bot{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-top:32px;padding-top:14px;border-top:1px solid var(--line-soft);font-family:var(--mono);font-size:8px;letter-spacing:.2em;text-transform:uppercase;color:#77808a}
   @media (width <= 700px){.foot{flex-direction:column}}
+  @media (prefers-reduced-motion: reduce){*,*::before,*::after{animation-duration:.001ms !important;animation-iteration-count:1 !important;transition-duration:.001ms !important;scroll-behavior:auto !important}}
 </style>
 </head>
 <body>
@@ -364,7 +366,7 @@
             <!-- labels -->
             <g id="dialLabels" font-family="IBM Plex Mono, monospace" font-size="9.5" fill="#3d4b4a" text-anchor="middle"></g>
             <!-- rollback arc highlight -->
-            <path id="rbArc" fill="none" stroke="#c12847" stroke-width="2.6" stroke-linecap="round" opacity=".85"/>
+            <path id="rbArc" fill="none" stroke="#c12847" stroke-width="2.6" stroke-linecap="round" opacity="0"/>
             <!-- subdial: checksum comparator -->
             <g transform="translate(260,352)">
               <circle r="46" fill="#12262f" stroke="#8f7344" stroke-width="1.5"/>
@@ -531,11 +533,26 @@
   const root=document.documentElement;
   const mark=()=>root.classList.toggle("at-top",scrollY===0);
   addEventListener("scroll",mark,{passive:true});mark();
-  addEventListener("dragstart",e=>e.preventDefault());
+  addEventListener("dragstart",e=>{
+    const t=e.target;
+    if(t&&t.closest&&t.closest("img, svg, canvas, a"))e.preventDefault();
+  });
   addEventListener("keydown",e=>{
-    if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==="a"){
-      const t=e.target;
-      if(!(t&&(t.tagName==="INPUT"||t.tagName==="TEXTAREA"||t.isContentEditable))){e.preventDefault();}
+    if(!(e.ctrlKey||e.metaKey)||String(e.key).toLowerCase()!=="a")return;
+    const t=e.target;
+    if(t&&(t.tagName==="INPUT"||t.tagName==="TEXTAREA"||t.isContentEditable))return;
+    e.preventDefault();
+    const sel=window.getSelection?window.getSelection():null;
+    if(!sel)return;
+    const anchor=sel.anchorNode;
+    const pre=anchor&&anchor.nodeType===1?(anchor.closest?anchor.closest("pre"):null):(anchor&&anchor.parentElement?anchor.parentElement.closest("pre"):null);
+    if(pre){
+      const range=document.createRange();
+      range.selectNodeContents(pre);
+      sel.removeAllRanges();
+      sel.addRange(range);
+    }else{
+      sel.removeAllRanges();
     }
   });
 
@@ -600,170 +617,210 @@
   const cFrame=document.getElementById("cFrame"), cRolls=document.getElementById("cRolls"), cSync=document.getElementById("cSync");
   const compNote=document.getElementById("compNote"), barC=document.getElementById("barC"), ringC=document.getElementById("ringC");
 
-  let frame=4, rolls=0, shownFrame=0, animating=false;
-  const hashes=["0x9F3C·7A21","0x4B18·D0E2","0xC72A·61F4","0x1E95·B3C8","0x08D4·9E77"];
-  function ease(t){return t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2;}
+  const REDUCE = !!(window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches);
+  let frame = 4, shownFrame = 4, rolls = 0, animating = false;
+  const hashes = ["0x9F3C·7A21", "0x4B18·D0E2", "0xC72A·61F4", "0x1E95·B3C8", "0x08D4·9E77"];
+  const pad4 = (n) => String(Math.max(0, Math.round(n))).padStart(4, "0");
+  function ease(t) { return t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2; }
+  let arcTimer = null;
 
-  function paint(nowFrame, hot){
-    const a=angleFor(((nowFrame%N)+N)%N);
-    hand.setAttribute("transform",`rotate(${a*180/Math.PI+90} 260 260)`);
-    frameNum.textContent=String(Math.round(Math.max(0,nowFrame))).padStart(4,"0");
-    cFrame.textContent=String(Math.round(Math.max(0,nowFrame))).padStart(4,"0");
-    hashText.textContent=hashes[((nowFrame%hashes.length)+hashes.length)%hashes.length];
-    cRolls.textContent=String(rolls);
-    const used=Math.min(N,Math.max(0,nowFrame)+1);
-    barC.style.width=Math.round(used/N*100)+"%"; ringC.textContent=used+"/16";
-    /* highlight current slot */
-    ringSlots.querySelectorAll("line").forEach(l=>{
-      const on=Number(l.dataset.slot)===(((nowFrame%N)+N)%N);
-      l.setAttribute("stroke",on?"#c12847":"#5a4327");
-      l.setAttribute("stroke-width",on?2.6:1.4);
+  function paint(nowFrame, hot) {
+    const f = Math.round(Math.max(0, nowFrame));
+    const idx = ((f % N) + N) % N;
+    const a = angleFor(idx);
+    hand.setAttribute("transform", `rotate(${a * 180 / Math.PI + 90} 260 260)`);
+    frameNum.textContent = pad4(f);
+    cFrame.textContent = pad4(f);
+    hashText.textContent = hashes[((f % hashes.length) + hashes.length) % hashes.length];
+    cRolls.textContent = String(rolls);
+    const used = Math.min(N, Math.max(0, f) + 1);
+    barC.style.width = Math.round(used / N * 100) + "%";
+    ringC.textContent = used + "/16";
+    ringSlots.querySelectorAll("line").forEach((l) => {
+      const on = Number(l.dataset.slot) === idx;
+      l.setAttribute("stroke", on ? "#c12847" : "#5a4327");
+      l.setAttribute("stroke-width", on ? 2.6 : 1.4);
     });
-    /* rollback arc from previous slot to previous-3 */
-    if(hot){
-      const from=angleFor(((nowFrame%N)+N)%N);
-      const to=angleFor((((nowFrame-3)%N)+N)%N);
-      const x1=260+Math.cos(from)*(R+2), y1=260+Math.sin(from)*(R+2);
-      const x2=260+Math.cos(to)*(R+2), y2=260+Math.sin(to)*(R+2);
-      const large=0, sweep=0;
-      rbArc.setAttribute("d",`M ${x1} ${y1} A ${R+2} ${R+2} 0 ${large} ${sweep} ${x2} ${y2}`);
-      rbArc.setAttribute("opacity",".9");
-      setTimeout(()=>rbArc.setAttribute("opacity",".18"),1100);
+    const deg = idx / N * 360;
+    needleA.setAttribute("transform", `rotate(${deg})`);
+    needleB.setAttribute("transform", `rotate(${deg})`);
+    if (hot) {
+      const to = angleFor((((f - 3) % N) + N) % N);
+      const x1 = 260 + Math.cos(a) * (R + 2), y1 = 260 + Math.sin(a) * (R + 2);
+      const x2 = 260 + Math.cos(to) * (R + 2), y2 = 260 + Math.sin(to) * (R + 2);
+      rbArc.setAttribute("d", `M ${x1} ${y1} A ${R + 2} ${R + 2} 0 0 0 ${x2} ${y2}`);
+      if (arcTimer) clearTimeout(arcTimer);
+      rbArc.setAttribute("opacity", ".9");
+      arcTimer = setTimeout(() => { rbArc.setAttribute("opacity", ".18"); arcTimer = null; }, 1100);
     }
   }
 
-  function animateTo(target,hot,note){
-    if(animating)return;
-    animating=true;
-    if(note)compNote.textContent=note;
-    const start=shownFrame, delta=target-start, dur=hot?820:380;
-    const t0=performance.now();
-    function tick(now){
-      const p=Math.min(1,(now-t0)/dur);
-      const v=start+delta*ease(p);
-      paint(v,false);
-      if(p<1){requestAnimationFrame(tick);}
-      else{shownFrame=target;frame=target;animating=false;paint(frame,hot);compNote.textContent=hot?"Misprediction received: 3 teeth rewound, snapshot reloaded, inputs replayed. Digest matches the original run.":"Wound one frame. Snapshot stored, predicted input confirmed.";}
+  /* animation token: reset bumps it so any in-flight frame stops cleanly */
+  let token = 0;
+
+  function animateTo(target, hot, onDone) {
+    if (animating) return false;
+    animating = true;
+    const my = ++token;
+    const start = shownFrame;
+    const delta = target - start;
+    const finish = () => {
+      if (my !== token) return;
+      frame = target; shownFrame = target;
+      paint(target, hot);
+      animating = false;
+      if (onDone) onDone();
+    };
+    if (REDUCE || delta === 0 || Math.abs(delta) > 6) { finish(); return true; }
+    const dur = hot ? 820 : 380;
+    const t0 = performance.now();
+    function tick(now) {
+      if (my !== token) return;
+      const p = Math.min(1, (now - t0) / dur);
+      paint(start + delta * ease(p), false);
+      if (p < 1) requestAnimationFrame(tick); else finish();
+    }
+    requestAnimationFrame(tick);
+    return true;
+  }
+
+  function animateRewind(back, thenTo, onDone) {
+    animating = true;
+    const my = ++token;
+    const finishRewind = () => {
+      if (my !== token) return;
+      frame = back; shownFrame = back;
+      paint(back, false);
+      rolls++;
+      cRolls.textContent = String(rolls);
+      compNote.textContent = "Reloaded snapshot at frame " + pad4(back) + ". Replaying the corrected inputs…";
+      animating = false;
+      animateTo(thenTo, true, onDone);
+    };
+    if (REDUCE) { finishRewind(); return; }
+    const t0 = performance.now(), dur = 480;
+    function tick(now) {
+      if (my !== token) return;
+      const p = Math.min(1, (now - t0) / dur);
+      paint(thenTo + (back - thenTo) * ease(p), false);
+      if (p < 1) requestAnimationFrame(tick); else finishRewind();
     }
     requestAnimationFrame(tick);
   }
 
-  function updateCompare(){
-    const match=rolls===0||true;
-    subState.textContent="MATCH";
-    subState.setAttribute("fill","#7fbf9a");
-    cSync.textContent="TRUE";
-    /* needles settle */
-    const deg=(((frame%N)+N)%N)/N*360;
-    needleA.style.transform=`rotate(${deg}deg)`;
-    needleA.style.transformOrigin="260px 352px";
-    needleB.style.transform=`rotate(${deg}deg)`;
-    needleB.style.transformOrigin="260px 352px";
+  paint(4, false);
+
+  function noteWound() {
+    compNote.textContent = "Wound one frame. Snapshot stored, predicted input confirmed.";
   }
 
-  /* handle transforms for needles via attribute (simpler) */
-  const origPaint=paint;
-  paint=function(nowFrame,hot){
-    origPaint(nowFrame,hot);
-    const deg=(((nowFrame%N)+N)%N)/N*360;
-    needleA.setAttribute("transform",`rotate(${deg})`);
-    needleB.setAttribute("transform",`rotate(${deg})`);
-  };
-
-  paint(4,false);
-
-  document.getElementById("stepBtn").addEventListener("click",()=>{
-    animateTo(Math.min(15,frame+1),false);
-  });
-  document.getElementById("resetBtn").addEventListener("click",()=>{
-    if(animating)return;
-    rolls=0; shownFrame=0; frame=4; paint(4,false);
-    rbArc.setAttribute("opacity","0");
-    compNote.textContent="Balance reset to frame four. Ring buffer empty, checksum oscillator aligned.";
-  });
-
-  function animateRewind(back,thenTo){
-    if(animating)return;
-    animating=true;
-    compNote.textContent="Releasing the mainspring — rewinding three teeth to the saved snapshot.";
-    const t0=performance.now(), dur=480;
-    function tick(now){
-      const p=Math.min(1,(now-t0)/dur);
-      const v=thenTo+(back-thenTo)*ease(p);
-      origPaint(v,false);
-      if(p<1){requestAnimationFrame(tick);}
-      else{
-        rolls++;
-        compNote.textContent="Reloaded snapshot at frame "+String(back).padStart(4,"0")+". Replaying the corrected inputs…";
-        animating=false;
-        animateTo(thenTo,true);
-        setTimeout(()=>{ if(!animating){compNote.textContent="Misprediction absorbed: three teeth rewound, inputs replayed, xxhash identical.";} },900);
-      }
+  function windOne() {
+    if (frame >= 15) {
+      token++;
+      animating = false;
+      frame = 4; shownFrame = 4;
+      paint(4, false);
+      if (arcTimer) { clearTimeout(arcTimer); arcTimer = null; }
+      rbArc.setAttribute("opacity", "0");
+      compNote.textContent = "Ring wrapped to frame 0004 — a new take starts on the same 16-slot ring.";
+      return;
     }
-    requestAnimationFrame(tick);
+    animateTo(frame + 1, false, noteWound);
   }
 
-  /* click start · double-click pause · right-click rewind 3 teeth */
-  let running=false, tickTimer=null, clickTimer=null, rewinding=false;
+  document.getElementById("stepBtn").addEventListener("click", () => {
+    if (animating || rewinding) return;
+    windOne();
+  });
 
-  function setRunning(on){
-    running=on;
-    if(tickTimer){clearInterval(tickTimer);tickTimer=null;}
-    if(on){
-      compNote.textContent="Movement running — one frame per tick. Double-click to pause, right-click to rewind 3 teeth.";
-      tickTimer=setInterval(()=>{
-        if(animating||rewinding)return;
-        const target=frame>=15?4:frame+1;
-        animateTo(target,false);
-      },980);
-    }else{
-      compNote.textContent="Movement paused. Click the dial to start again, right-click to rewind 3 teeth.";
+  function resetDial() {
+    token++;
+    animating = false; rewinding = false;
+    if (clickTimer) { clearTimeout(clickTimer); clickTimer = null; }
+    if (tickTimer) { clearInterval(tickTimer); tickTimer = null; }
+    if (arcTimer) { clearTimeout(arcTimer); arcTimer = null; }
+    running = false; resumeAfterRewind = false;
+    rolls = 0; frame = 4; shownFrame = 4;
+    paint(4, false);
+    rbArc.setAttribute("opacity", "0");
+    compNote.textContent = "Balance reset to frame four. Ring buffer rewound, checksum oscillator aligned.";
+  }
+  document.getElementById("resetBtn").addEventListener("click", resetDial);
+
+  let running = false, tickTimer = null, clickTimer = null, rewinding = false, resumeAfterRewind = false;
+
+  function setRunning(on) {
+    running = on;
+    if (tickTimer) { clearInterval(tickTimer); tickTimer = null; }
+    if (on) {
+      compNote.textContent = "Movement running — one frame per tick. Double-click to pause, right-click to rewind 3 teeth.";
+      tickTimer = setInterval(() => {
+        if (animating || rewinding) return;
+        windOne();
+      }, 980);
+    } else {
+      compNote.textContent = "Movement paused. Click the dial to start again, right-click to rewind 3 teeth.";
     }
   }
 
-  function rewindThree(source){
-    if(animating||rewinding)return;
-    if(frame<3){compNote.textContent="Not enough wound frames to rewind yet.";return;}
-    const wasRunning=running;
-    if(wasRunning)setRunning(false);
-    rewinding=true;
-    const from=frame, back=frame-3;
-    compNote.textContent=(source==="right-click"?"Right-click rewind":"Misprediction")+" — releasing the mainspring 3 teeth back to frame "+String(back).padStart(4,"0")+".";
-    animateRewind(back,from);
-    setTimeout(()=>{
-      rewinding=false;
-      if(wasRunning&&!running&&!animating)setRunning(true);
-      else if(!running)compNote.textContent="Rewound and replayed 3 frames · checksum identical · click the dial to keep time running.";
-    },1650);
-  }
-
-  const dialSvg=document.getElementById("dialSvg");
-  dialSvg.addEventListener("click",()=>{
-    if(clickTimer)clearTimeout(clickTimer);
-    clickTimer=setTimeout(()=>{
-      clickTimer=null;
-      if(!running&&!rewinding){
+  function rewindThree(source) {
+    if (animating || rewinding) return;
+    if (frame < 3) {
+      compNote.textContent = "Not enough wound frames to rewind yet — click the dial to wind forward.";
+      return;
+    }
+    resumeAfterRewind = running;
+    if (running) setRunning(false);
+    rewinding = true;
+    const from = frame, back = frame - 3;
+    compNote.textContent = (source === "right-click" ? "Right-click rewind" : "Misprediction") + " — releasing the mainspring 3 teeth back to frame " + pad4(back) + ".";
+    animateRewind(back, from, () => {
+      rewinding = false;
+      if (resumeAfterRewind) {
+        resumeAfterRewind = false;
         setRunning(true);
-        if(!animating){
-          const target=frame>=15?4:frame+1;
-          animateTo(target,false);
-        }
+      } else {
+        compNote.textContent = "Rewound 3 teeth to frame " + pad4(back) + " and replayed to " + pad4(from) + " · checksum identical · click the dial to keep time running.";
       }
-    },230);
+    });
+  }
+
+  function startMovement() {
+    if (running || rewinding) return;
+    setRunning(true);
+    if (!animating) windOne();
+  }
+
+  const dialSvg = document.getElementById("dialSvg");
+  dialSvg.addEventListener("click", (ev) => {
+    if (ev.detail > 1) {
+      if (clickTimer) { clearTimeout(clickTimer); clickTimer = null; }
+      return;
+    }
+    if (clickTimer) clearTimeout(clickTimer);
+    clickTimer = setTimeout(() => {
+      clickTimer = null;
+      startMovement();
+    }, 230);
   });
-  dialSvg.addEventListener("dblclick",e=>{
+  dialSvg.addEventListener("dblclick", (e) => {
     e.preventDefault();
-    if(clickTimer){clearTimeout(clickTimer);clickTimer=null;}
-    if(running)setRunning(false);
-    else compNote.textContent="Movement paused. Click the dial to start.";
+    if (clickTimer) { clearTimeout(clickTimer); clickTimer = null; }
+    if (rewinding) {
+      resumeAfterRewind = false;
+      compNote.textContent = "Movement paused — it will stay paused when the rewind settles.";
+    } else if (running) {
+      setRunning(false);
+    } else {
+      compNote.textContent = "Movement paused. Click the dial to start again, right-click to rewind 3 teeth.";
+    }
   });
-  dialSvg.addEventListener("contextmenu",e=>{
+  dialSvg.addEventListener("contextmenu", (e) => {
     e.preventDefault();
-    if(clickTimer){clearTimeout(clickTimer);clickTimer=null;}
+    if (clickTimer) { clearTimeout(clickTimer); clickTimer = null; }
     rewindThree("right-click");
   });
-  /* also let the transport buttons honour the same small-rewind rule */
-  document.getElementById("misBtn").addEventListener("click",()=>rewindThree("misprediction"));
+  document.getElementById("misBtn").addEventListener("click", () => rewindThree("misprediction"));
 })();
 </script>
 </body>

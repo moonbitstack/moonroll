@@ -190,6 +190,8 @@
       range.selectNodeContents(pre);
       sel.removeAllRanges();
       sel.addRange(range);
+    } else {
+      sel.removeAllRanges();
     }
   });
 

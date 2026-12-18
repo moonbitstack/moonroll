@@ -351,6 +351,11 @@ let inject = true;
 let busy = false;
 let mode = "idle";
 let current = null;
+let recSaved = null;
+const REDUCE = !!(window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches);
+const pad4 = (n) => String(n).padStart(4, "0");
+const pad2 = (n) => String(n).padStart(2, "0");
+const setStatus = (html) => { statusEl.innerHTML = "<span>" + html + "</span>"; };
 
 function pick() {
   try {
@@ -358,7 +363,7 @@ function pick() {
     current = data;
     return data;
   } catch (e) {
-    statusEl.innerHTML = "Engine not loaded yet — run the Docs workflow to build docs/engine/moonroll.js.";
+    setStatus("Engine not loaded yet — run the Docs workflow to build docs/engine/moonroll.js.");
     return null;
   }
 }
@@ -366,12 +371,13 @@ function pick() {
 function paintState(data, flashFrame) {
   if (!data) return;
   const last = data.steps[data.steps.length - 1];
-  frameOut.textContent = String(data.frames).padStart(4, "0");
-  rbOut.textContent = String(data.rollbacks).padStart(2, "0");
-  heldOut.textContent = String(data.frames).padStart(2, "0");
+  const held = Math.min(N, data.frames + (recSaved === data.frames ? 1 : 0));
+  frameOut.textContent = pad4(data.frames);
+  rbOut.textContent = pad2(data.rollbacks);
+  heldOut.textContent = pad2(held);
   hashOut.textContent = fmtHash(last ? last.hash : data.hash);
   cells.forEach((c, i) => {
-    c.classList.toggle("saved", i < data.frames);
+    c.classList.toggle("saved", i < held);
     c.classList.toggle("current", i === data.frames % N);
     c.classList.toggle("reload", flashFrame !== undefined && i === flashFrame);
   });
@@ -382,11 +388,14 @@ function setNeedles(a, b) {
   needleB.setAttribute("transform", "translate(80,54) rotate(" + b + ")");
 }
 let nA = -8, nB = 6;
-setInterval(() => {
-  nA = -10 + Math.sin(Date.now() / 900) * 3;
-  nB = 7 + Math.sin(Date.now() / 700 + 1) * 3;
-  if (mode === "idle") setNeedles(nA, nB);
-}, 120);
+setNeedles(nA, nB);
+if (!REDUCE) {
+  setInterval(() => {
+    nA = -10 + Math.sin(Date.now() / 900) * 3;
+    nB = 7 + Math.sin(Date.now() / 700 + 1) * 3;
+    if (mode === "idle") setNeedles(nA, nB);
+  }, 120);
+}
 
 /* reels */
 let angL = 0, angR = 14, velL = 0, velR = 0, lastT = performance.now();
@@ -404,9 +413,10 @@ function frameLoop(now) {
   rotorR.setAttribute("transform", "rotate(" + angR + " 110 110)");
   requestAnimationFrame(frameLoop);
 }
-requestAnimationFrame(frameLoop);
+if (!REDUCE) requestAnimationFrame(frameLoop);
 
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+const settle = (ms) => REDUCE ? Promise.resolve() : sleep(ms);
 function press(btn, ms) { btn.classList.add("pressed"); setTimeout(() => btn.classList.remove("pressed"), ms || 160); }
 
 async function initDeck() {
@@ -414,65 +424,94 @@ async function initDeck() {
   if (!data) return;
   paintState(data);
   setNeedles(nA, nB);
-  const last = data.steps[data.steps.length - 1];
-  statusEl.innerHTML = "TAKE " + String(data.rollbacks + 1).padStart(2, "0") + ": <b>READY</b> · " + data.frames + " frames recorded · xxhash " + fmtHash(data.hash);
+  setStatus("TAKE " + pad2(data.rollbacks + 1) + ": <b>READY</b> · " + data.frames + " FRAMES HELD · WIRE DELAY " + latency + " FR · xxHASH " + fmtHash(data.hash));
 }
 
 async function doRec() {
   if (busy) return;
+  busy = true;
   mode = "rec"; keyRec.classList.add("lit"); recLamp.classList.add("on"); press(keyRec);
-  const data = pick(); paintState(data);
-  const last = data.steps[data.steps.length - 1];
-  statusEl.innerHTML = "REC · <b>SAVED F" + String(data.frames).padStart(4, "0") + "</b> · BYTE IMAGE WRITTEN TO RING · xxHASH " + fmtHash(data.hash);
-  await sleep(480);
+  const data = pick();
+  if (!data) { recLamp.classList.remove("on"); keyRec.classList.remove("lit"); busy = false; mode = "idle"; return; }
+  const already = recSaved === data.frames;
+  recSaved = data.frames;
+  paintState(data, data.frames % N);
+  const held = Math.min(N, data.frames + 1);
+  setStatus(already
+    ? "REC · <b>F" + pad4(data.frames) + " ALREADY HELD</b> · RING UNCHANGED · xxHASH " + fmtHash(data.hash)
+    : "REC · <b>SAVED F" + pad4(data.frames) + "</b> · BYTE IMAGE WRITTEN TO RING · HELD " + pad2(held) + " · xxHASH " + fmtHash(data.hash));
+  await settle(480);
   recLamp.classList.remove("on"); keyRec.classList.remove("lit");
-  if (!busy) mode = "idle";
+  busy = false; mode = "idle";
 }
 
 async function doPlay() {
   if (busy) return;
+  if (steps >= 12) {
+    press(keyPlay);
+    const data = current || pick();
+    if (data) paintState(data);
+    setStatus("REEL FULL · <b>12 FRAMES</b> IS THE DEMO WINDOW · REW REPLAYS THE TAKE · FLIP WIRE DELAY FOR A NEW TAKE");
+    return;
+  }
   busy = true; mode = "play"; press(keyPlay);
-  steps = Math.min(12, steps + 1);
+  steps += 1; recSaved = null;
   const data = pick();
+  if (!data) { busy = false; mode = "idle"; return; }
   const last = data.steps[data.steps.length - 1];
-  statusEl.innerHTML = "PLAY · <b>STEPPING</b> · F" + String(steps).padStart(4, "0") + " SAVED → PREDICTING P2 · ADVANCING";
-  setNeedles(-22, 20);
-  await sleep(260);
+  setStatus("PLAY · <b>STEPPING</b> · F" + pad4(steps) + " SAVED → PREDICTING P2 · ADVANCING");
+  if (!REDUCE) setNeedles(-22, 20);
+  await settle(260);
   paintState(data);
-  await sleep(220);
-  const rolled = data.steps.filter(s => s.rolled).length;
-  statusEl.innerHTML = "PLAY · FRAME <b>" + String(data.frames).padStart(4, "0") + "</b> · HASH " + fmtHash(last.hash) + " · ROLLBACKS " + data.rollbacks + (rolled ? " (late input replayed)" : "");
+  await settle(220);
+  const rolled = data.rollbacks;
+  setStatus("PLAY · FRAME <b>" + pad4(data.frames) + "</b> · ROLLBACKS " + rolled + (rolled ? " (late input replayed)" : " (prediction held)") + " · HASH " + fmtHash(last ? last.hash : data.hash));
   setNeedles(nA, nB);
   busy = false; mode = "idle";
 }
 
 async function doRew() {
   if (busy) return;
-  busy = true; mode = "rewind"; press(keyRew);
+  busy = true; mode = "rewind"; press(keyRew); recSaved = null;
   const data = pick();
-  const prevHash = fmtHash((data.steps[data.steps.length - 2] || data.steps[0]).hash);
+  if (!data) { busy = false; mode = "idle"; return; }
+  const rollSteps = data.steps.filter((s) => s.rolled);
+  if (!rollSteps.length) {
+    paintState(data);
+    rewLamp.classList.add("on"); syncLamp.classList.remove("on");
+    if (!REDUCE) setNeedles(14, -12);
+    setStatus("NO DISAGREEMENT YET · <b>NOTHING TO REWIND</b> · " + data.frames + " FRAMES HELD · P2 WIRE DELAY " + latency + " FR");
+    await settle(420);
+    rewLamp.classList.remove("on"); syncLamp.classList.add("on");
+    setNeedles(nA, nB);
+    busy = false; mode = "idle";
+    return;
+  }
+  const lastRoll = rollSteps[rollSteps.length - 1];
+  const from = Math.max(0, lastRoll.rewound);
+  const replayFrames = lastRoll.frame - from;
   rewLamp.classList.add("on"); syncLamp.classList.remove("on");
-  statusEl.innerHTML = "WIRE DISAGREES · <b>LOADING EARLIER SNAPSHOT</b> · RELOADING FROM RING";
-  setNeedles(38, -34);
-  const firstRoll = data.steps.find(s => s.rolled);
-  if (firstRoll) cells[firstRoll.rewound % N].classList.add("reload");
-  await sleep(420);
+  setStatus("WIRE DISAGREES · <b>LOADING SNAPSHOT F" + pad4(from) + "</b> · RELOADING FROM RING");
+  if (!REDUCE) setNeedles(38, -34);
+  cells.forEach((c, i) => c.classList.toggle("reload", i === from % N));
+  await settle(420);
   mode = "replay";
-  /* step through the recorded engines frames in order */
-  for (let i = Math.max(0, data.steps.length - 3); i < data.steps.length; i++) {
-    const s = data.steps[i];
-    frameOut.textContent = String(s.frame).padStart(4, "0");
-    hashOut.textContent = fmtHash(s.hash);
-    rbOut.textContent = String(s.rollbacks).padStart(2, "0");
-    cells.forEach((c, j) => { c.classList.toggle("saved", j < s.frame); c.classList.toggle("current", j === s.frame % N); });
-    await sleep(150);
+  if (!REDUCE) {
+    for (let i = from; i < data.steps.length; i++) {
+      const s = data.steps[i];
+      frameOut.textContent = pad4(s.frame);
+      heldOut.textContent = pad2(Math.min(N, s.frame));
+      hashOut.textContent = fmtHash(s.hash);
+      rbOut.textContent = pad2(s.rollbacks);
+      cells.forEach((c, j) => { c.classList.toggle("saved", j < s.frame); c.classList.toggle("current", j === s.frame % N); });
+      await sleep(140);
+    }
   }
   paintState(data);
-  cells.forEach(c => c.classList.remove("reload"));
+  cells.forEach((c) => c.classList.remove("reload"));
   rewLamp.classList.remove("on"); syncLamp.classList.add("on");
   setNeedles(nA, nB);
-  const rolled = data.steps.filter(s => s.rolled).length;
-  statusEl.innerHTML = "TAKE " + String(data.rollbacks + 1).padStart(2, "0") + ": <b>REWOUND " + (rolled || 3) + " FRAMES</b> · RELOADED · REPLAYED · HASH " + fmtHash(data.hash) + " MATCH";
+  setStatus("TAKE " + pad2(data.rollbacks + 1) + ": <b>RELOADED F" + pad4(from) + " · REPLAYED " + replayFrames + " FRAME" + (replayFrames === 1 ? "" : "S") + "</b> · HASH " + fmtHash(data.hash) + " MATCH");
   busy = false; mode = "idle";
 }
 
@@ -480,15 +519,21 @@ keyRec.addEventListener("click", doRec);
 keyPlay.addEventListener("click", doPlay);
 keyRew.addEventListener("click", doRew);
 document.getElementById("heroRollback").addEventListener("click", () => {
-  document.getElementById("deck").scrollIntoView({ behavior: "smooth", block: "center" });
-  setTimeout(doRew, 380);
+  if (busy) return;
+  document.getElementById("deck").scrollIntoView({ behavior: REDUCE ? "auto" : "smooth", block: "center" });
+  setTimeout(doRew, REDUCE ? 0 : 380);
 });
 delaySwitch.addEventListener("click", () => {
+  if (busy) return;
   const on = delaySwitch.classList.toggle("on");
   delaySwitch.setAttribute("aria-pressed", String(on));
   latency = on ? 4 : 2;
   delayVal.textContent = latency + " fr";
-  const data = pick(); paintState(data);
+  steps = 4; recSaved = null;
+  const data = pick();
+  if (!data) return;
+  paintState(data);
+  setStatus("WIRE DELAY <b>" + latency + " FR</b> · NEW TAKE · " + data.frames + " FRAMES HELD · " + data.rollbacks + " ROLLBACK" + (data.rollbacks === 1 ? "" : "S") + " · xxHASH " + fmtHash(data.hash));
 });
 delaySwitch.addEventListener("keydown", (e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); delaySwitch.click(); } });
 

@@ -324,6 +324,7 @@ html[data-theme="light"] .deck{box-shadow:inset 0 1px 0 #fff, inset 0 -3px 0 rgb
   background:rgba(29,25,20,.07);border:1px dashed rgba(29,25,20,.3);border-radius:4px;padding:7px 9px;
   min-height:44px;display:flex;align-items:center;
 }
+.deck-status > span{display:block;width:100%}
 .deck-status b{font-weight:600;color:#a32a18}
 .ring{margin-top:11px;background:#16120e;border:1px solid #000;border-radius:5px;padding:8px 10px 7px;box-shadow:inset 0 2px 5px rgba(0,0,0,.75), 0 1px 0 rgba(255,255,255,.4);position:relative;z-index:2}
 .ring-head{display:flex;justify-content:space-between;gap:10px;align-items:center;font-family:var(--mono);font-size:7.5px;letter-spacing:.14em;text-transform:uppercase;color:#91846f;margin-bottom:6px}
