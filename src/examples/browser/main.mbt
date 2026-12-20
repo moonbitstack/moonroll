@@ -43,7 +43,7 @@ fn board_save(sim : BoardSim) -> Bytes {
 }
 
 ///|
-fn board_json(self : BoardSim) -> String {
+fn BoardSim::board_json(self : BoardSim) -> String {
   let mut out = "["
   for i = 0; i < 81; i = i + 1 {
     if i > 0 {
@@ -152,7 +152,7 @@ pub fn tape_scenario(latency : Int32, steps : Int32, inject : Bool) -> String {
       "\",\"rollbacks\":" +
       sess.rollback_count.to_string() +
       ",\"board\":" +
-      board_json(sim) +
+      sim.board_json() +
       "}"
   }
   steps_json += "]"
@@ -211,7 +211,7 @@ fn kifu_remote_value(frame : Int32) -> Int32 {
 
 ///|
 fn kifu_state_json(events : String, ignored : Bool) -> String {
-  let board = board_json(kifu.sim)
+  let board = kifu.sim.board_json()
   let mut pending_json = "["
   let mut pi = 0
   for item in kifu.pending {

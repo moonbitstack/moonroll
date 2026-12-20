@@ -47,7 +47,10 @@ pub fn RollbackSession::new(
 }
 
 ///|
-fn ensure_frame_inputs(self : RollbackSession, frame : Int32) -> Array[Bytes?] {
+fn RollbackSession::ensure_frame_inputs(
+  self : RollbackSession,
+  frame : Int32,
+) -> Array[Bytes?] {
   match self.inputs.get(frame) {
     Some(arr) => arr
     None => {
@@ -59,7 +62,7 @@ fn ensure_frame_inputs(self : RollbackSession, frame : Int32) -> Array[Bytes?] {
 }
 
 ///|
-fn get_input_for_frame(
+fn RollbackSession::get_input_for_frame(
   self : RollbackSession,
   frame : Int32,
   player : Int32,
@@ -91,13 +94,13 @@ pub fn RollbackSession::advance_frame(
   self.snapshots[f] = { frame: f, data: snap_bytes, checksum: csum, }
 
   let target_f = f + self.input_delay
-  let row = ensure_frame_inputs(self, target_f)
+  let row = self.ensure_frame_inputs(target_f)
   row[local_player] = Some(local_input)
   self.last_confirmed[local_player] = local_input
 
   let step_inputs : Array[Bytes] = []
   for p = 0; p < self.num_players; p = p + 1 {
-    step_inputs.push(get_input_for_frame(self, f, p))
+    step_inputs.push(self.get_input_for_frame(f, p))
   }
   state.step(step_inputs)
   self.current_frame += 1
@@ -122,8 +125,8 @@ pub fn RollbackSession::on_remote_input(
   frame : Int32,
   remote_input : Bytes,
 ) -> Bool {
-  let predicted = get_input_for_frame(self, frame, player)
-  let row = ensure_frame_inputs(self, frame)
+  let predicted = self.get_input_for_frame(frame, player)
+  let row = self.ensure_frame_inputs(frame)
   row[player] = Some(remote_input)
   self.last_confirmed[player] = remote_input
 
@@ -147,7 +150,7 @@ pub fn RollbackSession::on_remote_input(
         }
         let step_inputs : Array[Bytes] = []
         for p = 0; p < self.num_players; p = p + 1 {
-          step_inputs.push(get_input_for_frame(self, f, p))
+          step_inputs.push(self.get_input_for_frame(f, p))
         }
         state.step(step_inputs)
       }

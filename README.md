@@ -123,6 +123,14 @@ test "rollback keeps the world in step" {
 
 `encode_input_packet` / `decode_input_packet` map `InputPacket` to five header bytes (player + little-endian frame) followed by the input bytes.
 
+## Conformance
+
+| Suite | Scope | Command |
+| :---: | :--- | :--- |
+| Four-target unit tests | `spec`, `ggpo`, `repl`, `net` and `laws` | `moon test --target all` |
+| Formal laws | Rollback windows, ring slots, delay bounds and snapshot lengths | `moon prove src/laws` |
+| Docs and showcase | API reference, snippet compilation and site checks | `python3 scripts/gen_api.py && python3 scripts/check_snippets.py && python3 scripts/check_site.py` |
+
 ## Documentation
 
 - [Homepage](https://moonbitstack.github.io/moonroll/) — the state recorder, a live rollback deck and a tape log.
