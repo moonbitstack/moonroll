@@ -1,6 +1,6 @@
 name = "moonbitstack/moonroll"
 
-version = "0.2.1"
+version = "0.2.2"
 
 readme = "README.md"
 
@@ -33,7 +33,7 @@ import {
   "moonbitstack/mooncrypt@0.7.1",
   "moonbitstack/moonnet@0.5.1",
   "moonbitstack/moonquic@0.5.1",
-  "moonbitstack/moonrtc@0.2.1",
+  "moonbitstack/moonrtc@0.2.2",
   "moonbitstack/moonstl@0.7.1",
   "moonbitstack/moonsync@0.3.1",
   "moonbitstack/moonvar@0.4.0",
