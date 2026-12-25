@@ -36,6 +36,8 @@ PKGS = [
     ("moonroll/ggpo", "src/ggpo"),
     ("moonroll/repl", "src/repl"),
     ("moonroll/net", "src/net"),
+    ("moonroll/quic", "src/quic"),
+    ("moonroll/drivers/rtc", "src/drivers/rtc"),
     ("moonroll/laws", "src/laws"),
 ]
 

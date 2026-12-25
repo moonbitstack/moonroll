@@ -1,0 +1,35 @@
+// Generated file, DON'T EDIT IT
+package "moonbitstack/moonroll/drivers/rtc"
+
+import {
+  "moonbitstack/moonroll/spec",
+  "moonbitstack/moonrtc/dc",
+  "moonbitstack/moonrtc/sctp",
+}
+
+// Values
+pub fn exchange(RtcTransport, RtcTransport, max_rounds? : Int32) -> Result[Int32, String]
+
+// Errors
+
+// Types and methods
+pub struct RtcTransport {
+  peer_id : Int32
+  assoc : @sctp.Association
+  dc : @dc.Manager
+  unreliable_channel : Int32
+  reliable_channel : Int32
+  mut sent_unreliable : Int32
+  mut sent_reliable : Int32
+  outbox : Array[(Int32, Bytes)]
+  inbox : Array[(Int32, Bytes)]
+}
+pub fn RtcTransport::drain_wire(Self) -> Array[(Int32, Bytes)]
+pub fn RtcTransport::new(peer_id~ : Int32, is_offerer? : Bool, local_port? : Int32, remote_port? : Int32) -> Self
+pub fn RtcTransport::receive_sctp(Self, BytesView) -> Result[Array[Bytes], String]
+pub fn RtcTransport::send_reliable(Self, Int32, Bytes) -> Unit
+pub impl @spec.Transport for RtcTransport
+
+// Type aliases
+
+// Traits

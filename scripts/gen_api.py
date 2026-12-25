@@ -21,6 +21,8 @@ PACKAGES = [
     ("moonroll/ggpo", "src/ggpo", "Input prediction, the bounded snapshot ring, rollback replay and SyncTest xorchecks."),
     ("moonroll/repl", "src/repl", "Server-authoritative replication helpers: XOR-RLE delta snapshots and interpolation."),
     ("moonroll/net", "src/net", "Input packet wire codec, loopback transport and zero-copy shared-memory transport."),
+    ("moonroll/quic", "src/quic", "Native QUIC unreliable datagram and reliable stream rollback transport framing."),
+    ("moonroll/drivers/rtc", "src/drivers/rtc", "Opt-in WebRTC DataChannel browser P2P rollback transport driver."),
     ("moonroll/laws", "src/laws", "Formally checked invariants for rollback windows, ring slots, delay bounds and snapshot lengths."),
 ]
 

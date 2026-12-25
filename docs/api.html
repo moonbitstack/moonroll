@@ -88,6 +88,23 @@
 <a class="toc-sub" href="#net-m-LoopbackTransport-new">LoopbackTransport.new</a>
 <a href="#net-t-ShmTransport">ShmTransport</a>
 <a class="toc-sub" href="#net-m-ShmTransport-new">ShmTransport.new</a>
+<a class="toc-pkg" href="#pkg-quic">moonroll/quic</a>
+<a href="#quic-v-decode_frame">decode_frame</a>
+<a href="#quic-t-QuicMode">QuicMode</a>
+<a href="#quic-t-QuicTransport">QuicTransport</a>
+<a class="toc-sub" href="#quic-m-QuicTransport-deliver">QuicTransport.deliver</a>
+<a class="toc-sub" href="#quic-m-QuicTransport-drain_wire">QuicTransport.drain_wire</a>
+<a class="toc-sub" href="#quic-m-QuicTransport-encode_frame">QuicTransport.encode_frame</a>
+<a class="toc-sub" href="#quic-m-QuicTransport-new">QuicTransport.new</a>
+<a class="toc-sub" href="#quic-m-QuicTransport-send_reliable">QuicTransport.send_reliable</a>
+<a class="toc-sub" href="#quic-m-QuicTransport-transfer_to">QuicTransport.transfer_to</a>
+<a class="toc-pkg" href="#pkg-rtc">moonroll/drivers/rtc</a>
+<a href="#rtc-v-exchange">exchange</a>
+<a href="#rtc-t-RtcTransport">RtcTransport</a>
+<a class="toc-sub" href="#rtc-m-RtcTransport-drain_wire">RtcTransport.drain_wire</a>
+<a class="toc-sub" href="#rtc-m-RtcTransport-new">RtcTransport.new</a>
+<a class="toc-sub" href="#rtc-m-RtcTransport-receive_sctp">RtcTransport.receive_sctp</a>
+<a class="toc-sub" href="#rtc-m-RtcTransport-send_reliable">RtcTransport.send_reliable</a>
 <a class="toc-pkg" href="#pkg-laws">moonroll/laws</a>
 <a href="#laws-v-law_confirmed_le_current">law_confirmed_le_current</a>
 <a href="#laws-v-law_input_delay_nonneg">law_input_delay_nonneg</a>
@@ -213,6 +230,65 @@
 <div class="api-impl"><div class="api-impl-sig"><span class="kw">pub impl</span> @moonsync.Closable for ShmTransport</div><p class="api-desc">Close the underlying shared-memory ring; further sends are dropped.</p></div>
 <div class="api-impl"><div class="api-impl-sig"><span class="kw">pub impl</span> @spec.Transport for ShmTransport</div><p class="api-desc">Close the underlying shared-memory ring; further sends are dropped.</p></div>
 <div class="api-item" id="net-m-ShmTransport-new"><div class="api-sig"><span class="kw">pub fn</span> ShmTransport::<span class="fn">new</span>(capacity? : Int32, slot_bytes? : Int32) <span class="kw">-&gt;</span> Self raise @moonsync.SyncError</div><p class="api-desc">Create a <code>ShmTransport</code> with <code>capacity</code> queued frames of up to <code>slot_bytes</code> each.</p><a class="api-back" href="#main">&uarr; top</a></div>
+</div>
+</section>
+<section class="api-pkg" id="pkg-quic">
+<h2>moonroll/quic</h2>
+<p class="api-intro">Native QUIC unreliable datagram and reliable stream rollback transport framing.</p>
+<div class="api-group-title">Values</div>
+<div class="api-item" id="quic-v-decode_frame"><div class="api-sig"><span class="kw">pub fn</span> <span class="fn">decode_frame</span>(BytesView) <span class="kw">-&gt;</span> Result[(QuicMode, Bytes), String]</div><p class="api-desc">Decode a QUIC <code>DATAGRAM</code> or <code>STREAM</code> wire frame back into <code>(mode, payload)</code>.</p><a class="api-back" href="#main">&uarr; top</a></div>
+<div class="api-group-title">Types and traits</div>
+<div class="api-item" id="quic-t-QuicMode"><div class="api-sig"><span class="kw">pub(all) enum</span> <span class="fn">QuicMode</span></div>
+<p class="api-desc">Framing mode selected for a QUIC rollback wire packet: RFC 9221 unreliable <code>DATAGRAM</code> for per-frame input ticks, or reliable <code>STREAM</code> for full snapshots and resync payloads.</p>
+<div class="api-members">
+<div class="api-sig api-sig--member">Datagram</div>
+<div class="api-sig api-sig--member">Stream(UInt64)</div>
+</div>
+</div>
+<div class="api-item" id="quic-t-QuicTransport"><div class="api-sig"><span class="kw">pub struct</span> <span class="fn">QuicTransport</span></div>
+<p class="api-desc"><code>@spec.Transport</code> adapter backed by <code>moonquic/frame</code> wire encoding. Small input payloads (up to <code>max_datagram</code> bytes) are framed as QUIC unreliable <code>DATAGRAM</code> frames; larger payloads and explicit <code>send_reliable</code> calls fall back to sequential QUIC <code>STREAM</code> frames on <code>stream_id</code>.</p>
+<div class="api-members">
+<div class="api-sig api-sig--member">inbox : Array[(Int32, Bytes)]</div>
+<div class="api-sig api-sig--member">max_datagram : Int32</div>
+<div class="api-sig api-sig--member">mut sent_datagrams : Int32</div>
+<div class="api-sig api-sig--member">mut sent_streams : Int32</div>
+<div class="api-sig api-sig--member">mut stream_offset : UInt64</div>
+<div class="api-sig api-sig--member">outbox : Array[(Int32, Bytes)]</div>
+<div class="api-sig api-sig--member">stream_id : UInt64</div>
+</div>
+<div class="api-impl"><div class="api-impl-sig"><span class="kw">pub impl</span> @spec.Transport for QuicTransport</div><p class="api-desc">Drain all delivered <code>(peer, payload)</code> pairs and clear the inbox.</p></div>
+<div class="api-item" id="quic-m-QuicTransport-deliver"><div class="api-sig"><span class="kw">pub fn</span> QuicTransport::<span class="fn">deliver</span>(Self, Int32, BytesView) <span class="kw">-&gt;</span> Result[QuicMode, String]</div><p class="api-desc">Decode a received QUIC wire frame from <code>peer</code> and enqueue its payload into the transport inbox for <code>@spec.Transport::recv</code>.</p><a class="api-back" href="#main">&uarr; top</a></div>
+<div class="api-item" id="quic-m-QuicTransport-drain_wire"><div class="api-sig"><span class="kw">pub fn</span> QuicTransport::<span class="fn">drain_wire</span>(Self) <span class="kw">-&gt;</span> Array[(Int32, Bytes)]</div><p class="api-desc">Drain all encoded QUIC wire frames waiting to be transmitted to peers.</p><a class="api-back" href="#main">&uarr; top</a></div>
+<div class="api-item" id="quic-m-QuicTransport-encode_frame"><div class="api-sig"><span class="kw">pub fn</span> QuicTransport::<span class="fn">encode_frame</span>(Self, Bytes, reliable? : Bool) <span class="kw">-&gt;</span> Bytes</div><p class="api-desc">Encode a rollback payload into a QUIC wire frame: <code>DATAGRAM</code> when <code>!reliable</code> and <code>payload.length() &lt;= max_datagram</code>, otherwise <code>STREAM</code>.</p><a class="api-back" href="#main">&uarr; top</a></div>
+<div class="api-item" id="quic-m-QuicTransport-new"><div class="api-sig"><span class="kw">pub fn</span> QuicTransport::<span class="fn">new</span>(max_datagram? : Int32, stream_id? : UInt64) <span class="kw">-&gt;</span> Self</div><p class="api-desc">Create a QUIC rollback transport with the given datagram MTU threshold (default 1200 bytes, matching QUIC initial MTU) and snapshot stream id.</p><a class="api-back" href="#main">&uarr; top</a></div>
+<div class="api-item" id="quic-m-QuicTransport-send_reliable"><div class="api-sig"><span class="kw">pub fn</span> QuicTransport::<span class="fn">send_reliable</span>(Self, Int32, Bytes) <span class="kw">-&gt;</span> Unit</div><p class="api-desc">Queue a payload over the reliable QUIC <code>STREAM</code> lane (for state snapshots and resynchronization frames).</p><a class="api-back" href="#main">&uarr; top</a></div>
+<div class="api-item" id="quic-m-QuicTransport-transfer_to"><div class="api-sig"><span class="kw">pub fn</span> QuicTransport::<span class="fn">transfer_to</span>(Self, Self, Int32) <span class="kw">-&gt;</span> Result[Int32, String]</div><p class="api-desc">Transfer all queued outbound frames from <code>self</code> into <code>remote</code>, decoding every QUIC frame along the way. Returns the number of delivered frames.</p><a class="api-back" href="#main">&uarr; top</a></div>
+</div>
+</section>
+<section class="api-pkg" id="pkg-rtc">
+<h2>moonroll/drivers/rtc</h2>
+<p class="api-intro">Opt-in WebRTC DataChannel browser P2P rollback transport driver.</p>
+<div class="api-group-title">Values</div>
+<div class="api-item" id="rtc-v-exchange"><div class="api-sig"><span class="kw">pub fn</span> <span class="fn">exchange</span>(RtcTransport, RtcTransport, max_rounds? : Int32) <span class="kw">-&gt;</span> Result[Int32, String]</div><p class="api-desc">Pump all queued SCTP/DataChannel packets between <code>left</code> and <code>right</code> until both wire queues are empty (bounded by <code>max_rounds</code>). Returns the total number of wire packets delivered.</p><a class="api-back" href="#main">&uarr; top</a></div>
+<div class="api-group-title">Types and traits</div>
+<div class="api-item" id="rtc-t-RtcTransport"><div class="api-sig"><span class="kw">pub struct</span> <span class="fn">RtcTransport</span></div>
+<p class="api-desc">Opt-in WebRTC DataChannel <code>@spec.Transport</code> driver for browser P2P rollback. Opens two <code>moonrtc/dc</code> channels over a single SCTP association: an unordered partial-reliability channel (<code>rollback-input</code>) for per-frame inputs and a reliable ordered channel (<code>rollback-sync</code>) for state snapshots.</p>
+<div class="api-members">
+<div class="api-sig api-sig--member">assoc : @sctp.Association</div>
+<div class="api-sig api-sig--member">dc : @dc.Manager</div>
+<div class="api-sig api-sig--member">inbox : Array[(Int32, Bytes)]</div>
+<div class="api-sig api-sig--member">mut sent_reliable : Int32</div>
+<div class="api-sig api-sig--member">mut sent_unreliable : Int32</div>
+<div class="api-sig api-sig--member">outbox : Array[(Int32, Bytes)]</div>
+<div class="api-sig api-sig--member">peer_id : Int32</div>
+<div class="api-sig api-sig--member">reliable_channel : Int32</div>
+<div class="api-sig api-sig--member">unreliable_channel : Int32</div>
+</div>
+<div class="api-impl"><div class="api-impl-sig"><span class="kw">pub impl</span> @spec.Transport for RtcTransport</div><p class="api-desc">Drain all decoded <code>(peer, payload)</code> binary messages received over WebRTC DataChannels and clear the inbox.</p></div>
+<div class="api-item" id="rtc-m-RtcTransport-drain_wire"><div class="api-sig"><span class="kw">pub fn</span> RtcTransport::<span class="fn">drain_wire</span>(Self) <span class="kw">-&gt;</span> Array[(Int32, Bytes)]</div><p class="api-desc">Drain all pending SCTP wire packets waiting to be sent over ICE/DTLS.</p><a class="api-back" href="#main">&uarr; top</a></div>
+<div class="api-item" id="rtc-m-RtcTransport-new"><div class="api-sig"><span class="kw">pub fn</span> RtcTransport::<span class="fn">new</span>(peer_id~ : Int32, is_offerer? : Bool, local_port? : Int32, remote_port? : Int32) <span class="kw">-&gt;</span> Self</div><p class="api-desc">Create a WebRTC DataChannel rollback transport for <code>peer_id</code>. When <code>is_offerer</code> is <code>true</code>, initiates the SCTP handshake and opens both <code>rollback-input</code> (partial-reliable unordered) and <code>rollback-sync</code> (reliable) DataChannels, queuing their wire packets in <code>outbox</code>.</p><a class="api-back" href="#main">&uarr; top</a></div>
+<div class="api-item" id="rtc-m-RtcTransport-receive_sctp"><div class="api-sig"><span class="kw">pub fn</span> RtcTransport::<span class="fn">receive_sctp</span>(Self, BytesView) <span class="kw">-&gt;</span> Result[Array[Bytes], String]</div><p class="api-desc">Feed an incoming SCTP wire packet from the remote peer, enqueue any decoded binary DataChannel payloads into <code>inbox</code>, and return protocol reply packets (INIT-ACK, COOKIE-ECHO, SACK, or DCEP ACK).</p><a class="api-back" href="#main">&uarr; top</a></div>
+<div class="api-item" id="rtc-m-RtcTransport-send_reliable"><div class="api-sig"><span class="kw">pub fn</span> RtcTransport::<span class="fn">send_reliable</span>(Self, Int32, Bytes) <span class="kw">-&gt;</span> Unit</div><p class="api-desc">Send a snapshot or resync payload over the reliable ordered DataChannel.</p><a class="api-back" href="#main">&uarr; top</a></div>
 </div>
 </section>
 <section class="api-pkg" id="pkg-laws">

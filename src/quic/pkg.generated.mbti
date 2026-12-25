@@ -1,0 +1,40 @@
+// Generated file, DON'T EDIT IT
+package "moonbitstack/moonroll/quic"
+
+import {
+  "moonbitlang/core/debug",
+  "moonbitstack/moonroll/spec",
+}
+
+// Values
+pub fn decode_frame(BytesView) -> Result[(QuicMode, Bytes), String]
+
+// Errors
+
+// Types and methods
+#derive(Eq, @debug.Debug)
+pub(all) enum QuicMode {
+  Datagram
+  Stream(UInt64)
+}
+
+pub struct QuicTransport {
+  max_datagram : Int32
+  stream_id : UInt64
+  mut stream_offset : UInt64
+  mut sent_datagrams : Int32
+  mut sent_streams : Int32
+  outbox : Array[(Int32, Bytes)]
+  inbox : Array[(Int32, Bytes)]
+}
+pub fn QuicTransport::deliver(Self, Int32, BytesView) -> Result[QuicMode, String]
+pub fn QuicTransport::drain_wire(Self) -> Array[(Int32, Bytes)]
+pub fn QuicTransport::encode_frame(Self, Bytes, reliable? : Bool) -> Bytes
+pub fn QuicTransport::new(max_datagram? : Int32, stream_id? : UInt64) -> Self
+pub fn QuicTransport::send_reliable(Self, Int32, Bytes) -> Unit
+pub fn QuicTransport::transfer_to(Self, Self, Int32) -> Result[Int32, String]
+pub impl @spec.Transport for QuicTransport
+
+// Type aliases
+
+// Traits
