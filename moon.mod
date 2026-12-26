@@ -1,6 +1,6 @@
 name = "moonbitstack/moonroll"
 
-version = "0.2.2"
+version = "0.2.3"
 
 readme = "README.md"
 
@@ -30,11 +30,11 @@ description = "Deterministic GGPO rollback netcode, SyncTest, snapshot delta rep
 source = "src"
 
 import {
-  "moonbitstack/mooncrypt@0.7.1",
-  "moonbitstack/moonnet@0.5.1",
-  "moonbitstack/moonquic@0.5.1",
-  "moonbitstack/moonrtc@0.2.2",
-  "moonbitstack/moonstl@0.7.1",
-  "moonbitstack/moonsync@0.3.1",
-  "moonbitstack/moonvar@0.4.0",
+  "moonbitstack/mooncrypt@0.8.0",
+  "moonbitstack/moonnet@0.6.1",
+  "moonbitstack/moonquic@0.6.1",
+  "moonbitstack/moonrtc@0.3.1",
+  "moonbitstack/moonstl@0.7.2",
+  "moonbitstack/moonsync@0.3.2",
+  "moonbitstack/moonvar@0.5.0",
 }
