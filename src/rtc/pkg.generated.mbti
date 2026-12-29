@@ -1,5 +1,5 @@
 // Generated file, DON'T EDIT IT
-package "moonbitstack/moonroll/drivers/rtc"
+package "moonbitstack/moonroll/rtc"
 
 import {
   "moonbitstack/moonroll/spec",

@@ -3,4 +3,5 @@ import {
   "moonbitstack/moonroll/spec",
   "moonbitstack/moonsync",
   "moonbitstack/moonsync/shm",
+  "moonbitstack/moonvar/leb128",
 }

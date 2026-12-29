@@ -2,13 +2,27 @@
 package "moonbitstack/moonroll/laws"
 
 // Values
+pub fn law_ack_bit_index_bounds(Int32, Int32) -> Bool
+
+pub fn law_ack_shift_sets_prev(Int32, Int32) -> Bool
+
 pub fn law_confirmed_le_current(Int32, Int32) -> Bool
 
-pub fn law_input_delay_nonneg(Int32) -> Bool
+pub fn law_lag_comp_clamped(Int64, Int64, Int64) -> Bool
+
+pub fn law_mtu_budget_safe(Int32, Int32, Int32) -> Bool
+
+pub fn law_quantize_clamp_bounds(Int32, Int32) -> Bool
+
+pub fn law_ring_no_alias(Int32, Int32, Int32) -> Bool
+
+pub fn law_ring_overwrite_safe(Int32, Int32, Int32) -> Bool
 
 pub fn law_ring_slot_nonneg(Int32, Int32) -> Bool
 
 pub fn law_rollback_window_bound(Int32, Int32, Int32) -> Bool
+
+pub fn law_seq_half_range_antisym(Int32, Int32) -> Bool
 
 pub fn law_snapshot_len_conserved(Int32, Int32) -> Bool
 

@@ -7,25 +7,104 @@ import {
 }
 
 // Values
+pub fn first_diff_offset(BytesView, BytesView) -> Int32
+
 pub fn state_checksum(BytesView) -> UInt64
 
 // Errors
 
 // Types and methods
+#derive(Eq, @debug.Debug)
+pub(all) struct AckWindow {
+  mut initialized : Bool
+  mut ack : Int32
+  mut bits : UInt64
+}
+pub fn AckWindow::ack_bits(Self) -> UInt64
+pub fn AckWindow::ack_seq(Self) -> Int32
+pub fn AckWindow::is_acked(Self, Int32) -> Bool
+pub fn AckWindow::new() -> Self
+pub fn AckWindow::record(Self, Int32) -> Bool
+
+#derive(@debug.Debug)
+pub(all) struct DelayTuner {
+  min_delay : Int32
+  max_delay : Int32
+  frame_ms : Double
+  mut initialized : Bool
+  mut srtt_ms : Double
+  mut jitter_ms : Double
+}
+pub fn DelayTuner::jitter(Self) -> Double
+pub fn DelayTuner::new(min_delay? : Int32, max_delay? : Int32, frame_ms? : Double) -> Self
+pub fn DelayTuner::recommended_delay(Self) -> Int32
+pub fn DelayTuner::record_rtt(Self, Double) -> Unit
+pub fn DelayTuner::smoothed_rtt(Self) -> Double
+
+#derive(@debug.Debug)
+pub(all) struct InputQueue {
+  num_players : Int32
+  cap : Int32
+  frame_tags : Array[Int32]
+  values : Array[Bytes?]
+  confirmed : Array[Bool]
+  last_confirmed : Array[Bytes]
+  mut confirmed_frame : Int32
+}
+pub fn InputQueue::advance_confirmed(Self, Int32) -> Int32
+pub fn InputQueue::all_confirmed(Self, Int32) -> Bool
+pub fn InputQueue::clear(Self) -> Unit
+pub fn InputQueue::frame_inputs(Self, Int32) -> Array[Bytes]
+pub fn InputQueue::get_exact(Self, Int32, Int32) -> Bytes?
+pub fn InputQueue::get_or_predict(Self, Int32, Int32) -> Bytes
+pub fn InputQueue::is_confirmed(Self, Int32, Int32) -> Bool
+pub fn InputQueue::last_confirmed_frame(Self) -> Int32
+pub fn InputQueue::new(num_players? : Int32, cap? : Int32, input_size? : Int32) -> Self
+pub fn InputQueue::set(Self, Int32, Int32, Bytes, confirmed? : Bool) -> Unit
+
 #derive(@debug.Debug)
 pub(all) struct RollbackSession {
   num_players : Int32
   max_rollback : Int32
   input_delay : Int32
+  checksum_interval : Int32
   mut current_frame : Int32
+  mut confirmed_frame : Int32
   mut rollback_count : Int32
-  snapshots : Map[Int32, @spec.Snapshot]
-  inputs : Map[Int32, Array[Bytes?]]
+  snapshots : SnapshotRing
+  inputs : InputQueue
   last_confirmed : Array[Bytes]
+  peer_last_frame : Array[Int32]
+  peer_last_seen_ms : Array[Int64]
+  peer_disconnected : Array[Bool]
+  events : Array[@spec.SessionEvent]
+  spectator_queue : Array[(Int32, Bytes)]
+  timesync : TimeSync
 }
 pub fn RollbackSession::advance_frame(Self, &@spec.SimState, Int32, Bytes) -> UInt64
-pub fn RollbackSession::new(num_players? : Int32, max_rollback? : Int32, input_delay? : Int32, input_size? : Int32) -> Self
+pub fn RollbackSession::check_disconnects(Self, Int64, timeout_ms? : Int64) -> Array[Int32]
+pub fn RollbackSession::confirmed_snapshot(Self, Int32) -> @spec.Snapshot?
+pub fn RollbackSession::drain_events(Self) -> Array[@spec.SessionEvent]
+pub fn RollbackSession::drain_spectator_frames(Self) -> Array[(Int32, Bytes)]
+pub fn RollbackSession::from_config(@spec.RollConfig) -> Self raise @spec.RollError
+pub fn RollbackSession::is_frozen(Self) -> Bool
+pub fn RollbackSession::new(num_players? : Int32, max_rollback? : Int32, input_delay? : Int32, input_size? : Int32, checksum_interval? : Int32) -> Self
+pub fn RollbackSession::on_remote_checksum(Self, Int32, UInt64) -> Bool
 pub fn RollbackSession::on_remote_input(Self, &@spec.SimState, Int32, Int32, Bytes) -> Bool
+pub fn RollbackSession::record_remote_progress(Self, Int32, Int32, Int64, rtt_frames? : Double) -> Unit
+
+#derive(@debug.Debug)
+pub(all) struct SnapshotRing {
+  cap : Int32
+  slots : Array[@spec.Snapshot?]
+}
+pub fn SnapshotRing::capacity(Self) -> Int32
+pub fn SnapshotRing::clear(Self) -> Unit
+pub fn SnapshotRing::get(Self, Int32) -> @spec.Snapshot?
+pub fn SnapshotRing::has(Self, Int32) -> Bool
+pub fn SnapshotRing::new(cap? : Int32) -> Self
+pub fn SnapshotRing::put(Self, @spec.Snapshot, confirmed_frame? : Int32) -> Bool
+pub fn SnapshotRing::slot_of(Self, Int32) -> Int32
 
 #derive(Eq, @debug.Debug)
 pub(all) struct SyncTestRunner {
@@ -33,6 +112,20 @@ pub(all) struct SyncTestRunner {
 }
 pub fn SyncTestRunner::new(check_distance? : Int32) -> Self
 pub fn SyncTestRunner::run_check(Self, &@spec.SimState, Array[Array[Bytes]]) -> Bool
+
+#derive(@debug.Debug)
+pub(all) struct TimeSync {
+  window : Int32
+  threshold : Double
+  samples : Array[Double]
+  mut cursor : Int32
+  mut count : Int32
+}
+pub fn TimeSync::advantage(Self) -> Double
+pub fn TimeSync::new(window? : Int32, threshold? : Double) -> Self
+pub fn TimeSync::recommend_wait(Self) -> Int32
+pub fn TimeSync::record(Self, Int32, Int32, rtt_frames? : Double) -> Unit
+pub fn TimeSync::reset(Self) -> Unit
 
 // Type aliases
 

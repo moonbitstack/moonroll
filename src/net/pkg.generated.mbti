@@ -9,13 +9,58 @@ import {
 }
 
 // Values
+pub fn decode_bundle(BytesView, max_bytes? : Int32, max_frames? : Int32, max_input_bytes? : Int32) -> InputBundle raise @spec.RollError
+
+pub fn decode_checksum(BytesView) -> ChecksumPacket raise @spec.RollError
+
 pub fn decode_input_packet(BytesView) -> Result[@spec.InputPacket, String]
+
+pub fn encode_bundle(InputBundle) -> Bytes
+
+pub fn encode_checksum(ChecksumPacket) -> Bytes
 
 pub fn encode_input_packet(@spec.InputPacket) -> Bytes
 
 // Errors
 
 // Types and methods
+#derive(Eq, @debug.Debug)
+pub(all) struct ChaosConfig {
+  drop_percent : Int32
+  dup_percent : Int32
+  reorder_percent : Int32
+  seed : UInt64
+}
+pub fn ChaosConfig::default() -> Self
+
+pub struct ChaosTransport {
+  inner : &@spec.Transport
+  cfg : ChaosConfig
+  mut rng : UInt64
+  delayed : Array[(Int32, Bytes)]
+  mut dropped : Int32
+  mut duplicated : Int32
+  mut reordered : Int32
+}
+pub fn ChaosTransport::flush_delayed(Self) -> Unit
+pub fn ChaosTransport::wrap(&@spec.Transport, ChaosConfig) -> Self
+pub impl @spec.Transport for ChaosTransport
+
+#derive(Eq, @debug.Debug)
+pub(all) struct ChecksumPacket {
+  frame : Int32
+  checksum : UInt64
+}
+
+#derive(Eq, @debug.Debug)
+pub(all) struct InputBundle {
+  player : Int32
+  start_frame : Int32
+  ack_frame : Int32
+  ack_bits : UInt64
+  inputs : Array[Bytes]
+}
+
 #derive(Eq, @debug.Debug)
 pub(all) struct LoopbackTransport {
   inbox : Array[(Int32, Bytes)]
@@ -29,6 +74,21 @@ pub struct ShmTransport {
 pub fn ShmTransport::new(capacity? : Int32, slot_bytes? : Int32) -> Self raise @moonsync.SyncError
 pub impl @spec.Transport for ShmTransport
 pub impl @moonsync.Closable for ShmTransport
+
+pub struct UdpTransport {
+  peer_addrs : Map[Int32, String]
+  outbox : Array[(String, Bytes)]
+  inbox : Array[(Int32, Bytes)]
+  mut closed : Bool
+}
+pub fn UdpTransport::deliver(Self, Int32, Bytes) -> Unit
+pub fn UdpTransport::drain_outbox(Self) -> Array[(String, Bytes)]
+pub fn UdpTransport::is_closed(Self) -> Bool
+pub fn UdpTransport::new() -> Self
+pub fn UdpTransport::register_peer(Self, Int32, String) -> Unit
+pub fn UdpTransport::unregister_peer(Self, Int32) -> Unit
+pub impl @spec.Transport for UdpTransport
+pub impl @moonsync.Closable for UdpTransport
 
 // Type aliases
 

@@ -37,7 +37,7 @@ PKGS = [
     ("moonroll/repl", "src/repl"),
     ("moonroll/net", "src/net"),
     ("moonroll/quic", "src/quic"),
-    ("moonroll/drivers/rtc", "src/drivers/rtc"),
+    ("moonroll/rtc", "src/rtc"),
     ("moonroll/laws", "src/laws"),
 ]
 
@@ -250,12 +250,22 @@ def check_readme():
         ok(bad.lower() not in text.lower(), f"README.md: leftover {bad!r}")
 
 
+def check_isolation():
+    for pkg in (ROOT / "src").rglob("moon.pkg"):
+        rel = pkg.relative_to(ROOT).as_posix()
+        if rel.startswith("src/rtc/"):
+            continue
+        text = pkg.read_text(encoding="utf-8")
+        ok("moonrtc" not in text, f"{rel}: moonrtc must stay isolated to src/rtc/")
+
+
 def main():
     check_assets()
     check_pages()
     check_css()
     check_js()
     check_api()
+    check_isolation()
     check_readme()
     if failures:
         print(f"check_site: {len(failures)} failure(s) out of {checks[0]} checks")

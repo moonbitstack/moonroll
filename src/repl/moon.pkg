@@ -1,1 +1,7 @@
-
+import {
+  "moonbitlang/core/buffer",
+  "moonbitlang/core/math",
+  "moonbitstack/moonroll/spec",
+  "moonbitstack/moonvar/bit" @vbit,
+  "moonbitstack/moonvar/leb128",
+}

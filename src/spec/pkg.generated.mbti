@@ -8,6 +8,15 @@ import {
 // Values
 
 // Errors
+#derive(Eq, @debug.Debug)
+pub(all) suberror RollError {
+  TooShort
+  Malformed(String)
+  Overflow(String)
+  LimitExceeded(limit~ : Int32, actual~ : Int32)
+  OutOfWindow(frame~ : Int32, confirmed~ : Int32)
+  Disconnected
+}
 
 // Types and methods
 #derive(Eq, @debug.Debug)
@@ -15,6 +24,56 @@ pub(all) struct InputPacket {
   player : Int32
   frame : Int32
   input : Bytes
+}
+
+#derive(Eq, @debug.Debug)
+pub(all) struct Limits {
+  max_packet_bytes : Int32
+  max_inputs_per_packet : Int32
+  max_input_bytes : Int32
+  max_snapshot_bytes : Int32
+  max_rollback_frames : Int32
+  max_entities : Int32
+  max_rewind_ms : Int64
+}
+pub fn Limits::default() -> Self
+
+#derive(Eq, @debug.Debug)
+pub(all) struct ReplConfig {
+  mtu_bytes : Int32
+  max_rewind_ms : Int64
+  interp_delay_ms : Double
+  min_interp_ms : Double
+  max_interp_ms : Double
+  aoi_cell_size : Double
+  aoi_radius : Double
+  reconcile_epsilon : Double
+  limits : Limits
+}
+pub fn ReplConfig::default() -> Self
+pub fn ReplConfig::validate(Self) -> Unit raise RollError
+
+#derive(Eq, @debug.Debug)
+pub(all) struct RollConfig {
+  num_players : Int32
+  max_rollback : Int32
+  input_delay : Int32
+  input_size : Int32
+  checksum_interval : Int32
+  disconnect_timeout_ms : Int64
+  disconnect_notify_start_ms : Int64
+  redundant_inputs : Int32
+  limits : Limits
+}
+pub fn RollConfig::default() -> Self
+pub fn RollConfig::validate(Self) -> Unit raise RollError
+
+#derive(Eq, @debug.Debug)
+pub(all) enum SessionEvent {
+  WaitRecommendation(Int32)
+  DesyncDetected(frame~ : Int32, ours~ : UInt64, remote~ : UInt64)
+  PeerDisconnected(Int32)
+  RollbackFrozen(confirmed~ : Int32, current~ : Int32)
 }
 
 #derive(Eq, @debug.Debug)
@@ -27,10 +86,20 @@ pub(all) struct Snapshot {
 // Type aliases
 
 // Traits
+pub(open) trait InputCodec {
+  fn encode(Self) -> Bytes
+  fn decode(BytesView) -> Self raise RollError
+}
+
 pub(open) trait SimState {
   fn save(Self) -> Bytes
   fn load(Self, Bytes) -> Unit
   fn step(Self, Array[Bytes]) -> Unit
+}
+
+pub(open) trait SnapshotCodec {
+  fn encode(Self) -> Bytes
+  fn decode(BytesView) -> Self raise RollError
 }
 
 pub(open) trait Transport {

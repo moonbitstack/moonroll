@@ -61,33 +61,160 @@
 <a href="#moonroll-v-new_session">new_session</a>
 <a href="#moonroll-v-synctest">synctest</a>
 <a class="toc-pkg" href="#pkg-spec">moonroll/spec</a>
+<a href="#spec-t-InputCodec">InputCodec</a>
 <a href="#spec-t-InputPacket">InputPacket</a>
+<a href="#spec-t-Limits">Limits</a>
+<a class="toc-sub" href="#spec-m-Limits-default">Limits.default</a>
+<a href="#spec-t-ReplConfig">ReplConfig</a>
+<a class="toc-sub" href="#spec-m-ReplConfig-default">ReplConfig.default</a>
+<a class="toc-sub" href="#spec-m-ReplConfig-validate">ReplConfig.validate</a>
+<a href="#spec-t-RollConfig">RollConfig</a>
+<a class="toc-sub" href="#spec-m-RollConfig-default">RollConfig.default</a>
+<a class="toc-sub" href="#spec-m-RollConfig-validate">RollConfig.validate</a>
+<a href="#spec-t-SessionEvent">SessionEvent</a>
 <a href="#spec-t-SimState">SimState</a>
 <a href="#spec-t-Snapshot">Snapshot</a>
+<a href="#spec-t-SnapshotCodec">SnapshotCodec</a>
 <a href="#spec-t-Transport">Transport</a>
 <a class="toc-pkg" href="#pkg-ggpo">moonroll/ggpo</a>
+<a href="#ggpo-v-first_diff_offset">first_diff_offset</a>
 <a href="#ggpo-v-state_checksum">state_checksum</a>
+<a href="#ggpo-t-AckWindow">AckWindow</a>
+<a class="toc-sub" href="#ggpo-m-AckWindow-ack_bits">AckWindow.ack_bits</a>
+<a class="toc-sub" href="#ggpo-m-AckWindow-ack_seq">AckWindow.ack_seq</a>
+<a class="toc-sub" href="#ggpo-m-AckWindow-is_acked">AckWindow.is_acked</a>
+<a class="toc-sub" href="#ggpo-m-AckWindow-new">AckWindow.new</a>
+<a class="toc-sub" href="#ggpo-m-AckWindow-record">AckWindow.record</a>
+<a href="#ggpo-t-DelayTuner">DelayTuner</a>
+<a class="toc-sub" href="#ggpo-m-DelayTuner-jitter">DelayTuner.jitter</a>
+<a class="toc-sub" href="#ggpo-m-DelayTuner-new">DelayTuner.new</a>
+<a class="toc-sub" href="#ggpo-m-DelayTuner-recommended_delay">DelayTuner.recommended_delay</a>
+<a class="toc-sub" href="#ggpo-m-DelayTuner-record_rtt">DelayTuner.record_rtt</a>
+<a class="toc-sub" href="#ggpo-m-DelayTuner-smoothed_rtt">DelayTuner.smoothed_rtt</a>
+<a href="#ggpo-t-InputQueue">InputQueue</a>
+<a class="toc-sub" href="#ggpo-m-InputQueue-advance_confirmed">InputQueue.advance_confirmed</a>
+<a class="toc-sub" href="#ggpo-m-InputQueue-all_confirmed">InputQueue.all_confirmed</a>
+<a class="toc-sub" href="#ggpo-m-InputQueue-clear">InputQueue.clear</a>
+<a class="toc-sub" href="#ggpo-m-InputQueue-frame_inputs">InputQueue.frame_inputs</a>
+<a class="toc-sub" href="#ggpo-m-InputQueue-get_exact">InputQueue.get_exact</a>
+<a class="toc-sub" href="#ggpo-m-InputQueue-get_or_predict">InputQueue.get_or_predict</a>
+<a class="toc-sub" href="#ggpo-m-InputQueue-is_confirmed">InputQueue.is_confirmed</a>
+<a class="toc-sub" href="#ggpo-m-InputQueue-last_confirmed_frame">InputQueue.last_confirmed_frame</a>
+<a class="toc-sub" href="#ggpo-m-InputQueue-new">InputQueue.new</a>
+<a class="toc-sub" href="#ggpo-m-InputQueue-set">InputQueue.set</a>
 <a href="#ggpo-t-RollbackSession">RollbackSession</a>
 <a class="toc-sub" href="#ggpo-m-RollbackSession-advance_frame">RollbackSession.advance_frame</a>
+<a class="toc-sub" href="#ggpo-m-RollbackSession-check_disconnects">RollbackSession.check_disconnects</a>
+<a class="toc-sub" href="#ggpo-m-RollbackSession-confirmed_snapshot">RollbackSession.confirmed_snapshot</a>
+<a class="toc-sub" href="#ggpo-m-RollbackSession-drain_events">RollbackSession.drain_events</a>
+<a class="toc-sub" href="#ggpo-m-RollbackSession-drain_spectator_frames">RollbackSession.drain_spectator_frames</a>
+<a class="toc-sub" href="#ggpo-m-RollbackSession-from_config">RollbackSession.from_config</a>
+<a class="toc-sub" href="#ggpo-m-RollbackSession-is_frozen">RollbackSession.is_frozen</a>
 <a class="toc-sub" href="#ggpo-m-RollbackSession-new">RollbackSession.new</a>
+<a class="toc-sub" href="#ggpo-m-RollbackSession-on_remote_checksum">RollbackSession.on_remote_checksum</a>
 <a class="toc-sub" href="#ggpo-m-RollbackSession-on_remote_input">RollbackSession.on_remote_input</a>
+<a class="toc-sub" href="#ggpo-m-RollbackSession-record_remote_progress">RollbackSession.record_remote_progress</a>
+<a href="#ggpo-t-SnapshotRing">SnapshotRing</a>
+<a class="toc-sub" href="#ggpo-m-SnapshotRing-capacity">SnapshotRing.capacity</a>
+<a class="toc-sub" href="#ggpo-m-SnapshotRing-clear">SnapshotRing.clear</a>
+<a class="toc-sub" href="#ggpo-m-SnapshotRing-get">SnapshotRing.get</a>
+<a class="toc-sub" href="#ggpo-m-SnapshotRing-has">SnapshotRing.has</a>
+<a class="toc-sub" href="#ggpo-m-SnapshotRing-new">SnapshotRing.new</a>
+<a class="toc-sub" href="#ggpo-m-SnapshotRing-put">SnapshotRing.put</a>
+<a class="toc-sub" href="#ggpo-m-SnapshotRing-slot_of">SnapshotRing.slot_of</a>
 <a href="#ggpo-t-SyncTestRunner">SyncTestRunner</a>
 <a class="toc-sub" href="#ggpo-m-SyncTestRunner-new">SyncTestRunner.new</a>
 <a class="toc-sub" href="#ggpo-m-SyncTestRunner-run_check">SyncTestRunner.run_check</a>
+<a href="#ggpo-t-TimeSync">TimeSync</a>
+<a class="toc-sub" href="#ggpo-m-TimeSync-advantage">TimeSync.advantage</a>
+<a class="toc-sub" href="#ggpo-m-TimeSync-new">TimeSync.new</a>
+<a class="toc-sub" href="#ggpo-m-TimeSync-recommend_wait">TimeSync.recommend_wait</a>
+<a class="toc-sub" href="#ggpo-m-TimeSync-record">TimeSync.record</a>
+<a class="toc-sub" href="#ggpo-m-TimeSync-reset">TimeSync.reset</a>
 <a class="toc-pkg" href="#pkg-repl">moonroll/repl</a>
 <a href="#repl-v-delta_decode">delta_decode</a>
 <a href="#repl-v-delta_encode">delta_encode</a>
+<a href="#repl-v-dequantize_ranged">dequantize_ranged</a>
+<a href="#repl-v-hermite_sample">hermite_sample</a>
+<a href="#repl-v-pack_quat">pack_quat</a>
+<a href="#repl-v-quantize_ranged">quantize_ranged</a>
+<a href="#repl-v-unpack_quat">unpack_quat</a>
+<a href="#repl-v-var_delta_decode">var_delta_decode</a>
+<a href="#repl-v-var_delta_encode">var_delta_encode</a>
+<a href="#repl-t-AoiGrid">AoiGrid</a>
+<a class="toc-sub" href="#repl-m-AoiGrid-diff_membership">AoiGrid.diff_membership</a>
+<a class="toc-sub" href="#repl-m-AoiGrid-new">AoiGrid.new</a>
+<a class="toc-sub" href="#repl-m-AoiGrid-query">AoiGrid.query</a>
+<a class="toc-sub" href="#repl-m-AoiGrid-remove">AoiGrid.remove</a>
+<a class="toc-sub" href="#repl-m-AoiGrid-upsert">AoiGrid.upsert</a>
+<a href="#repl-t-AoiPos">AoiPos</a>
+<a href="#repl-t-ClientPredictor">ClientPredictor</a>
+<a class="toc-sub" href="#repl-m-ClientPredictor-new">ClientPredictor.new</a>
+<a class="toc-sub" href="#repl-m-ClientPredictor-pending_count">ClientPredictor.pending_count</a>
+<a class="toc-sub" href="#repl-m-ClientPredictor-predict">ClientPredictor.predict</a>
+<a class="toc-sub" href="#repl-m-ClientPredictor-reconcile">ClientPredictor.reconcile</a>
+<a class="toc-sub" href="#repl-m-ClientPredictor-smooth_error">ClientPredictor.smooth_error</a>
+<a class="toc-sub" href="#repl-m-ClientPredictor-visual_error">ClientPredictor.visual_error</a>
+<a href="#repl-t-HistoryFrame">HistoryFrame</a>
+<a href="#repl-t-HitBox">HitBox</a>
 <a href="#repl-t-InterpBuffer">InterpBuffer</a>
 <a class="toc-sub" href="#repl-m-InterpBuffer-new">InterpBuffer.new</a>
 <a class="toc-sub" href="#repl-m-InterpBuffer-push">InterpBuffer.push</a>
 <a class="toc-sub" href="#repl-m-InterpBuffer-sample">InterpBuffer.sample</a>
+<a href="#repl-t-LagCompHistory">LagCompHistory</a>
+<a class="toc-sub" href="#repl-m-LagCompHistory-check_hit">LagCompHistory.check_hit</a>
+<a class="toc-sub" href="#repl-m-LagCompHistory-clamp_time">LagCompHistory.clamp_time</a>
+<a class="toc-sub" href="#repl-m-LagCompHistory-new">LagCompHistory.new</a>
+<a class="toc-sub" href="#repl-m-LagCompHistory-record">LagCompHistory.record</a>
+<a class="toc-sub" href="#repl-m-LagCompHistory-sample_box">LagCompHistory.sample_box</a>
+<a href="#repl-t-PackItem">PackItem</a>
+<a class="toc-sub" href="#repl-m-PackItem-new">PackItem.new</a>
+<a href="#repl-t-PendingCmd">PendingCmd</a>
+<a href="#repl-t-PoseSample">PoseSample</a>
+<a href="#repl-t-PriorityPacker">PriorityPacker</a>
+<a class="toc-sub" href="#repl-m-PriorityPacker-new">PriorityPacker.new</a>
+<a class="toc-sub" href="#repl-m-PriorityPacker-pack">PriorityPacker.pack</a>
+<a href="#repl-t-Quat">Quat</a>
+<a class="toc-sub" href="#repl-m-Quat-identity">Quat.identity</a>
+<a class="toc-sub" href="#repl-m-Quat-normalize">Quat.normalize</a>
+<a class="toc-sub" href="#repl-m-Quat-slerp">Quat.slerp</a>
+<a href="#repl-t-ServerReplicator">ServerReplicator</a>
+<a class="toc-sub" href="#repl-m-ServerReplicator-ack_client">ServerReplicator.ack_client</a>
+<a class="toc-sub" href="#repl-m-ServerReplicator-add_client">ServerReplicator.add_client</a>
+<a class="toc-sub" href="#repl-m-ServerReplicator-build_delta">ServerReplicator.build_delta</a>
+<a class="toc-sub" href="#repl-m-ServerReplicator-new">ServerReplicator.new</a>
+<a class="toc-sub" href="#repl-m-ServerReplicator-record_snapshot">ServerReplicator.record_snapshot</a>
+<a class="toc-sub" href="#repl-m-ServerReplicator-remove_client">ServerReplicator.remove_client</a>
+<a href="#repl-t-SnapshotInterp">SnapshotInterp</a>
+<a class="toc-sub" href="#repl-m-SnapshotInterp-new">SnapshotInterp.new</a>
+<a class="toc-sub" href="#repl-m-SnapshotInterp-playout_delay">SnapshotInterp.playout_delay</a>
+<a class="toc-sub" href="#repl-m-SnapshotInterp-push">SnapshotInterp.push</a>
+<a class="toc-sub" href="#repl-m-SnapshotInterp-sample">SnapshotInterp.sample</a>
 <a class="toc-pkg" href="#pkg-net">moonroll/net</a>
+<a href="#net-v-decode_bundle">decode_bundle</a>
+<a href="#net-v-decode_checksum">decode_checksum</a>
 <a href="#net-v-decode_input_packet">decode_input_packet</a>
+<a href="#net-v-encode_bundle">encode_bundle</a>
+<a href="#net-v-encode_checksum">encode_checksum</a>
 <a href="#net-v-encode_input_packet">encode_input_packet</a>
+<a href="#net-t-ChaosConfig">ChaosConfig</a>
+<a class="toc-sub" href="#net-m-ChaosConfig-default">ChaosConfig.default</a>
+<a href="#net-t-ChaosTransport">ChaosTransport</a>
+<a class="toc-sub" href="#net-m-ChaosTransport-flush_delayed">ChaosTransport.flush_delayed</a>
+<a class="toc-sub" href="#net-m-ChaosTransport-wrap">ChaosTransport.wrap</a>
+<a href="#net-t-ChecksumPacket">ChecksumPacket</a>
+<a href="#net-t-InputBundle">InputBundle</a>
 <a href="#net-t-LoopbackTransport">LoopbackTransport</a>
 <a class="toc-sub" href="#net-m-LoopbackTransport-new">LoopbackTransport.new</a>
 <a href="#net-t-ShmTransport">ShmTransport</a>
 <a class="toc-sub" href="#net-m-ShmTransport-new">ShmTransport.new</a>
+<a href="#net-t-UdpTransport">UdpTransport</a>
+<a class="toc-sub" href="#net-m-UdpTransport-deliver">UdpTransport.deliver</a>
+<a class="toc-sub" href="#net-m-UdpTransport-drain_outbox">UdpTransport.drain_outbox</a>
+<a class="toc-sub" href="#net-m-UdpTransport-is_closed">UdpTransport.is_closed</a>
+<a class="toc-sub" href="#net-m-UdpTransport-new">UdpTransport.new</a>
+<a class="toc-sub" href="#net-m-UdpTransport-register_peer">UdpTransport.register_peer</a>
+<a class="toc-sub" href="#net-m-UdpTransport-unregister_peer">UdpTransport.unregister_peer</a>
 <a class="toc-pkg" href="#pkg-quic">moonroll/quic</a>
 <a href="#quic-v-decode_frame">decode_frame</a>
 <a href="#quic-t-QuicMode">QuicMode</a>
@@ -98,7 +225,7 @@
 <a class="toc-sub" href="#quic-m-QuicTransport-new">QuicTransport.new</a>
 <a class="toc-sub" href="#quic-m-QuicTransport-send_reliable">QuicTransport.send_reliable</a>
 <a class="toc-sub" href="#quic-m-QuicTransport-transfer_to">QuicTransport.transfer_to</a>
-<a class="toc-pkg" href="#pkg-rtc">moonroll/drivers/rtc</a>
+<a class="toc-pkg" href="#pkg-rtc">moonroll/rtc</a>
 <a href="#rtc-v-exchange">exchange</a>
 <a href="#rtc-t-RtcTransport">RtcTransport</a>
 <a class="toc-sub" href="#rtc-m-RtcTransport-drain_wire">RtcTransport.drain_wire</a>
@@ -106,10 +233,17 @@
 <a class="toc-sub" href="#rtc-m-RtcTransport-receive_sctp">RtcTransport.receive_sctp</a>
 <a class="toc-sub" href="#rtc-m-RtcTransport-send_reliable">RtcTransport.send_reliable</a>
 <a class="toc-pkg" href="#pkg-laws">moonroll/laws</a>
+<a href="#laws-v-law_ack_bit_index_bounds">law_ack_bit_index_bounds</a>
+<a href="#laws-v-law_ack_shift_sets_prev">law_ack_shift_sets_prev</a>
 <a href="#laws-v-law_confirmed_le_current">law_confirmed_le_current</a>
-<a href="#laws-v-law_input_delay_nonneg">law_input_delay_nonneg</a>
+<a href="#laws-v-law_lag_comp_clamped">law_lag_comp_clamped</a>
+<a href="#laws-v-law_mtu_budget_safe">law_mtu_budget_safe</a>
+<a href="#laws-v-law_quantize_clamp_bounds">law_quantize_clamp_bounds</a>
+<a href="#laws-v-law_ring_no_alias">law_ring_no_alias</a>
+<a href="#laws-v-law_ring_overwrite_safe">law_ring_overwrite_safe</a>
 <a href="#laws-v-law_ring_slot_nonneg">law_ring_slot_nonneg</a>
 <a href="#laws-v-law_rollback_window_bound">law_rollback_window_bound</a>
+<a href="#laws-v-law_seq_half_range_antisym">law_seq_half_range_antisym</a>
 <a href="#laws-v-law_snapshot_len_conserved">law_snapshot_len_conserved</a>
     </aside>
     <div class="api-content">
@@ -127,12 +261,73 @@
 <h2>moonroll/spec</h2>
 <p class="api-intro">Contracts shared by the engine and every transport adapter: snapshots, input packets, SimState and Transport.</p>
 <div class="api-group-title">Types and traits</div>
+<div class="api-item" id="spec-t-InputCodec"><div class="api-sig"><span class="kw">pub(open) trait</span> <span class="fn">InputCodec</span></div>
+<p class="api-desc">Open typed codec contract for player inputs carried over the wire.</p>
+<div class="api-members">
+<div class="api-sig api-sig--member">fn decode(BytesView) -&gt; Self raise RollError</div>
+<div class="api-sig api-sig--member">fn encode(Self) -&gt; Bytes</div>
+</div>
+</div>
 <div class="api-item" id="spec-t-InputPacket"><div class="api-sig"><span class="kw">pub(all) struct</span> <span class="fn">InputPacket</span></div>
 <p class="api-desc">One player&#x27;s input for one frame as carried over a transport.</p>
 <div class="api-members">
 <div class="api-sig api-sig--member">frame : Int32</div>
 <div class="api-sig api-sig--member">input : Bytes</div>
 <div class="api-sig api-sig--member">player : Int32</div>
+</div>
+</div>
+<div class="api-item" id="spec-t-Limits"><div class="api-sig"><span class="kw">pub(all) struct</span> <span class="fn">Limits</span></div>
+<p class="api-desc">Hard decoding and buffering limits that protect rollback and replication endpoints from malformed or oversized payloads.</p>
+<div class="api-members">
+<div class="api-sig api-sig--member">max_entities : Int32</div>
+<div class="api-sig api-sig--member">max_input_bytes : Int32</div>
+<div class="api-sig api-sig--member">max_inputs_per_packet : Int32</div>
+<div class="api-sig api-sig--member">max_packet_bytes : Int32</div>
+<div class="api-sig api-sig--member">max_rewind_ms : Int64</div>
+<div class="api-sig api-sig--member">max_rollback_frames : Int32</div>
+<div class="api-sig api-sig--member">max_snapshot_bytes : Int32</div>
+</div>
+<div class="api-item" id="spec-m-Limits-default"><div class="api-sig"><span class="kw">pub fn</span> Limits::<span class="fn">default</span>() <span class="kw">-&gt;</span> Self</div><p class="api-desc">Safe default limits suitable for fast action games and P2P rollback.</p><a class="api-back" href="#main">&uarr; top</a></div>
+</div>
+<div class="api-item" id="spec-t-ReplConfig"><div class="api-sig"><span class="kw">pub(all) struct</span> <span class="fn">ReplConfig</span></div>
+<p class="api-desc">Configuration for authoritative snapshot replication, interpolation, AOI, and lag compensation.</p>
+<div class="api-members">
+<div class="api-sig api-sig--member">aoi_cell_size : Double</div>
+<div class="api-sig api-sig--member">aoi_radius : Double</div>
+<div class="api-sig api-sig--member">interp_delay_ms : Double</div>
+<div class="api-sig api-sig--member">limits : Limits</div>
+<div class="api-sig api-sig--member">max_interp_ms : Double</div>
+<div class="api-sig api-sig--member">max_rewind_ms : Int64</div>
+<div class="api-sig api-sig--member">min_interp_ms : Double</div>
+<div class="api-sig api-sig--member">mtu_bytes : Int32</div>
+<div class="api-sig api-sig--member">reconcile_epsilon : Double</div>
+</div>
+<div class="api-item" id="spec-m-ReplConfig-default"><div class="api-sig"><span class="kw">pub fn</span> ReplConfig::<span class="fn">default</span>() <span class="kw">-&gt;</span> Self</div><p class="api-desc">Default authoritative replication configuration (1200-byte MTU budget).</p><a class="api-back" href="#main">&uarr; top</a></div>
+<div class="api-item" id="spec-m-ReplConfig-validate"><div class="api-sig"><span class="kw">pub fn</span> ReplConfig::<span class="fn">validate</span>(Self) <span class="kw">-&gt;</span> Unit raise RollError</div><p class="api-desc">Validate <code>ReplConfig</code> invariants.</p><a class="api-back" href="#main">&uarr; top</a></div>
+</div>
+<div class="api-item" id="spec-t-RollConfig"><div class="api-sig"><span class="kw">pub(all) struct</span> <span class="fn">RollConfig</span></div>
+<p class="api-desc">Configuration for a deterministic GGPO rollback session.</p>
+<div class="api-members">
+<div class="api-sig api-sig--member">checksum_interval : Int32</div>
+<div class="api-sig api-sig--member">disconnect_notify_start_ms : Int64</div>
+<div class="api-sig api-sig--member">disconnect_timeout_ms : Int64</div>
+<div class="api-sig api-sig--member">input_delay : Int32</div>
+<div class="api-sig api-sig--member">input_size : Int32</div>
+<div class="api-sig api-sig--member">limits : Limits</div>
+<div class="api-sig api-sig--member">max_rollback : Int32</div>
+<div class="api-sig api-sig--member">num_players : Int32</div>
+<div class="api-sig api-sig--member">redundant_inputs : Int32</div>
+</div>
+<div class="api-item" id="spec-m-RollConfig-default"><div class="api-sig"><span class="kw">pub fn</span> RollConfig::<span class="fn">default</span>() <span class="kw">-&gt;</span> Self</div><p class="api-desc">Default 2-player rollback configuration.</p><a class="api-back" href="#main">&uarr; top</a></div>
+<div class="api-item" id="spec-m-RollConfig-validate"><div class="api-sig"><span class="kw">pub fn</span> RollConfig::<span class="fn">validate</span>(Self) <span class="kw">-&gt;</span> Unit raise RollError</div><p class="api-desc">Validate <code>RollConfig</code> invariants before creating a session.</p><a class="api-back" href="#main">&uarr; top</a></div>
+</div>
+<div class="api-item" id="spec-t-SessionEvent"><div class="api-sig"><span class="kw">pub(all) enum</span> <span class="fn">SessionEvent</span></div>
+<p class="api-desc">Events emitted by a rollback session for pacing, desync alerts, and connection health handling.</p>
+<div class="api-members">
+<div class="api-sig api-sig--member">DesyncDetected(frame~ : Int32, ours~ : UInt64, remote~ : UInt64)</div>
+<div class="api-sig api-sig--member">PeerDisconnected(Int32)</div>
+<div class="api-sig api-sig--member">RollbackFrozen(confirmed~ : Int32, current~ : Int32)</div>
+<div class="api-sig api-sig--member">WaitRecommendation(Int32)</div>
 </div>
 </div>
 <div class="api-item" id="spec-t-SimState"><div class="api-sig"><span class="kw">pub(open) trait</span> <span class="fn">SimState</span></div>
@@ -151,6 +346,13 @@
 <div class="api-sig api-sig--member">frame : Int32</div>
 </div>
 </div>
+<div class="api-item" id="spec-t-SnapshotCodec"><div class="api-sig"><span class="kw">pub(open) trait</span> <span class="fn">SnapshotCodec</span></div>
+<p class="api-desc">Open typed codec contract for state snapshots carried over the wire.</p>
+<div class="api-members">
+<div class="api-sig api-sig--member">fn decode(BytesView) -&gt; Self raise RollError</div>
+<div class="api-sig api-sig--member">fn encode(Self) -&gt; Bytes</div>
+</div>
+</div>
 <div class="api-item" id="spec-t-Transport"><div class="api-sig"><span class="kw">pub(open) trait</span> <span class="fn">Transport</span></div>
 <p class="api-desc">The carrier contract: send a payload to a peer and drain received <code>(peer, payload)</code> messages.</p>
 <div class="api-members">
@@ -163,23 +365,105 @@
 <h2>moonroll/ggpo</h2>
 <p class="api-intro">Input prediction, the bounded snapshot ring, rollback replay and SyncTest xorchecks.</p>
 <div class="api-group-title">Values</div>
+<div class="api-item" id="ggpo-v-first_diff_offset"><div class="api-sig"><span class="kw">pub fn</span> <span class="fn">first_diff_offset</span>(BytesView, BytesView) <span class="kw">-&gt;</span> Int32</div><p class="api-desc">Locate the index of the first differing byte between two snapshot images. Returns <code>-1</code> when both views are byte-for-byte identical.</p><a class="api-back" href="#main">&uarr; top</a></div>
 <div class="api-item" id="ggpo-v-state_checksum"><div class="api-sig"><span class="kw">pub fn</span> <span class="fn">state_checksum</span>(BytesView) <span class="kw">-&gt;</span> UInt64</div><p class="api-desc">Fingerprint a state image with xxhash64 (<code>seed = 0</code>), the digest used by snapshots and SyncTest.</p><a class="api-back" href="#main">&uarr; top</a></div>
 <div class="api-group-title">Types and traits</div>
-<div class="api-item" id="ggpo-t-RollbackSession"><div class="api-sig"><span class="kw">pub(all) struct</span> <span class="fn">RollbackSession</span></div>
-<p class="api-desc">A two-or-more-player rollback session: input prediction, delayed local input, bounded snapshot ring and replay from a mispredicted frame.</p>
+<div class="api-item" id="ggpo-t-AckWindow"><div class="api-sig"><span class="kw">pub(all) struct</span> <span class="fn">AckWindow</span></div>
+<p class="api-desc">64-bit sliding ACK bitset tracking the latest acknowledged sequence number and the 64 preceding sequences.</p>
 <div class="api-members">
+<div class="api-sig api-sig--member">mut ack : Int32</div>
+<div class="api-sig api-sig--member">mut bits : UInt64</div>
+<div class="api-sig api-sig--member">mut initialized : Bool</div>
+</div>
+<div class="api-item" id="ggpo-m-AckWindow-ack_bits"><div class="api-sig"><span class="kw">pub fn</span> AckWindow::<span class="fn">ack_bits</span>(Self) <span class="kw">-&gt;</span> UInt64</div><p class="api-desc">Return the 64-bit mask representing sequences <code>[ack - 64, ack - 1]</code>.</p><a class="api-back" href="#main">&uarr; top</a></div>
+<div class="api-item" id="ggpo-m-AckWindow-ack_seq"><div class="api-sig"><span class="kw">pub fn</span> AckWindow::<span class="fn">ack_seq</span>(Self) <span class="kw">-&gt;</span> Int32</div><p class="api-desc">Return the highest acknowledged sequence number (<code>-1</code> before first record).</p><a class="api-back" href="#main">&uarr; top</a></div>
+<div class="api-item" id="ggpo-m-AckWindow-is_acked"><div class="api-sig"><span class="kw">pub fn</span> AckWindow::<span class="fn">is_acked</span>(Self, Int32) <span class="kw">-&gt;</span> Bool</div><p class="api-desc">Query whether <code>seq</code> is currently marked acknowledged within the window.</p><a class="api-back" href="#main">&uarr; top</a></div>
+<div class="api-item" id="ggpo-m-AckWindow-new"><div class="api-sig"><span class="kw">pub fn</span> AckWindow::<span class="fn">new</span>() <span class="kw">-&gt;</span> Self</div><p class="api-desc">Create an empty sliding ACK window.</p><a class="api-back" href="#main">&uarr; top</a></div>
+<div class="api-item" id="ggpo-m-AckWindow-record"><div class="api-sig"><span class="kw">pub fn</span> AckWindow::<span class="fn">record</span>(Self, Int32) <span class="kw">-&gt;</span> Bool</div><p class="api-desc">Record receipt of sequence number <code>seq</code>. Returns <code>true</code> if <code>seq</code> was not previously marked acknowledged.</p><a class="api-back" href="#main">&uarr; top</a></div>
+</div>
+<div class="api-item" id="ggpo-t-DelayTuner"><div class="api-sig"><span class="kw">pub(all) struct</span> <span class="fn">DelayTuner</span></div>
+<p class="api-desc">Dynamic input-delay tuner driven by EWMA RTT and jitter estimates.</p>
+<div class="api-members">
+<div class="api-sig api-sig--member">frame_ms : Double</div>
+<div class="api-sig api-sig--member">max_delay : Int32</div>
+<div class="api-sig api-sig--member">min_delay : Int32</div>
+<div class="api-sig api-sig--member">mut initialized : Bool</div>
+<div class="api-sig api-sig--member">mut jitter_ms : Double</div>
+<div class="api-sig api-sig--member">mut srtt_ms : Double</div>
+</div>
+<div class="api-item" id="ggpo-m-DelayTuner-jitter"><div class="api-sig"><span class="kw">pub fn</span> DelayTuner::<span class="fn">jitter</span>(Self) <span class="kw">-&gt;</span> Double</div><p class="api-desc">Current smoothed jitter in milliseconds.</p><a class="api-back" href="#main">&uarr; top</a></div>
+<div class="api-item" id="ggpo-m-DelayTuner-new"><div class="api-sig"><span class="kw">pub fn</span> DelayTuner::<span class="fn">new</span>(min_delay? : Int32, max_delay? : Int32, frame_ms? : Double) <span class="kw">-&gt;</span> Self</div><p class="api-desc">Create a delay tuner clamped to <code>[min_delay, max_delay]</code>.</p><a class="api-back" href="#main">&uarr; top</a></div>
+<div class="api-item" id="ggpo-m-DelayTuner-recommended_delay"><div class="api-sig"><span class="kw">pub fn</span> DelayTuner::<span class="fn">recommended_delay</span>(Self) <span class="kw">-&gt;</span> Int32</div><p class="api-desc">Recommend an optimal input delay in frames to minimize visible rollbacks while keeping local response tight.</p><a class="api-back" href="#main">&uarr; top</a></div>
+<div class="api-item" id="ggpo-m-DelayTuner-record_rtt"><div class="api-sig"><span class="kw">pub fn</span> DelayTuner::<span class="fn">record_rtt</span>(Self, Double) <span class="kw">-&gt;</span> Unit</div><p class="api-desc">Feed a round-trip time sample in milliseconds (RFC 6298-style EWMA).</p><a class="api-back" href="#main">&uarr; top</a></div>
+<div class="api-item" id="ggpo-m-DelayTuner-smoothed_rtt"><div class="api-sig"><span class="kw">pub fn</span> DelayTuner::<span class="fn">smoothed_rtt</span>(Self) <span class="kw">-&gt;</span> Double</div><p class="api-desc">Current smoothed RTT in milliseconds.</p><a class="api-back" href="#main">&uarr; top</a></div>
+</div>
+<div class="api-item" id="ggpo-t-InputQueue"><div class="api-sig"><span class="kw">pub(all) struct</span> <span class="fn">InputQueue</span></div>
+<p class="api-desc">Fixed-capacity per-player circular input queue indexed by <code>frame % cap</code>.</p>
+<div class="api-members">
+<div class="api-sig api-sig--member">cap : Int32</div>
+<div class="api-sig api-sig--member">confirmed : Array[Bool]</div>
+<div class="api-sig api-sig--member">frame_tags : Array[Int32]</div>
+<div class="api-sig api-sig--member">last_confirmed : Array[Bytes]</div>
+<div class="api-sig api-sig--member">mut confirmed_frame : Int32</div>
+<div class="api-sig api-sig--member">num_players : Int32</div>
+<div class="api-sig api-sig--member">values : Array[Bytes?]</div>
+</div>
+<div class="api-item" id="ggpo-m-InputQueue-advance_confirmed"><div class="api-sig"><span class="kw">pub fn</span> InputQueue::<span class="fn">advance_confirmed</span>(Self, Int32) <span class="kw">-&gt;</span> Int32</div><p class="api-desc">Advance the global <code>confirmed_frame</code> watermark as far as possible up to <code>max_frame</code>. Returns the updated watermark.</p><a class="api-back" href="#main">&uarr; top</a></div>
+<div class="api-item" id="ggpo-m-InputQueue-all_confirmed"><div class="api-sig"><span class="kw">pub fn</span> InputQueue::<span class="fn">all_confirmed</span>(Self, Int32) <span class="kw">-&gt;</span> Bool</div><p class="api-desc">Check whether every player has a confirmed input for <code>frame</code>.</p><a class="api-back" href="#main">&uarr; top</a></div>
+<div class="api-item" id="ggpo-m-InputQueue-clear"><div class="api-sig"><span class="kw">pub fn</span> InputQueue::<span class="fn">clear</span>(Self) <span class="kw">-&gt;</span> Unit</div><p class="api-desc">Clear all stored inputs while preserving player count and capacity.</p><a class="api-back" href="#main">&uarr; top</a></div>
+<div class="api-item" id="ggpo-m-InputQueue-frame_inputs"><div class="api-sig"><span class="kw">pub fn</span> InputQueue::<span class="fn">frame_inputs</span>(Self, Int32) <span class="kw">-&gt;</span> Array[Bytes]</div><p class="api-desc">Collect one input slice per player for <code>frame</code>, predicting missing entries.</p><a class="api-back" href="#main">&uarr; top</a></div>
+<div class="api-item" id="ggpo-m-InputQueue-get_exact"><div class="api-sig"><span class="kw">pub fn</span> InputQueue::<span class="fn">get_exact</span>(Self, Int32, Int32) <span class="kw">-&gt;</span> Bytes?</div><p class="api-desc">Return the exact stored input for <code>(frame, player)</code>, if present.</p><a class="api-back" href="#main">&uarr; top</a></div>
+<div class="api-item" id="ggpo-m-InputQueue-get_or_predict"><div class="api-sig"><span class="kw">pub fn</span> InputQueue::<span class="fn">get_or_predict</span>(Self, Int32, Int32) <span class="kw">-&gt;</span> Bytes</div><p class="api-desc">Return the stored input for <code>(frame, player)</code>, or predict from the last confirmed input for that player.</p><a class="api-back" href="#main">&uarr; top</a></div>
+<div class="api-item" id="ggpo-m-InputQueue-is_confirmed"><div class="api-sig"><span class="kw">pub fn</span> InputQueue::<span class="fn">is_confirmed</span>(Self, Int32, Int32) <span class="kw">-&gt;</span> Bool</div><p class="api-desc">Check whether <code>(frame, player)</code> holds a confirmed input.</p><a class="api-back" href="#main">&uarr; top</a></div>
+<div class="api-item" id="ggpo-m-InputQueue-last_confirmed_frame"><div class="api-sig"><span class="kw">pub fn</span> InputQueue::<span class="fn">last_confirmed_frame</span>(Self) <span class="kw">-&gt;</span> Int32</div><p class="api-desc">Return the highest contiguous frame confirmed by all players.</p><a class="api-back" href="#main">&uarr; top</a></div>
+<div class="api-item" id="ggpo-m-InputQueue-new"><div class="api-sig"><span class="kw">pub fn</span> InputQueue::<span class="fn">new</span>(num_players? : Int32, cap? : Int32, input_size? : Int32) <span class="kw">-&gt;</span> Self</div><p class="api-desc">Create an input queue for <code>num_players</code> with fixed ring capacity <code>cap</code>.</p><a class="api-back" href="#main">&uarr; top</a></div>
+<div class="api-item" id="ggpo-m-InputQueue-set"><div class="api-sig"><span class="kw">pub fn</span> InputQueue::<span class="fn">set</span>(Self, Int32, Int32, Bytes, confirmed? : Bool) <span class="kw">-&gt;</span> Unit</div><p class="api-desc">Record an input for <code>(frame, player)</code>.</p><a class="api-back" href="#main">&uarr; top</a></div>
+</div>
+<div class="api-item" id="ggpo-t-RollbackSession"><div class="api-sig"><span class="kw">pub(all) struct</span> <span class="fn">RollbackSession</span></div>
+<p class="api-desc">A two-or-more-player deterministic rollback session backed by fixed-capacity <code>SnapshotRing</code> and <code>InputQueue</code> buffers (zero unbounded map growth), confirmed-frame checksum tracking, disconnect detection, and spectator queue.</p>
+<div class="api-members">
+<div class="api-sig api-sig--member">checksum_interval : Int32</div>
+<div class="api-sig api-sig--member">events : Array[@spec.SessionEvent]</div>
 <div class="api-sig api-sig--member">input_delay : Int32</div>
-<div class="api-sig api-sig--member">inputs : Map[Int32, Array[Bytes?]]</div>
+<div class="api-sig api-sig--member">inputs : InputQueue</div>
 <div class="api-sig api-sig--member">last_confirmed : Array[Bytes]</div>
 <div class="api-sig api-sig--member">max_rollback : Int32</div>
+<div class="api-sig api-sig--member">mut confirmed_frame : Int32</div>
 <div class="api-sig api-sig--member">mut current_frame : Int32</div>
 <div class="api-sig api-sig--member">mut rollback_count : Int32</div>
 <div class="api-sig api-sig--member">num_players : Int32</div>
-<div class="api-sig api-sig--member">snapshots : Map[Int32, @spec.Snapshot]</div>
+<div class="api-sig api-sig--member">peer_disconnected : Array[Bool]</div>
+<div class="api-sig api-sig--member">peer_last_frame : Array[Int32]</div>
+<div class="api-sig api-sig--member">peer_last_seen_ms : Array[Int64]</div>
+<div class="api-sig api-sig--member">snapshots : SnapshotRing</div>
+<div class="api-sig api-sig--member">spectator_queue : Array[(Int32, Bytes)]</div>
+<div class="api-sig api-sig--member">timesync : TimeSync</div>
 </div>
-<div class="api-item" id="ggpo-m-RollbackSession-advance_frame"><div class="api-sig"><span class="kw">pub fn</span> RollbackSession::<span class="fn">advance_frame</span>(Self, &amp;@spec.SimState, Int32, Bytes) <span class="kw">-&gt;</span> UInt64</div><p class="api-desc">Save a snapshot for the current frame, record the local input, predict missing inputs from each player&#x27;s last confirmed value, step the state, advance the frame, prune outside the rollback window and return the post-step xxhash64 digest.</p><a class="api-back" href="#main">&uarr; top</a></div>
-<div class="api-item" id="ggpo-m-RollbackSession-new"><div class="api-sig"><span class="kw">pub fn</span> RollbackSession::<span class="fn">new</span>(num_players? : Int32, max_rollback? : Int32, input_delay? : Int32, input_size? : Int32) <span class="kw">-&gt;</span> Self</div><p class="api-desc">Create a session. Defaults: two players, a 16-frame rollback window, no input delay and a one-byte input size.</p><a class="api-back" href="#main">&uarr; top</a></div>
-<div class="api-item" id="ggpo-m-RollbackSession-on_remote_input"><div class="api-sig"><span class="kw">pub fn</span> RollbackSession::<span class="fn">on_remote_input</span>(Self, &amp;@spec.SimState, Int32, Int32, Bytes) <span class="kw">-&gt;</span> Bool</div><p class="api-desc">Deliver a remote player&#x27;s input for <code>frame</code>. Returns <code>false</code> when the frame is still ahead (or the snapshot was pruned) or when the input matches the prediction; otherwise reloads that snapshot, replays up to the current frame, increments <code>rollback_count</code> and returns <code>true</code>.</p><a class="api-back" href="#main">&uarr; top</a></div>
+<div class="api-item" id="ggpo-m-RollbackSession-advance_frame"><div class="api-sig"><span class="kw">pub fn</span> RollbackSession::<span class="fn">advance_frame</span>(Self, &amp;@spec.SimState, Int32, Bytes) <span class="kw">-&gt;</span> UInt64</div><p class="api-desc">Save a snapshot for the current frame, record the local input, predict missing inputs from each player&#x27;s last confirmed value, step the state, advance the frame and return the post-step xxhash64 digest.</p><a class="api-back" href="#main">&uarr; top</a></div>
+<div class="api-item" id="ggpo-m-RollbackSession-check_disconnects"><div class="api-sig"><span class="kw">pub fn</span> RollbackSession::<span class="fn">check_disconnects</span>(Self, Int64, timeout_ms? : Int64) <span class="kw">-&gt;</span> Array[Int32]</div><p class="api-desc">Check all peers for silence exceeding <code>timeout_ms</code> relative to <code>now_ms</code>. Emits <code>PeerDisconnected</code> once per newly timed-out peer.</p><a class="api-back" href="#main">&uarr; top</a></div>
+<div class="api-item" id="ggpo-m-RollbackSession-confirmed_snapshot"><div class="api-sig"><span class="kw">pub fn</span> RollbackSession::<span class="fn">confirmed_snapshot</span>(Self, Int32) <span class="kw">-&gt;</span> @spec.Snapshot?</div><p class="api-desc">Retrieve a stored snapshot for <code>frame</code>, if still inside the ring window.</p><a class="api-back" href="#main">&uarr; top</a></div>
+<div class="api-item" id="ggpo-m-RollbackSession-drain_events"><div class="api-sig"><span class="kw">pub fn</span> RollbackSession::<span class="fn">drain_events</span>(Self) <span class="kw">-&gt;</span> Array[@spec.SessionEvent]</div><p class="api-desc">Drain all queued session events since the last drain.</p><a class="api-back" href="#main">&uarr; top</a></div>
+<div class="api-item" id="ggpo-m-RollbackSession-drain_spectator_frames"><div class="api-sig"><span class="kw">pub fn</span> RollbackSession::<span class="fn">drain_spectator_frames</span>(Self) <span class="kw">-&gt;</span> Array[(Int32, Bytes)]</div><p class="api-desc">Drain buffered confirmed-frame inputs for read-only spectators.</p><a class="api-back" href="#main">&uarr; top</a></div>
+<div class="api-item" id="ggpo-m-RollbackSession-from_config"><div class="api-sig"><span class="kw">pub fn</span> RollbackSession::<span class="fn">from_config</span>(@spec.RollConfig) <span class="kw">-&gt;</span> Self raise @spec.RollError</div><p class="api-desc">Create a session from a validated <code>@spec.RollConfig</code>.</p><a class="api-back" href="#main">&uarr; top</a></div>
+<div class="api-item" id="ggpo-m-RollbackSession-is_frozen"><div class="api-sig"><span class="kw">pub fn</span> RollbackSession::<span class="fn">is_frozen</span>(Self) <span class="kw">-&gt;</span> Bool</div><p class="api-desc">Returns <code>true</code> when advancing further would exceed <code>max_rollback</code> unconfirmed frames behind <code>current_frame</code>.</p><a class="api-back" href="#main">&uarr; top</a></div>
+<div class="api-item" id="ggpo-m-RollbackSession-new"><div class="api-sig"><span class="kw">pub fn</span> RollbackSession::<span class="fn">new</span>(num_players? : Int32, max_rollback? : Int32, input_delay? : Int32, input_size? : Int32, checksum_interval? : Int32) <span class="kw">-&gt;</span> Self</div><p class="api-desc">Create a session. Defaults: two players, a 16-frame rollback window, no input delay and a one-byte input size.</p><a class="api-back" href="#main">&uarr; top</a></div>
+<div class="api-item" id="ggpo-m-RollbackSession-on_remote_checksum"><div class="api-sig"><span class="kw">pub fn</span> RollbackSession::<span class="fn">on_remote_checksum</span>(Self, Int32, UInt64) <span class="kw">-&gt;</span> Bool</div><p class="api-desc">Verify a remote peer&#x27;s confirmed-frame checksum against our stored snapshot. Returns <code>true</code> when matching or unavailable; emits <code>DesyncDetected</code> and returns <code>false</code> on mismatch.</p><a class="api-back" href="#main">&uarr; top</a></div>
+<div class="api-item" id="ggpo-m-RollbackSession-on_remote_input"><div class="api-sig"><span class="kw">pub fn</span> RollbackSession::<span class="fn">on_remote_input</span>(Self, &amp;@spec.SimState, Int32, Int32, Bytes) <span class="kw">-&gt;</span> Bool</div><p class="api-desc">Deliver a remote player&#x27;s input for <code>frame</code>. Returns <code>false</code> when the frame is still ahead (or the snapshot was overwritten/pruned) or when the input matches the prediction; otherwise reloads that snapshot, replays up to the current frame, increments <code>rollback_count</code> and returns <code>true</code>.</p><a class="api-back" href="#main">&uarr; top</a></div>
+<div class="api-item" id="ggpo-m-RollbackSession-record_remote_progress"><div class="api-sig"><span class="kw">pub fn</span> RollbackSession::<span class="fn">record_remote_progress</span>(Self, Int32, Int32, Int64, rtt_frames? : Double) <span class="kw">-&gt;</span> Unit</div><p class="api-desc">Update peer liveness and feed the Rift frame advantage estimator.</p><a class="api-back" href="#main">&uarr; top</a></div>
+</div>
+<div class="api-item" id="ggpo-t-SnapshotRing"><div class="api-sig"><span class="kw">pub(all) struct</span> <span class="fn">SnapshotRing</span></div>
+<p class="api-desc">Fixed-capacity ring buffer of state snapshots indexed by <code>frame % cap</code>. Never allocates new map nodes during steady-state rollback loops.</p>
+<div class="api-members">
+<div class="api-sig api-sig--member">cap : Int32</div>
+<div class="api-sig api-sig--member">slots : Array[@spec.Snapshot?]</div>
+</div>
+<div class="api-item" id="ggpo-m-SnapshotRing-capacity"><div class="api-sig"><span class="kw">pub fn</span> SnapshotRing::<span class="fn">capacity</span>(Self) <span class="kw">-&gt;</span> Int32</div><p class="api-desc">Return the fixed slot capacity.</p><a class="api-back" href="#main">&uarr; top</a></div>
+<div class="api-item" id="ggpo-m-SnapshotRing-clear"><div class="api-sig"><span class="kw">pub fn</span> SnapshotRing::<span class="fn">clear</span>(Self) <span class="kw">-&gt;</span> Unit</div><p class="api-desc">Clear all stored snapshots.</p><a class="api-back" href="#main">&uarr; top</a></div>
+<div class="api-item" id="ggpo-m-SnapshotRing-get"><div class="api-sig"><span class="kw">pub fn</span> SnapshotRing::<span class="fn">get</span>(Self, Int32) <span class="kw">-&gt;</span> @spec.Snapshot?</div><p class="api-desc">Retrieve the snapshot for <code>frame</code>, or <code>None</code> if absent or overwritten.</p><a class="api-back" href="#main">&uarr; top</a></div>
+<div class="api-item" id="ggpo-m-SnapshotRing-has"><div class="api-sig"><span class="kw">pub fn</span> SnapshotRing::<span class="fn">has</span>(Self, Int32) <span class="kw">-&gt;</span> Bool</div><p class="api-desc">Return <code>true</code> when a valid snapshot for <code>frame</code> is currently stored.</p><a class="api-back" href="#main">&uarr; top</a></div>
+<div class="api-item" id="ggpo-m-SnapshotRing-new"><div class="api-sig"><span class="kw">pub fn</span> SnapshotRing::<span class="fn">new</span>(cap? : Int32) <span class="kw">-&gt;</span> Self</div><p class="api-desc">Create a snapshot ring with capacity <code>cap</code> (clamped to at least 2).</p><a class="api-back" href="#main">&uarr; top</a></div>
+<div class="api-item" id="ggpo-m-SnapshotRing-put"><div class="api-sig"><span class="kw">pub fn</span> SnapshotRing::<span class="fn">put</span>(Self, @spec.Snapshot, confirmed_frame? : Int32) <span class="kw">-&gt;</span> Bool</div><p class="api-desc">Store <code>snap</code> into its ring slot. When <code>confirmed_frame &gt;= 0</code>, refuses to overwrite a different valid snapshot that is still at or after <code>confirmed_frame</code> so rollback baselines are never silently clobbered.</p><a class="api-back" href="#main">&uarr; top</a></div>
+<div class="api-item" id="ggpo-m-SnapshotRing-slot_of"><div class="api-sig"><span class="kw">pub fn</span> SnapshotRing::<span class="fn">slot_of</span>(Self, Int32) <span class="kw">-&gt;</span> Int32</div><p class="api-desc">Map a non-negative frame number to its ring slot index in <code>[0, cap)</code>.</p><a class="api-back" href="#main">&uarr; top</a></div>
 </div>
 <div class="api-item" id="ggpo-t-SyncTestRunner"><div class="api-sig"><span class="kw">pub(all) struct</span> <span class="fn">SyncTestRunner</span></div>
 <p class="api-desc">SyncTest configuration: how many frames back each replay comparison runs.</p>
@@ -189,6 +473,21 @@
 <div class="api-item" id="ggpo-m-SyncTestRunner-new"><div class="api-sig"><span class="kw">pub fn</span> SyncTestRunner::<span class="fn">new</span>(check_distance? : Int32) <span class="kw">-&gt;</span> Self</div><p class="api-desc">Create a SyncTest runner; <code>check_distance</code> defaults to four frames.</p><a class="api-back" href="#main">&uarr; top</a></div>
 <div class="api-item" id="ggpo-m-SyncTestRunner-run_check"><div class="api-sig"><span class="kw">pub fn</span> SyncTestRunner::<span class="fn">run_check</span>(Self, &amp;@spec.SimState, Array[Array[Bytes]]) <span class="kw">-&gt;</span> Bool</div><p class="api-desc">Verifies deterministic save/load/step by re-simulating from earlier snapshots and asserting identical xxhash64 checksums. Returns <code>false</code> on the first frame whose replayed digest differs from the original run.</p><a class="api-back" href="#main">&uarr; top</a></div>
 </div>
+<div class="api-item" id="ggpo-t-TimeSync"><div class="api-sig"><span class="kw">pub(all) struct</span> <span class="fn">TimeSync</span></div>
+<p class="api-desc">Sliding-window Rift frame advantage estimator for GGPO/ggrs time syncing. Tracks <code>(local_frame - remote_frame) - rtt_frames / 2.0</code> across recent ticks and recommends skip/wait frames when the local peer runs ahead.</p>
+<div class="api-members">
+<div class="api-sig api-sig--member">mut count : Int32</div>
+<div class="api-sig api-sig--member">mut cursor : Int32</div>
+<div class="api-sig api-sig--member">samples : Array[Double]</div>
+<div class="api-sig api-sig--member">threshold : Double</div>
+<div class="api-sig api-sig--member">window : Int32</div>
+</div>
+<div class="api-item" id="ggpo-m-TimeSync-advantage"><div class="api-sig"><span class="kw">pub fn</span> TimeSync::<span class="fn">advantage</span>(Self) <span class="kw">-&gt;</span> Double</div><p class="api-desc">Compute the mean frame advantage across the current sliding window.</p><a class="api-back" href="#main">&uarr; top</a></div>
+<div class="api-item" id="ggpo-m-TimeSync-new"><div class="api-sig"><span class="kw">pub fn</span> TimeSync::<span class="fn">new</span>(window? : Int32, threshold? : Double) <span class="kw">-&gt;</span> Self</div><p class="api-desc">Create a <code>TimeSync</code> estimator with window length <code>window</code> and wait recommendation threshold <code>threshold</code> (in frames).</p><a class="api-back" href="#main">&uarr; top</a></div>
+<div class="api-item" id="ggpo-m-TimeSync-recommend_wait"><div class="api-sig"><span class="kw">pub fn</span> TimeSync::<span class="fn">recommend_wait</span>(Self) <span class="kw">-&gt;</span> Int32</div><p class="api-desc">Recommend how many frames the local peer should wait (sleep/skip stepping) to let a slower remote peer catch up. Returns <code>0</code> when within threshold.</p><a class="api-back" href="#main">&uarr; top</a></div>
+<div class="api-item" id="ggpo-m-TimeSync-record"><div class="api-sig"><span class="kw">pub fn</span> TimeSync::<span class="fn">record</span>(Self, Int32, Int32, rtt_frames? : Double) <span class="kw">-&gt;</span> Unit</div><p class="api-desc">Record one frame advantage observation. Positive values mean the local peer is ahead of the remote peer after accounting for half-RTT.</p><a class="api-back" href="#main">&uarr; top</a></div>
+<div class="api-item" id="ggpo-m-TimeSync-reset"><div class="api-sig"><span class="kw">pub fn</span> TimeSync::<span class="fn">reset</span>(Self) <span class="kw">-&gt;</span> Unit</div><p class="api-desc">Clear all collected frame advantage observations.</p><a class="api-back" href="#main">&uarr; top</a></div>
+</div>
 </section>
 <section class="api-pkg" id="pkg-repl">
 <h2>moonroll/repl</h2>
@@ -196,7 +495,67 @@
 <div class="api-group-title">Values</div>
 <div class="api-item" id="repl-v-delta_decode"><div class="api-sig"><span class="kw">pub fn</span> <span class="fn">delta_decode</span>(Bytes, Bytes) <span class="kw">-&gt;</span> Bytes</div><p class="api-desc">XOR + zero-run RLE delta decoder. Reconstructs the current image from the previous image and the delta produced by <code>delta_encode</code>.</p><a class="api-back" href="#main">&uarr; top</a></div>
 <div class="api-item" id="repl-v-delta_encode"><div class="api-sig"><span class="kw">pub fn</span> <span class="fn">delta_encode</span>(Bytes, Bytes) <span class="kw">-&gt;</span> Bytes</div><p class="api-desc">XOR + zero-run RLE delta encoder for fixed-size state snapshots. Equal zero runs collapse to two bytes (<code>0x00</code> followed by a run length up to 255).</p><a class="api-back" href="#main">&uarr; top</a></div>
+<div class="api-item" id="repl-v-dequantize_ranged"><div class="api-sig"><span class="kw">pub fn</span> <span class="fn">dequantize_ranged</span>(UInt32, Double, Double, Int32) <span class="kw">-&gt;</span> Double</div><p class="api-desc">Dequantize a value produced by <code>quantize_ranged</code> back to <code>[min_val, max_val]</code>.</p><a class="api-back" href="#main">&uarr; top</a></div>
+<div class="api-item" id="repl-v-hermite_sample"><div class="api-sig"><span class="kw">pub fn</span> <span class="fn">hermite_sample</span>(Double, Double, Double, Double, Double, Double) <span class="kw">-&gt;</span> Double</div><p class="api-desc">Cubic Hermite interpolation on <code>[0, 1]</code> between endpoints <code>(p0, v0)</code> and <code>(p1, v1)</code> separated by <code>dt</code>.</p><a class="api-back" href="#main">&uarr; top</a></div>
+<div class="api-item" id="repl-v-pack_quat"><div class="api-sig"><span class="kw">pub fn</span> <span class="fn">pack_quat</span>(Quat) <span class="kw">-&gt;</span> Bytes</div><p class="api-desc">Pack a unit quaternion into 6 bytes (48 bits) using Smallest-Three encoding built on <code>@moonvar/bit.BitWriter</code>: 2-bit dropped index + three 15-bit fields covering <code>[-1/sqrt(2), +1/sqrt(2)]</code> (plus 1 padding bit).</p><a class="api-back" href="#main">&uarr; top</a></div>
+<div class="api-item" id="repl-v-quantize_ranged"><div class="api-sig"><span class="kw">pub fn</span> <span class="fn">quantize_ranged</span>(Double, Double, Double, Int32) <span class="kw">-&gt;</span> UInt32</div><p class="api-desc">Quantize a bounded floating-point value in <code>[min_val, max_val]</code> into an unsigned integer using <code>bits</code> precision (<code>1 &lt;= bits &lt;= 31</code>).</p><a class="api-back" href="#main">&uarr; top</a></div>
+<div class="api-item" id="repl-v-unpack_quat"><div class="api-sig"><span class="kw">pub fn</span> <span class="fn">unpack_quat</span>(BytesView) <span class="kw">-&gt;</span> Quat raise @spec.RollError</div><p class="api-desc">Unpack a 48-bit Smallest-Three quaternion produced by <code>pack_quat</code>.</p><a class="api-back" href="#main">&uarr; top</a></div>
+<div class="api-item" id="repl-v-var_delta_decode"><div class="api-sig"><span class="kw">pub fn</span> <span class="fn">var_delta_decode</span>(Bytes, BytesView, max_bytes? : Int32) <span class="kw">-&gt;</span> Bytes raise @spec.RollError</div><p class="api-desc">Decode a variable-length baseline delta produced by <code>var_delta_encode</code>. Enforces <code>max_bytes</code> before allocating output buffers.</p><a class="api-back" href="#main">&uarr; top</a></div>
+<div class="api-item" id="repl-v-var_delta_encode"><div class="api-sig"><span class="kw">pub fn</span> <span class="fn">var_delta_encode</span>(Bytes, Bytes) <span class="kw">-&gt;</span> Bytes</div><p class="api-desc">Variable-length baseline delta encoder (Quake III style) that handles snapshot growth and shrinkage across entity spawns/despawns. Format: LEB128(target_len), LEB128(common_len), XOR-RLE(common_len), raw tail.</p><a class="api-back" href="#main">&uarr; top</a></div>
 <div class="api-group-title">Types and traits</div>
+<div class="api-item" id="repl-t-AoiGrid"><div class="api-sig"><span class="kw">pub(all) struct</span> <span class="fn">AoiGrid</span></div>
+<p class="api-desc">Spatial hash grid for 2D/3D Area-of-Interest (AOI) filtering.</p>
+<div class="api-members">
+<div class="api-sig api-sig--member">cell_size : Double</div>
+<div class="api-sig api-sig--member">positions : Map[Int32, AoiPos]</div>
+</div>
+<div class="api-item" id="repl-m-AoiGrid-diff_membership"><div class="api-sig"><span class="kw">pub fn</span> AoiGrid::<span class="fn">diff_membership</span>(Self, Array[Int32], Array[Int32]) <span class="kw">-&gt;</span> (Array[Int32], Array[Int32])</div><p class="api-desc">Compute <code>(entered, left)</code> entity ID diffs between two sorted AOI sets.</p><a class="api-back" href="#main">&uarr; top</a></div>
+<div class="api-item" id="repl-m-AoiGrid-new"><div class="api-sig"><span class="kw">pub fn</span> AoiGrid::<span class="fn">new</span>(cell_size? : Double) <span class="kw">-&gt;</span> Self</div><p class="api-desc">Create an <code>AoiGrid</code> with cell width <code>cell_size</code> (must be positive).</p><a class="api-back" href="#main">&uarr; top</a></div>
+<div class="api-item" id="repl-m-AoiGrid-query"><div class="api-sig"><span class="kw">pub fn</span> AoiGrid::<span class="fn">query</span>(Self, Double, Double, Double, z? : Double) <span class="kw">-&gt;</span> Array[Int32]</div><p class="api-desc">Query all entity IDs within spherical distance <code>radius</code> of <code>(x, y, z)</code>. Results are sorted in ascending ID order for deterministic packet packing.</p><a class="api-back" href="#main">&uarr; top</a></div>
+<div class="api-item" id="repl-m-AoiGrid-remove"><div class="api-sig"><span class="kw">pub fn</span> AoiGrid::<span class="fn">remove</span>(Self, Int32) <span class="kw">-&gt;</span> Unit</div><p class="api-desc">Remove an entity from the spatial grid.</p><a class="api-back" href="#main">&uarr; top</a></div>
+<div class="api-item" id="repl-m-AoiGrid-upsert"><div class="api-sig"><span class="kw">pub fn</span> AoiGrid::<span class="fn">upsert</span>(Self, Int32, Double, Double, z? : Double) <span class="kw">-&gt;</span> Unit</div><p class="api-desc">Insert or update an entity&#x27;s world position.</p><a class="api-back" href="#main">&uarr; top</a></div>
+</div>
+<div class="api-item" id="repl-t-AoiPos"><div class="api-sig"><span class="kw">pub(all) struct</span> <span class="fn">AoiPos</span></div>
+<p class="api-desc">Internal 3D position stored in <code>AoiGrid</code>.</p>
+<div class="api-members">
+<div class="api-sig api-sig--member">x : Double</div>
+<div class="api-sig api-sig--member">y : Double</div>
+<div class="api-sig api-sig--member">z : Double</div>
+</div>
+</div>
+<div class="api-item" id="repl-t-ClientPredictor"><div class="api-sig"><span class="kw">pub(all) struct</span> <span class="fn">ClientPredictor</span></div>
+<p class="api-desc">Valve Source-style client-side predictor and server reconciliation engine. Applies local inputs immediately, keeps unacknowledged commands in order, and replays in-flight inputs when authoritative state diverges.</p>
+<div class="api-members">
+<div class="api-sig api-sig--member">cap : Int32</div>
+<div class="api-sig api-sig--member">mut next_seq : Int32</div>
+<div class="api-sig api-sig--member">mut reconcile_count : Int32</div>
+<div class="api-sig api-sig--member">mut visual_err : Double</div>
+<div class="api-sig api-sig--member">pending : Array[PendingCmd]</div>
+</div>
+<div class="api-item" id="repl-m-ClientPredictor-new"><div class="api-sig"><span class="kw">pub fn</span> ClientPredictor::<span class="fn">new</span>(cap? : Int32) <span class="kw">-&gt;</span> Self</div><p class="api-desc">Create a client predictor with bounded in-flight command buffer <code>cap</code>.</p><a class="api-back" href="#main">&uarr; top</a></div>
+<div class="api-item" id="repl-m-ClientPredictor-pending_count"><div class="api-sig"><span class="kw">pub fn</span> ClientPredictor::<span class="fn">pending_count</span>(Self) <span class="kw">-&gt;</span> Int32</div><p class="api-desc">Number of unacknowledged commands currently in flight.</p><a class="api-back" href="#main">&uarr; top</a></div>
+<div class="api-item" id="repl-m-ClientPredictor-predict"><div class="api-sig"><span class="kw">pub fn</span> ClientPredictor::<span class="fn">predict</span>(Self, &amp;@spec.SimState, Bytes) <span class="kw">-&gt;</span> Int32</div><p class="api-desc">Apply <code>input</code> locally right away, record the predicted state image, and return the sequence number assigned to this command.</p><a class="api-back" href="#main">&uarr; top</a></div>
+<div class="api-item" id="repl-m-ClientPredictor-reconcile"><div class="api-sig"><span class="kw">pub fn</span> ClientPredictor::<span class="fn">reconcile</span>(Self, &amp;@spec.SimState, Int32, Bytes) <span class="kw">-&gt;</span> Bool</div><p class="api-desc">Reconcile against an authoritative server state at <code>acked_seq</code>. Drops all commands <code>&lt;= acked_seq</code>. If <code>auth_state</code> differs from the stored prediction at <code>acked_seq</code>, restores <code>auth_state</code>, replays every remaining unacked command, increments <code>reconcile_count</code>, and returns <code>true</code>.</p><a class="api-back" href="#main">&uarr; top</a></div>
+<div class="api-item" id="repl-m-ClientPredictor-smooth_error"><div class="api-sig"><span class="kw">pub fn</span> ClientPredictor::<span class="fn">smooth_error</span>(Self, Double, rate? : Double) <span class="kw">-&gt;</span> Double</div><p class="api-desc">Exponentially decay <code>visual_err</code> over <code>dt</code> seconds.</p><a class="api-back" href="#main">&uarr; top</a></div>
+<div class="api-item" id="repl-m-ClientPredictor-visual_error"><div class="api-sig"><span class="kw">pub fn</span> ClientPredictor::<span class="fn">visual_error</span>(Self) <span class="kw">-&gt;</span> Double</div><p class="api-desc">Current normalized visual correction error after a reconciliation snap.</p><a class="api-back" href="#main">&uarr; top</a></div>
+</div>
+<div class="api-item" id="repl-t-HistoryFrame"><div class="api-sig"><span class="kw">pub(all) struct</span> <span class="fn">HistoryFrame</span></div>
+<p class="api-desc">One historical tick stored by <code>LagCompHistory</code>.</p>
+<div class="api-members">
+<div class="api-sig api-sig--member">boxes : Array[HitBox]</div>
+<div class="api-sig api-sig--member">time_ms : Int64</div>
+</div>
+</div>
+<div class="api-item" id="repl-t-HitBox"><div class="api-sig"><span class="kw">pub(all) struct</span> <span class="fn">HitBox</span></div>
+<p class="api-desc">Bounding sphere snapshot for server-side lag compensation rewind checks.</p>
+<div class="api-members">
+<div class="api-sig api-sig--member">entity_id : Int32</div>
+<div class="api-sig api-sig--member">radius : Double</div>
+<div class="api-sig api-sig--member">x : Double</div>
+<div class="api-sig api-sig--member">y : Double</div>
+<div class="api-sig api-sig--member">z : Double</div>
+</div>
+</div>
 <div class="api-item" id="repl-t-InterpBuffer"><div class="api-sig"><span class="kw">pub(all) struct</span> <span class="fn">InterpBuffer</span></div>
 <p class="api-desc">A timestamped sample buffer for client-side linear interpolation between received replication snapshots.</p>
 <div class="api-members">
@@ -206,14 +565,158 @@
 <div class="api-item" id="repl-m-InterpBuffer-push"><div class="api-sig"><span class="kw">pub fn</span> InterpBuffer::<span class="fn">push</span>(Self, Double, Double) <span class="kw">-&gt;</span> Unit</div><p class="api-desc">Append a <code>(time, value)</code> sample to the buffer.</p><a class="api-back" href="#main">&uarr; top</a></div>
 <div class="api-item" id="repl-m-InterpBuffer-sample"><div class="api-sig"><span class="kw">pub fn</span> InterpBuffer::<span class="fn">sample</span>(Self, Double) <span class="kw">-&gt;</span> Double</div><p class="api-desc">Sample the buffer at <code>time</code>: clamps to the first/last sample and linearly interpolates between neighbouring samples in between.</p><a class="api-back" href="#main">&uarr; top</a></div>
 </div>
+<div class="api-item" id="repl-t-LagCompHistory"><div class="api-sig"><span class="kw">pub(all) struct</span> <span class="fn">LagCompHistory</span></div>
+<p class="api-desc">Server-side circular history buffer for lag compensation (Source-style hitbox rewind). Clamps client rewind requests to <code>max_rewind_ms</code>.</p>
+<div class="api-members">
+<div class="api-sig api-sig--member">frames : Array[HistoryFrame]</div>
+<div class="api-sig api-sig--member">max_frames : Int32</div>
+<div class="api-sig api-sig--member">max_rewind_ms : Int64</div>
+</div>
+<div class="api-item" id="repl-m-LagCompHistory-check_hit"><div class="api-sig"><span class="kw">pub fn</span> LagCompHistory::<span class="fn">check_hit</span>(Self, Int32, Int64, Int64, Double, Double, Double) <span class="kw">-&gt;</span> Bool</div><p class="api-desc">Test whether point <code>(ox, oy, oz)</code> hits <code>entity_id</code> at rewound timestamp <code>target_ms</code> (clamped to <code>max_rewind_ms</code> before <code>now_ms</code>).</p><a class="api-back" href="#main">&uarr; top</a></div>
+<div class="api-item" id="repl-m-LagCompHistory-clamp_time"><div class="api-sig"><span class="kw">pub fn</span> LagCompHistory::<span class="fn">clamp_time</span>(Self, Int64, Int64) <span class="kw">-&gt;</span> Int64</div><p class="api-desc">Clamp a requested rewind timestamp to <code>[now_ms - max_rewind_ms, now_ms]</code> so tampered client timestamps cannot rewind beyond server limits.</p><a class="api-back" href="#main">&uarr; top</a></div>
+<div class="api-item" id="repl-m-LagCompHistory-new"><div class="api-sig"><span class="kw">pub fn</span> LagCompHistory::<span class="fn">new</span>(max_frames? : Int32, max_rewind_ms? : Int64) <span class="kw">-&gt;</span> Self</div><p class="api-desc">Create a <code>LagCompHistory</code> retaining up to <code>max_frames</code> ticks and clamping rewinds to <code>max_rewind_ms</code>.</p><a class="api-back" href="#main">&uarr; top</a></div>
+<div class="api-item" id="repl-m-LagCompHistory-record"><div class="api-sig"><span class="kw">pub fn</span> LagCompHistory::<span class="fn">record</span>(Self, Int64, Array[HitBox]) <span class="kw">-&gt;</span> Unit</div><p class="api-desc">Record all entity hitboxes at authoritative server time <code>time_ms</code>.</p><a class="api-back" href="#main">&uarr; top</a></div>
+<div class="api-item" id="repl-m-LagCompHistory-sample_box"><div class="api-sig"><span class="kw">pub fn</span> LagCompHistory::<span class="fn">sample_box</span>(Self, Int32, Int64, Int64) <span class="kw">-&gt;</span> HitBox?</div><p class="api-desc">Sample an entity&#x27;s interpolated hitbox at <code>target_ms</code> (clamped relative to <code>now_ms</code>). Returns <code>None</code> if no history covers the entity.</p><a class="api-back" href="#main">&uarr; top</a></div>
+</div>
+<div class="api-item" id="repl-t-PackItem"><div class="api-sig"><span class="kw">pub(all) struct</span> <span class="fn">PackItem</span></div>
+<p class="api-desc">One candidate entity update considered by <code>PriorityPacker</code>.</p>
+<div class="api-members">
+<div class="api-sig api-sig--member">base_priority : Double</div>
+<div class="api-sig api-sig--member">dist_weight : Double</div>
+<div class="api-sig api-sig--member">id : Int32</div>
+<div class="api-sig api-sig--member">mut accumulator : Double</div>
+<div class="api-sig api-sig--member">size_bytes : Int32</div>
+</div>
+<div class="api-item" id="repl-m-PackItem-new"><div class="api-sig"><span class="kw">pub fn</span> PackItem::<span class="fn">new</span>(Int32, Int32, base_priority? : Double, dist_weight? : Double) <span class="kw">-&gt;</span> Self</div><p class="api-desc">Create a candidate replication item.</p><a class="api-back" href="#main">&uarr; top</a></div>
+</div>
+<div class="api-item" id="repl-t-PendingCmd"><div class="api-sig"><span class="kw">pub(all) struct</span> <span class="fn">PendingCmd</span></div>
+<p class="api-desc">One unacknowledged client input entry stored for server reconciliation.</p>
+<div class="api-members">
+<div class="api-sig api-sig--member">input : Bytes</div>
+<div class="api-sig api-sig--member">predicted : Bytes</div>
+<div class="api-sig api-sig--member">seq : Int32</div>
+</div>
+</div>
+<div class="api-item" id="repl-t-PoseSample"><div class="api-sig"><span class="kw">pub(all) struct</span> <span class="fn">PoseSample</span></div>
+<p class="api-desc">Full 3D pose sample with position, linear velocity, quaternion rotation, and discrete state tag (for non-interpolated events/animations).</p>
+<div class="api-members">
+<div class="api-sig api-sig--member">rot : Quat</div>
+<div class="api-sig api-sig--member">state_tag : Int32</div>
+<div class="api-sig api-sig--member">time_ms : Double</div>
+<div class="api-sig api-sig--member">vx : Double</div>
+<div class="api-sig api-sig--member">vy : Double</div>
+<div class="api-sig api-sig--member">vz : Double</div>
+<div class="api-sig api-sig--member">x : Double</div>
+<div class="api-sig api-sig--member">y : Double</div>
+<div class="api-sig api-sig--member">z : Double</div>
+</div>
+</div>
+<div class="api-item" id="repl-t-PriorityPacker"><div class="api-sig"><span class="kw">pub(all) struct</span> <span class="fn">PriorityPacker</span></div>
+<p class="api-desc">Priority-accumulator packet packer (Glenn Fiedler pattern) enforcing a strict <code>mtu_bytes</code> ceiling while preventing distant low-priority entities from starving forever.</p>
+<div class="api-members">
+<div class="api-sig api-sig--member">mtu_bytes : Int32</div>
+</div>
+<div class="api-item" id="repl-m-PriorityPacker-new"><div class="api-sig"><span class="kw">pub fn</span> PriorityPacker::<span class="fn">new</span>(mtu_bytes? : Int32) <span class="kw">-&gt;</span> Self</div><p class="api-desc">Create a <code>PriorityPacker</code> capped at <code>mtu_bytes</code> per outgoing packet.</p><a class="api-back" href="#main">&uarr; top</a></div>
+<div class="api-item" id="repl-m-PriorityPacker-pack"><div class="api-sig"><span class="kw">pub fn</span> PriorityPacker::<span class="fn">pack</span>(Self, Array[PackItem]) <span class="kw">-&gt;</span> (Array[Int32], Int32)</div><p class="api-desc">Accumulate priorities, select highest-priority items that fit within <code>mtu_bytes</code>, reset sent accumulators to <code>0.0</code>, and return <code>(selected_ids, total_bytes_used)</code> where <code>total_bytes_used &lt;= mtu_bytes</code>.</p><a class="api-back" href="#main">&uarr; top</a></div>
+</div>
+<div class="api-item" id="repl-t-Quat"><div class="api-sig"><span class="kw">pub(all) struct</span> <span class="fn">Quat</span></div>
+<p class="api-desc">Unit quaternion used by Smallest-Three compression and <code>slerp</code> interpolation.</p>
+<div class="api-members">
+<div class="api-sig api-sig--member">w : Double</div>
+<div class="api-sig api-sig--member">x : Double</div>
+<div class="api-sig api-sig--member">y : Double</div>
+<div class="api-sig api-sig--member">z : Double</div>
+</div>
+<div class="api-item" id="repl-m-Quat-identity"><div class="api-sig"><span class="kw">pub fn</span> Quat::<span class="fn">identity</span>() <span class="kw">-&gt;</span> Self</div><p class="api-desc">Identity quaternion <code>(0, 0, 0, 1)</code>.</p><a class="api-back" href="#main">&uarr; top</a></div>
+<div class="api-item" id="repl-m-Quat-normalize"><div class="api-sig"><span class="kw">pub fn</span> Quat::<span class="fn">normalize</span>(Self) <span class="kw">-&gt;</span> Self</div><p class="api-desc">Return a unit-length copy of <code>self</code> (identity when length is near zero).</p><a class="api-back" href="#main">&uarr; top</a></div>
+<div class="api-item" id="repl-m-Quat-slerp"><div class="api-sig"><span class="kw">pub fn</span> Quat::<span class="fn">slerp</span>(Self, Self, Double) <span class="kw">-&gt;</span> Self</div><p class="api-desc">Shortest-arc spherical linear interpolation between two quaternions.</p><a class="api-back" href="#main">&uarr; top</a></div>
+</div>
+<div class="api-item" id="repl-t-ServerReplicator"><div class="api-sig"><span class="kw">pub(all) struct</span> <span class="fn">ServerReplicator</span></div>
+<p class="api-desc">Per-client baseline tracker that emits tailored variable-length delta snapshots relative to each client&#x27;s latest acknowledged sequence number.</p>
+<div class="api-members">
+<div class="api-sig api-sig--member">client_acks : Map[Int32, Int32]</div>
+<div class="api-sig api-sig--member">max_history : Int32</div>
+<div class="api-sig api-sig--member">order : Array[Int32]</div>
+<div class="api-sig api-sig--member">snapshots : Map[Int32, Bytes]</div>
+</div>
+<div class="api-item" id="repl-m-ServerReplicator-ack_client"><div class="api-sig"><span class="kw">pub fn</span> ServerReplicator::<span class="fn">ack_client</span>(Self, Int32, Int32) <span class="kw">-&gt;</span> Unit</div><p class="api-desc">Advance a client&#x27;s acknowledged baseline sequence monotonically.</p><a class="api-back" href="#main">&uarr; top</a></div>
+<div class="api-item" id="repl-m-ServerReplicator-add_client"><div class="api-sig"><span class="kw">pub fn</span> ServerReplicator::<span class="fn">add_client</span>(Self, Int32) <span class="kw">-&gt;</span> Unit</div><p class="api-desc">Register a connected client with no acknowledged baseline yet (<code>-1</code>).</p><a class="api-back" href="#main">&uarr; top</a></div>
+<div class="api-item" id="repl-m-ServerReplicator-build_delta"><div class="api-sig"><span class="kw">pub fn</span> ServerReplicator::<span class="fn">build_delta</span>(Self, Int32, Int32) <span class="kw">-&gt;</span> (Int32, Bytes)?</div><p class="api-desc">Build a delta packet for <code>client_id</code> targeting <code>target_seq</code>. Returns <code>(base_seq, payload)</code> where <code>base_seq == -1</code> indicates a full snapshot (when the client has no valid retained baseline).</p><a class="api-back" href="#main">&uarr; top</a></div>
+<div class="api-item" id="repl-m-ServerReplicator-new"><div class="api-sig"><span class="kw">pub fn</span> ServerReplicator::<span class="fn">new</span>(max_history? : Int32) <span class="kw">-&gt;</span> Self</div><p class="api-desc">Create a <code>ServerReplicator</code> retaining <code>max_history</code> recent world snapshots.</p><a class="api-back" href="#main">&uarr; top</a></div>
+<div class="api-item" id="repl-m-ServerReplicator-record_snapshot"><div class="api-sig"><span class="kw">pub fn</span> ServerReplicator::<span class="fn">record_snapshot</span>(Self, Int32, Bytes) <span class="kw">-&gt;</span> Unit</div><p class="api-desc">Store authoritative world snapshot <code>data</code> under <code>seq</code>, pruning oldest entry once <code>max_history</code> is exceeded.</p><a class="api-back" href="#main">&uarr; top</a></div>
+<div class="api-item" id="repl-m-ServerReplicator-remove_client"><div class="api-sig"><span class="kw">pub fn</span> ServerReplicator::<span class="fn">remove_client</span>(Self, Int32) <span class="kw">-&gt;</span> Unit</div><p class="api-desc">Unregister a disconnected client.</p><a class="api-back" href="#main">&uarr; top</a></div>
+</div>
+<div class="api-item" id="repl-t-SnapshotInterp"><div class="api-sig"><span class="kw">pub(all) struct</span> <span class="fn">SnapshotInterp</span></div>
+<p class="api-desc">Adaptive jitter-buffered multi-channel snapshot interpolator supporting cubic Hermite position interpolation and shortest-arc <code>Quat::slerp</code>.</p>
+<div class="api-members">
+<div class="api-sig api-sig--member">cap : Int32</div>
+<div class="api-sig api-sig--member">max_delay_ms : Double</div>
+<div class="api-sig api-sig--member">min_delay_ms : Double</div>
+<div class="api-sig api-sig--member">mut avg_interval_ms : Double</div>
+<div class="api-sig api-sig--member">mut has_arrival : Bool</div>
+<div class="api-sig api-sig--member">mut jitter_ms : Double</div>
+<div class="api-sig api-sig--member">mut last_arrival_ms : Double</div>
+<div class="api-sig api-sig--member">samples : Array[PoseSample]</div>
+</div>
+<div class="api-item" id="repl-m-SnapshotInterp-new"><div class="api-sig"><span class="kw">pub fn</span> SnapshotInterp::<span class="fn">new</span>(cap? : Int32, min_delay_ms? : Double, max_delay_ms? : Double) <span class="kw">-&gt;</span> Self</div><p class="api-desc">Create a bounded <code>SnapshotInterp</code> buffer.</p><a class="api-back" href="#main">&uarr; top</a></div>
+<div class="api-item" id="repl-m-SnapshotInterp-playout_delay"><div class="api-sig"><span class="kw">pub fn</span> SnapshotInterp::<span class="fn">playout_delay</span>(Self) <span class="kw">-&gt;</span> Double</div><p class="api-desc">Current adaptive playout delay in milliseconds derived from arrival cadence and measured jitter.</p><a class="api-back" href="#main">&uarr; top</a></div>
+<div class="api-item" id="repl-m-SnapshotInterp-push"><div class="api-sig"><span class="kw">pub fn</span> SnapshotInterp::<span class="fn">push</span>(Self, PoseSample, arrival_ms? : Double) <span class="kw">-&gt;</span> Unit</div><p class="api-desc">Record a newly received pose snapshot and update arrival jitter statistics.</p><a class="api-back" href="#main">&uarr; top</a></div>
+<div class="api-item" id="repl-m-SnapshotInterp-sample"><div class="api-sig"><span class="kw">pub fn</span> SnapshotInterp::<span class="fn">sample</span>(Self, Double) <span class="kw">-&gt;</span> PoseSample?</div><p class="api-desc">Sample the interpolated pose at <code>render_time_ms</code> using binary search, cubic Hermite position interpolation, and shortest-arc <code>Quat::slerp</code>.</p><a class="api-back" href="#main">&uarr; top</a></div>
+</div>
 </section>
 <section class="api-pkg" id="pkg-net">
 <h2>moonroll/net</h2>
 <p class="api-intro">Input packet wire codec, loopback transport and zero-copy shared-memory transport.</p>
 <div class="api-group-title">Values</div>
+<div class="api-item" id="net-v-decode_bundle"><div class="api-sig"><span class="kw">pub fn</span> <span class="fn">decode_bundle</span>(BytesView, max_bytes? : Int32, max_frames? : Int32, max_input_bytes? : Int32) <span class="kw">-&gt;</span> InputBundle raise @spec.RollError</div><p class="api-desc">Decode an <code>InputBundle</code> with strict packet, frame-count, and input-size limits to guard against malformed payloads.</p><a class="api-back" href="#main">&uarr; top</a></div>
+<div class="api-item" id="net-v-decode_checksum"><div class="api-sig"><span class="kw">pub fn</span> <span class="fn">decode_checksum</span>(BytesView) <span class="kw">-&gt;</span> ChecksumPacket raise @spec.RollError</div><p class="api-desc">Decode a <code>ChecksumPacket</code> produced by <code>encode_checksum</code>.</p><a class="api-back" href="#main">&uarr; top</a></div>
 <div class="api-item" id="net-v-decode_input_packet"><div class="api-sig"><span class="kw">pub fn</span> <span class="fn">decode_input_packet</span>(BytesView) <span class="kw">-&gt;</span> Result[@spec.InputPacket, String]</div><p class="api-desc">Decode an <code>InputPacket</code> from wire bytes. Returns an error when the buffer is shorter than the five-byte header.</p><a class="api-back" href="#main">&uarr; top</a></div>
+<div class="api-item" id="net-v-encode_bundle"><div class="api-sig"><span class="kw">pub fn</span> <span class="fn">encode_bundle</span>(InputBundle) <span class="kw">-&gt;</span> Bytes</div><p class="api-desc">Encode an <code>InputBundle</code> with LEB128 headers and consecutive XOR compression across the carried input frames.</p><a class="api-back" href="#main">&uarr; top</a></div>
+<div class="api-item" id="net-v-encode_checksum"><div class="api-sig"><span class="kw">pub fn</span> <span class="fn">encode_checksum</span>(ChecksumPacket) <span class="kw">-&gt;</span> Bytes</div><p class="api-desc">Encode a <code>ChecksumPacket</code> as 13 bytes: magic <code>0xC1</code>, LE frame, LE xxhash64.</p><a class="api-back" href="#main">&uarr; top</a></div>
 <div class="api-item" id="net-v-encode_input_packet"><div class="api-sig"><span class="kw">pub fn</span> <span class="fn">encode_input_packet</span>(@spec.InputPacket) <span class="kw">-&gt;</span> Bytes</div><p class="api-desc">Encode an <code>InputPacket</code> on the wire: one byte player id, four bytes little-endian frame, then the raw input bytes.</p><a class="api-back" href="#main">&uarr; top</a></div>
 <div class="api-group-title">Types and traits</div>
+<div class="api-item" id="net-t-ChaosConfig"><div class="api-sig"><span class="kw">pub(all) struct</span> <span class="fn">ChaosConfig</span></div>
+<p class="api-desc">Deterministic weak-network fault injection settings for <code>ChaosTransport</code>.</p>
+<div class="api-members">
+<div class="api-sig api-sig--member">drop_percent : Int32</div>
+<div class="api-sig api-sig--member">dup_percent : Int32</div>
+<div class="api-sig api-sig--member">reorder_percent : Int32</div>
+<div class="api-sig api-sig--member">seed : UInt64</div>
+</div>
+<div class="api-item" id="net-m-ChaosConfig-default"><div class="api-sig"><span class="kw">pub fn</span> ChaosConfig::<span class="fn">default</span>() <span class="kw">-&gt;</span> Self</div><p class="api-desc">Default chaos configuration: zero faults (passthrough).</p><a class="api-back" href="#main">&uarr; top</a></div>
+</div>
+<div class="api-item" id="net-t-ChaosTransport"><div class="api-sig"><span class="kw">pub struct</span> <span class="fn">ChaosTransport</span></div>
+<p class="api-desc">Deterministic Kleisli decorator wrapping any <code>&amp;@spec.Transport</code> to inject reproducible packet drops, duplicates, and reordering.</p>
+<div class="api-members">
+<div class="api-sig api-sig--member">cfg : ChaosConfig</div>
+<div class="api-sig api-sig--member">delayed : Array[(Int32, Bytes)]</div>
+<div class="api-sig api-sig--member">inner : &amp;@spec.Transport</div>
+<div class="api-sig api-sig--member">mut dropped : Int32</div>
+<div class="api-sig api-sig--member">mut duplicated : Int32</div>
+<div class="api-sig api-sig--member">mut reordered : Int32</div>
+<div class="api-sig api-sig--member">mut rng : UInt64</div>
+</div>
+<div class="api-impl"><div class="api-impl-sig"><span class="kw">pub impl</span> @spec.Transport for ChaosTransport</div><p class="api-desc">Drain received packets from the underlying transport.</p></div>
+<div class="api-item" id="net-m-ChaosTransport-flush_delayed"><div class="api-sig"><span class="kw">pub fn</span> ChaosTransport::<span class="fn">flush_delayed</span>(Self) <span class="kw">-&gt;</span> Unit</div><p class="api-desc">Flush any packets held back for reordering into the underlying transport.</p><a class="api-back" href="#main">&uarr; top</a></div>
+<div class="api-item" id="net-m-ChaosTransport-wrap"><div class="api-sig"><span class="kw">pub fn</span> ChaosTransport::<span class="fn">wrap</span>(&amp;@spec.Transport, ChaosConfig) <span class="kw">-&gt;</span> Self</div><p class="api-desc">Wrap <code>inner</code> with deterministic weak-network fault injection.</p><a class="api-back" href="#main">&uarr; top</a></div>
+</div>
+<div class="api-item" id="net-t-ChecksumPacket"><div class="api-sig"><span class="kw">pub(all) struct</span> <span class="fn">ChecksumPacket</span></div>
+<p class="api-desc">Periodic confirmed-frame checksum packet used for remote desync detection.</p>
+<div class="api-members">
+<div class="api-sig api-sig--member">checksum : UInt64</div>
+<div class="api-sig api-sig--member">frame : Int32</div>
+</div>
+</div>
+<div class="api-item" id="net-t-InputBundle"><div class="api-sig"><span class="kw">pub(all) struct</span> <span class="fn">InputBundle</span></div>
+<p class="api-desc">Redundant sliding-window input bundle carrying multiple consecutive frames plus a 64-bit sliding ACK mask (<code>ack_frame</code> + <code>ack_bits</code>).</p>
+<div class="api-members">
+<div class="api-sig api-sig--member">ack_bits : UInt64</div>
+<div class="api-sig api-sig--member">ack_frame : Int32</div>
+<div class="api-sig api-sig--member">inputs : Array[Bytes]</div>
+<div class="api-sig api-sig--member">player : Int32</div>
+<div class="api-sig api-sig--member">start_frame : Int32</div>
+</div>
+</div>
 <div class="api-item" id="net-t-LoopbackTransport"><div class="api-sig"><span class="kw">pub(all) struct</span> <span class="fn">LoopbackTransport</span></div>
 <p class="api-desc">In-memory <code>Transport</code> that queues sent payloads and drains them on <code>recv</code>.</p>
 <div class="api-members">
@@ -230,6 +733,23 @@
 <div class="api-impl"><div class="api-impl-sig"><span class="kw">pub impl</span> @moonsync.Closable for ShmTransport</div><p class="api-desc">Close the underlying shared-memory ring; further sends are dropped.</p></div>
 <div class="api-impl"><div class="api-impl-sig"><span class="kw">pub impl</span> @spec.Transport for ShmTransport</div><p class="api-desc">Close the underlying shared-memory ring; further sends are dropped.</p></div>
 <div class="api-item" id="net-m-ShmTransport-new"><div class="api-sig"><span class="kw">pub fn</span> ShmTransport::<span class="fn">new</span>(capacity? : Int32, slot_bytes? : Int32) <span class="kw">-&gt;</span> Self raise @moonsync.SyncError</div><p class="api-desc">Create a <code>ShmTransport</code> with <code>capacity</code> queued frames of up to <code>slot_bytes</code> each.</p><a class="api-back" href="#main">&uarr; top</a></div>
+</div>
+<div class="api-item" id="net-t-UdpTransport"><div class="api-sig"><span class="kw">pub struct</span> <span class="fn">UdpTransport</span></div>
+<p class="api-desc">Sans-I/O peer-addressed UDP datagram transport adapter implementing <code>@spec.Transport</code> and <code>@moonsync.Closable</code>. Real OS socket pumps bind to <code>drain_outbox</code> and <code>deliver</code> without pulling async runtimes into core targets.</p>
+<div class="api-members">
+<div class="api-sig api-sig--member">inbox : Array[(Int32, Bytes)]</div>
+<div class="api-sig api-sig--member">mut closed : Bool</div>
+<div class="api-sig api-sig--member">outbox : Array[(String, Bytes)]</div>
+<div class="api-sig api-sig--member">peer_addrs : Map[Int32, String]</div>
+</div>
+<div class="api-impl"><div class="api-impl-sig"><span class="kw">pub impl</span> @moonsync.Closable for UdpTransport</div><p class="api-desc">Close the transport and discard queued outbound datagrams.</p></div>
+<div class="api-impl"><div class="api-impl-sig"><span class="kw">pub impl</span> @spec.Transport for UdpTransport</div><p class="api-desc">Close the transport and discard queued outbound datagrams.</p></div>
+<div class="api-item" id="net-m-UdpTransport-deliver"><div class="api-sig"><span class="kw">pub fn</span> UdpTransport::<span class="fn">deliver</span>(Self, Int32, Bytes) <span class="kw">-&gt;</span> Unit</div><p class="api-desc">Deliver an incoming UDP datagram from <code>peer</code> into the transport inbox.</p><a class="api-back" href="#main">&uarr; top</a></div>
+<div class="api-item" id="net-m-UdpTransport-drain_outbox"><div class="api-sig"><span class="kw">pub fn</span> UdpTransport::<span class="fn">drain_outbox</span>(Self) <span class="kw">-&gt;</span> Array[(String, Bytes)]</div><p class="api-desc">Drain all pending <code>(remote_addr, datagram)</code> pairs to be sent on a socket.</p><a class="api-back" href="#main">&uarr; top</a></div>
+<div class="api-item" id="net-m-UdpTransport-is_closed"><div class="api-sig"><span class="kw">pub fn</span> UdpTransport::<span class="fn">is_closed</span>(Self) <span class="kw">-&gt;</span> Bool</div><p class="api-desc">Check whether the transport has been closed.</p><a class="api-back" href="#main">&uarr; top</a></div>
+<div class="api-item" id="net-m-UdpTransport-new"><div class="api-sig"><span class="kw">pub fn</span> UdpTransport::<span class="fn">new</span>() <span class="kw">-&gt;</span> Self</div><p class="api-desc">Create a new Sans-I/O UDP transport adapter.</p><a class="api-back" href="#main">&uarr; top</a></div>
+<div class="api-item" id="net-m-UdpTransport-register_peer"><div class="api-sig"><span class="kw">pub fn</span> UdpTransport::<span class="fn">register_peer</span>(Self, Int32, String) <span class="kw">-&gt;</span> Unit</div><p class="api-desc">Register a peer ID to its remote UDP endpoint string (e.g. <code>&quot;127.0.0.1:7001&quot;</code>).</p><a class="api-back" href="#main">&uarr; top</a></div>
+<div class="api-item" id="net-m-UdpTransport-unregister_peer"><div class="api-sig"><span class="kw">pub fn</span> UdpTransport::<span class="fn">unregister_peer</span>(Self, Int32) <span class="kw">-&gt;</span> Unit</div><p class="api-desc">Remove a registered peer mapping.</p><a class="api-back" href="#main">&uarr; top</a></div>
 </div>
 </section>
 <section class="api-pkg" id="pkg-quic">
@@ -266,7 +786,7 @@
 </div>
 </section>
 <section class="api-pkg" id="pkg-rtc">
-<h2>moonroll/drivers/rtc</h2>
+<h2>moonroll/rtc</h2>
 <p class="api-intro">Opt-in WebRTC DataChannel browser P2P rollback transport driver.</p>
 <div class="api-group-title">Values</div>
 <div class="api-item" id="rtc-v-exchange"><div class="api-sig"><span class="kw">pub fn</span> <span class="fn">exchange</span>(RtcTransport, RtcTransport, max_rounds? : Int32) <span class="kw">-&gt;</span> Result[Int32, String]</div><p class="api-desc">Pump all queued SCTP/DataChannel packets between <code>left</code> and <code>right</code> until both wire queues are empty (bounded by <code>max_rounds</code>). Returns the total number of wire packets delivered.</p><a class="api-back" href="#main">&uarr; top</a></div>
@@ -295,10 +815,17 @@
 <h2>moonroll/laws</h2>
 <p class="api-intro">Formally checked invariants for rollback windows, ring slots, delay bounds and snapshot lengths.</p>
 <div class="api-group-title">Values</div>
+<div class="api-item" id="laws-v-law_ack_bit_index_bounds"><div class="api-sig"><span class="kw">pub fn</span> <span class="fn">law_ack_bit_index_bounds</span>(Int32, Int32) <span class="kw">-&gt;</span> Bool</div><p class="api-desc">Proved invariant: for any older sequence inside the 64-entry ACK window, the computed bit offset <code>diff - 1</code> lies strictly within <code>[0, 63]</code>.</p><a class="api-back" href="#main">&uarr; top</a></div>
+<div class="api-item" id="laws-v-law_ack_shift_sets_prev"><div class="api-sig"><span class="kw">pub fn</span> <span class="fn">law_ack_shift_sets_prev</span>(Int32, Int32) <span class="kw">-&gt;</span> Bool</div><p class="api-desc">Proved invariant: advancing the ACK head by <code>diff</code> in <code>1..63</code> strictly separates every previously tracked age <code>prev_age &gt;= 0</code> from the newly shifted previous-head bit offset <code>diff - 1</code>.</p><a class="api-back" href="#main">&uarr; top</a></div>
 <div class="api-item" id="laws-v-law_confirmed_le_current"><div class="api-sig"><span class="kw">pub fn</span> <span class="fn">law_confirmed_le_current</span>(Int32, Int32) <span class="kw">-&gt;</span> Bool</div><p class="api-desc">Proved invariant: a confirmed frame never exceeds the current frame and both stay in the reachable range (<code>-1 &lt;= confirmed &lt;= current</code>, <code>current &gt;= 0</code>).</p><a class="api-back" href="#main">&uarr; top</a></div>
-<div class="api-item" id="laws-v-law_input_delay_nonneg"><div class="api-sig"><span class="kw">pub fn</span> <span class="fn">law_input_delay_nonneg</span>(Int32) <span class="kw">-&gt;</span> Bool</div><p class="api-desc">Proved invariant: a valid input delay lies in the supported <code>0..8</code> range.</p><a class="api-back" href="#main">&uarr; top</a></div>
+<div class="api-item" id="laws-v-law_lag_comp_clamped"><div class="api-sig"><span class="kw">pub fn</span> <span class="fn">law_lag_comp_clamped</span>(Int64, Int64, Int64) <span class="kw">-&gt;</span> Bool</div><p class="api-desc">Proved invariant: lag-compensation rewind clamping always produces a timestamp inside <code>[now_ms - max_rewind, now_ms]</code>.</p><a class="api-back" href="#main">&uarr; top</a></div>
+<div class="api-item" id="laws-v-law_mtu_budget_safe"><div class="api-sig"><span class="kw">pub fn</span> <span class="fn">law_mtu_budget_safe</span>(Int32, Int32, Int32) <span class="kw">-&gt;</span> Bool</div><p class="api-desc">Proved invariant: admitting an item only when <code>used + size &lt;= mtu</code> keeps the running packet byte total strictly within <code>[0, mtu]</code>.</p><a class="api-back" href="#main">&uarr; top</a></div>
+<div class="api-item" id="laws-v-law_quantize_clamp_bounds"><div class="api-sig"><span class="kw">pub fn</span> <span class="fn">law_quantize_clamp_bounds</span>(Int32, Int32) <span class="kw">-&gt;</span> Bool</div><p class="api-desc">Proved invariant: clamped quantized integers stay inside <code>[0, max_q]</code>.</p><a class="api-back" href="#main">&uarr; top</a></div>
+<div class="api-item" id="laws-v-law_ring_no_alias"><div class="api-sig"><span class="kw">pub fn</span> <span class="fn">law_ring_no_alias</span>(Int32, Int32, Int32) <span class="kw">-&gt;</span> Bool</div><p class="api-desc">Proved invariant: any two distinct frames inside a single 32-slot ring window <code>[confirmed, confirmed + 32)</code> map to distinct ring slots.</p><a class="api-back" href="#main">&uarr; top</a></div>
+<div class="api-item" id="laws-v-law_ring_overwrite_safe"><div class="api-sig"><span class="kw">pub fn</span> <span class="fn">law_ring_overwrite_safe</span>(Int32, Int32, Int32) <span class="kw">-&gt;</span> Bool</div><p class="api-desc">Proved invariant: in a 32-slot ring with <code>max_roll &lt; 32</code>, writing <code>current</code> never aliases the oldest unconfirmed frame <code>confirmed</code>.</p><a class="api-back" href="#main">&uarr; top</a></div>
 <div class="api-item" id="laws-v-law_ring_slot_nonneg"><div class="api-sig"><span class="kw">pub fn</span> <span class="fn">law_ring_slot_nonneg</span>(Int32, Int32) <span class="kw">-&gt;</span> Bool</div><p class="api-desc">Proved invariant: the ring-buffer slot for a non-negative frame is always within <code>[0, cap)</code>.</p><a class="api-back" href="#main">&uarr; top</a></div>
 <div class="api-item" id="laws-v-law_rollback_window_bound"><div class="api-sig"><span class="kw">pub fn</span> <span class="fn">law_rollback_window_bound</span>(Int32, Int32, Int32) <span class="kw">-&gt;</span> Bool</div><p class="api-desc">Proved invariant: a rollback target stays inside the <code>max_rollback</code> window behind the current frame.</p><a class="api-back" href="#main">&uarr; top</a></div>
+<div class="api-item" id="laws-v-law_seq_half_range_antisym"><div class="api-sig"><span class="kw">pub fn</span> <span class="fn">law_seq_half_range_antisym</span>(Int32, Int32) <span class="kw">-&gt;</span> Bool</div><p class="api-desc">Proved invariant: half-range sequence comparison is antisymmetric.</p><a class="api-back" href="#main">&uarr; top</a></div>
 <div class="api-item" id="laws-v-law_snapshot_len_conserved"><div class="api-sig"><span class="kw">pub fn</span> <span class="fn">law_snapshot_len_conserved</span>(Int32, Int32) <span class="kw">-&gt;</span> Bool</div><p class="api-desc">Proved invariant: equal-length snapshot images conserve their length across a save/load pair.</p><a class="api-back" href="#main">&uarr; top</a></div>
 </section>
     </div>

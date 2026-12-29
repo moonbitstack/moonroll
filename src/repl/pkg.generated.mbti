@@ -3,6 +3,7 @@ package "moonbitstack/moonroll/repl"
 
 import {
   "moonbitlang/core/debug",
+  "moonbitstack/moonroll/spec",
 }
 
 // Values
@@ -10,9 +11,71 @@ pub fn delta_decode(Bytes, Bytes) -> Bytes
 
 pub fn delta_encode(Bytes, Bytes) -> Bytes
 
+pub fn dequantize_ranged(UInt32, Double, Double, Int32) -> Double
+
+pub fn hermite_sample(Double, Double, Double, Double, Double, Double) -> Double
+
+pub fn pack_quat(Quat) -> Bytes
+
+pub fn quantize_ranged(Double, Double, Double, Int32) -> UInt32
+
+pub fn unpack_quat(BytesView) -> Quat raise @spec.RollError
+
+pub fn var_delta_decode(Bytes, BytesView, max_bytes? : Int32) -> Bytes raise @spec.RollError
+
+pub fn var_delta_encode(Bytes, Bytes) -> Bytes
+
 // Errors
 
 // Types and methods
+#derive(@debug.Debug)
+pub(all) struct AoiGrid {
+  cell_size : Double
+  positions : Map[Int32, AoiPos]
+}
+pub fn AoiGrid::diff_membership(Self, Array[Int32], Array[Int32]) -> (Array[Int32], Array[Int32])
+pub fn AoiGrid::new(cell_size? : Double) -> Self
+pub fn AoiGrid::query(Self, Double, Double, Double, z? : Double) -> Array[Int32]
+pub fn AoiGrid::remove(Self, Int32) -> Unit
+pub fn AoiGrid::upsert(Self, Int32, Double, Double, z? : Double) -> Unit
+
+#derive(Eq, @debug.Debug)
+pub(all) struct AoiPos {
+  x : Double
+  y : Double
+  z : Double
+}
+
+#derive(@debug.Debug)
+pub(all) struct ClientPredictor {
+  cap : Int32
+  mut next_seq : Int32
+  mut reconcile_count : Int32
+  mut visual_err : Double
+  pending : Array[PendingCmd]
+}
+pub fn ClientPredictor::new(cap? : Int32) -> Self
+pub fn ClientPredictor::pending_count(Self) -> Int32
+pub fn ClientPredictor::predict(Self, &@spec.SimState, Bytes) -> Int32
+pub fn ClientPredictor::reconcile(Self, &@spec.SimState, Int32, Bytes) -> Bool
+pub fn ClientPredictor::smooth_error(Self, Double, rate? : Double) -> Double
+pub fn ClientPredictor::visual_error(Self) -> Double
+
+#derive(@debug.Debug)
+pub(all) struct HistoryFrame {
+  time_ms : Int64
+  boxes : Array[HitBox]
+}
+
+#derive(Eq, @debug.Debug)
+pub(all) struct HitBox {
+  entity_id : Int32
+  x : Double
+  y : Double
+  z : Double
+  radius : Double
+}
+
 #derive(Eq, @debug.Debug)
 pub(all) struct InterpBuffer {
   samples : Array[(Double, Double)]
@@ -20,6 +83,96 @@ pub(all) struct InterpBuffer {
 pub fn InterpBuffer::new() -> Self
 pub fn InterpBuffer::push(Self, Double, Double) -> Unit
 pub fn InterpBuffer::sample(Self, Double) -> Double
+
+#derive(@debug.Debug)
+pub(all) struct LagCompHistory {
+  max_frames : Int32
+  max_rewind_ms : Int64
+  frames : Array[HistoryFrame]
+}
+pub fn LagCompHistory::check_hit(Self, Int32, Int64, Int64, Double, Double, Double) -> Bool
+pub fn LagCompHistory::clamp_time(Self, Int64, Int64) -> Int64
+pub fn LagCompHistory::new(max_frames? : Int32, max_rewind_ms? : Int64) -> Self
+pub fn LagCompHistory::record(Self, Int64, Array[HitBox]) -> Unit
+pub fn LagCompHistory::sample_box(Self, Int32, Int64, Int64) -> HitBox?
+
+#derive(@debug.Debug)
+pub(all) struct PackItem {
+  id : Int32
+  size_bytes : Int32
+  base_priority : Double
+  dist_weight : Double
+  mut accumulator : Double
+}
+pub fn PackItem::new(Int32, Int32, base_priority? : Double, dist_weight? : Double) -> Self
+
+#derive(Eq, @debug.Debug)
+pub(all) struct PendingCmd {
+  seq : Int32
+  input : Bytes
+  predicted : Bytes
+}
+
+#derive(Eq, @debug.Debug)
+pub(all) struct PoseSample {
+  time_ms : Double
+  x : Double
+  y : Double
+  z : Double
+  vx : Double
+  vy : Double
+  vz : Double
+  rot : Quat
+  state_tag : Int32
+}
+
+#derive(Eq, @debug.Debug)
+pub(all) struct PriorityPacker {
+  mtu_bytes : Int32
+}
+pub fn PriorityPacker::new(mtu_bytes? : Int32) -> Self
+pub fn PriorityPacker::pack(Self, Array[PackItem]) -> (Array[Int32], Int32)
+
+#derive(Eq, @debug.Debug)
+pub(all) struct Quat {
+  x : Double
+  y : Double
+  z : Double
+  w : Double
+}
+pub fn Quat::identity() -> Self
+pub fn Quat::normalize(Self) -> Self
+pub fn Quat::slerp(Self, Self, Double) -> Self
+
+#derive(@debug.Debug)
+pub(all) struct ServerReplicator {
+  max_history : Int32
+  snapshots : Map[Int32, Bytes]
+  order : Array[Int32]
+  client_acks : Map[Int32, Int32]
+}
+pub fn ServerReplicator::ack_client(Self, Int32, Int32) -> Unit
+pub fn ServerReplicator::add_client(Self, Int32) -> Unit
+pub fn ServerReplicator::build_delta(Self, Int32, Int32) -> (Int32, Bytes)?
+pub fn ServerReplicator::new(max_history? : Int32) -> Self
+pub fn ServerReplicator::record_snapshot(Self, Int32, Bytes) -> Unit
+pub fn ServerReplicator::remove_client(Self, Int32) -> Unit
+
+#derive(@debug.Debug)
+pub(all) struct SnapshotInterp {
+  cap : Int32
+  samples : Array[PoseSample]
+  mut last_arrival_ms : Double
+  mut has_arrival : Bool
+  mut avg_interval_ms : Double
+  mut jitter_ms : Double
+  min_delay_ms : Double
+  max_delay_ms : Double
+}
+pub fn SnapshotInterp::new(cap? : Int32, min_delay_ms? : Double, max_delay_ms? : Double) -> Self
+pub fn SnapshotInterp::playout_delay(Self) -> Double
+pub fn SnapshotInterp::push(Self, PoseSample, arrival_ms? : Double) -> Unit
+pub fn SnapshotInterp::sample(Self, Double) -> PoseSample?
 
 // Type aliases
 
